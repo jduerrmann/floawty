@@ -59,6 +59,8 @@ and floawty remembers where it was.
 
 ### Auto mode for Shorts and TikTok
 
+*Finally, you can focus on what really matters again.*
+
 When a short ends, floawty moves on to the next one the way you would – through the
 service's own controls. You choose the pause before the next video and whether it
 waits while your mouse is over floawty. It never likes, follows, comments or skips ads.
@@ -70,7 +72,14 @@ waits while your mouse is over floawty. It never likes, follows, comments or ski
 ### Your services, one click away
 
 <p align="center">
-  <img src="assets/readme/tiles.svg" alt="floawty's home: tiles for YouTube, YouTube Shorts, TikTok, Twitch, Netflix, Prime Video, Disney+, RTL+, Crunchyroll and Apple TV light up under the mouse" width="860">
+  <img src="assets/readme/tiles.svg" alt="floawty's home: tiles for YouTube, YouTube Shorts, TikTok, Twitch, Netflix, Prime Video, Disney+, RTL+, Crunchyroll and Apple TV, and Add page, light up under the mouse" width="860">
+</p>
+
+Missing a service? Add any website as your own tile: give it a name and its web
+address, and it opens in floawty like the others.
+
+<p align="center">
+  <img src="assets/readme/add-page.svg" alt="A click on Add page opens a form; the name Plex and the web address app.plex.tv are typed in, and Save adds a Plex tile with a globe" width="860">
 </p>
 
 ## Promises
@@ -118,7 +127,7 @@ layout. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the project rules in
 [GPL-3.0](LICENSE). floawty is not affiliated with YouTube, Netflix, Amazon, Disney,
 Twitch or any other service it can display. All trademarks belong to their owners.
 
-The service logos on the tiles (`src/assets/logos/`, and the tile picture
-`assets/readme/tiles.svg` built from them) are the one exception to the GPL: they are
-trademarks of their owners, redrawn only to name each service, and not licensed under
-GPL-3.0. See [the logo notice](src/assets/logos/NOTICE.md).
+The service logos on the tiles (`src/assets/logos/`, and the tile pictures
+`assets/readme/tiles.svg` and `add-page.svg` built from them) are the one exception to
+the GPL: they are trademarks of their owners, redrawn only to name each service, and
+not licensed under GPL-3.0. See [the logo notice](src/assets/logos/NOTICE.md).
