@@ -216,8 +216,8 @@ export function startSettingsPanel(state: OverlayState, language: Language): Sta
       element('hotkey-error').textContent = '';
       element('language').focus();
     }
-    // Back to a waiting notice; once accepted it is hidden and takes no focus.
-    if (closing) element('notice-ok').focus();
+    // Back to a waiting card: the open add-page form, else the notice, which takes no focus once hidden.
+    if (closing) element(element('tile-form-ground').hidden ? 'notice-ok' : 'tile-name').focus();
     showValues(next);
     showHotkeys(next.hotkeys);
     showImported();

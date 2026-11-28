@@ -12,6 +12,8 @@ User-facing changes, in plain language. Format based on
 - floawty greets you with a short intro: the jellyfish swims in on floawty's colours,
   on the first start and once after every update, then with the new version number.
   A click or any key skips it; with animations off it stands still for a second.
+- "Add page" opens its form as a card in the middle, over the dimmed tiles, which keep
+  their size instead of shrinking.
 
 ## [0.1.0-rc.1] - 2026-11-28
 

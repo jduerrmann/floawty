@@ -48,6 +48,19 @@ function labelForm(language: Language): void {
   element('tile-cancel').textContent = t(language, 'cancel');
 }
 
+// Like the notice: a card over the tiles, which keep their size and wait meanwhile.
+function showForm(open: boolean): void {
+  element('tile-form-ground').hidden = !open;
+  element('tiles-area').inert = open;
+}
+
+// Focus goes back to the tile the form was for, or to "+", so the keyboard keeps its place.
+function closeForm(list: HTMLElement, tileId: string | null): void {
+  showForm(false);
+  const target = tileId ? `li[data-tile="${tileId}"] .tile` : '.tile-add';
+  list.querySelector<HTMLElement>(target)?.focus();
+}
+
 /** Shows the home page; the returned view marks the tile whose service opens. */
 export function startHome(language: Language): StateView {
   let opening = NOT_OPENING;
@@ -108,9 +121,9 @@ async function showTiles(
     url.value = tile?.url ?? '';
     url.disabled = tile !== null;
     error.textContent = '';
-    form.hidden = false;
+    form.setAttribute('aria-label', t(language, tile ? 'rename' : 'addTile'));
+    showForm(true);
     name.focus();
-    form.scrollIntoView({ block: 'end' });
   };
   const render = () => {
     renderTiles(list, language, tiles, {
@@ -128,13 +141,15 @@ async function showTiles(
     const result = createCustomTile(name.value, url.value, others);
     if (!result.ok) {
       error.textContent = t(language, result.problem);
+      // In a flat window the card scrolls; the error must not stay below the fold.
+      error.scrollIntoView({ block: 'nearest' });
       return;
     }
     const tile = renaming ? { ...renaming, name: result.tile.name } : result.tile;
-    form.hidden = true;
     save(renaming ? tiles.map((other) => (other.id === tile.id ? tile : other)) : [...tiles, tile]);
+    closeForm(list, tile.id);
   };
-  element('tile-cancel').onclick = () => (form.hidden = true);
+  element('tile-cancel').onclick = () => closeForm(list, renaming?.id ?? null);
 
   showNotice(language, state.noticeAccepted);
   labelForm(language);

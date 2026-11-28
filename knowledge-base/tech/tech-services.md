@@ -112,9 +112,12 @@ page inside the main window.
   `--shadow-x/-y`, which casts the logo's shadow away from the light.
   The tile area's padding against an equal negative margin gives the glow room
   without moving the grid (`tests/adapters/tile-hover.spec.ts`, headless).
-- First-start notice ([[first-start-notice-over-tiles]]): `.notice-ground` dims the page
-  above the tiles without taking room; `home.ts` makes the tile area inert until OK
-  and focuses OK, again when the settings close. Narrow (< 360 px) or flat (< 200 px) windows put OK beside the text;
+- First-start notice ([[first-start-notice-over-tiles]]) and the add-page form: a
+  `.card-ground` dims the page above the tiles without taking room, so the tiles keep
+  their size; `home.ts` makes the tile area inert while either card is open. The notice
+  waits for OK and focuses it, again when the settings close; the form is a modal
+  dialog that focuses the name, closes on Save or Cancel and gives the focus back to
+  its tile or "+" ([[add-page-form-over-tiles]], `tests/tiles.spec.ts`). Narrow (< 360 px) or flat (< 200 px) windows put OK beside the text;
   the text scrolls only where it cannot fit (`tests/adapters/first-start-notice.spec.ts`, headless).
 - Brand intro ([[brand-intro]]): at start `intro::start` compares `introSeenVersion`
   with the app version, stores the new one at once and holds the last service back;

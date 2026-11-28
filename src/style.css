@@ -29,15 +29,19 @@ body {
 
 .notice,
 .tile-form {
+  box-sizing: border-box;
+  width: min(380px, 100%);
+  max-height: 100%;
   padding: 10px 12px;
   border: 1px solid var(--glass-edge);
   border-radius: var(--radius-m);
-  background: var(--glass-strong);
+  /* Opaque, or the tiles would shine through the glass colour. */
+  background: linear-gradient(var(--glass-strong), var(--glass-strong)), var(--ground-2);
   box-shadow: 0 8px 20px -12px var(--shadow-color);
 }
 
-/* Over the start page, below the bar; it dims the tiles until OK. */
-.notice-ground {
+/* A card over the start page, below the bar; it dims the tiles, which stay as they are. */
+.card-ground {
   position: fixed;
   inset: 0;
   z-index: 2;
@@ -54,12 +58,7 @@ body {
   flex-direction: column;
   gap: 12px;
   align-items: flex-end;
-  box-sizing: border-box;
-  width: min(380px, 100%);
-  max-height: 100%;
   padding: 14px 16px;
-  /* Opaque, or the tiles would shine through the glass colour. */
-  background: linear-gradient(var(--glass-strong), var(--glass-strong)), var(--ground-2);
   font-size: 12px;
   line-height: 1.4;
 }
@@ -169,6 +168,8 @@ body {
 .tile-form {
   display: grid;
   gap: 8px;
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
 
 .tile-form label {

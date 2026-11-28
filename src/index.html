@@ -11,7 +11,7 @@
   </head>
   <body>
     <main id="home" class="home" data-tauri-drag-region>
-      <div id="notice" class="notice-ground" data-tauri-drag-region hidden>
+      <div id="notice" class="card-ground" data-tauri-drag-region hidden>
         <section class="notice" role="dialog" aria-modal="true" aria-labelledby="notice-text">
           <p id="notice-text" tabindex="0"></p>
           <button id="notice-ok" type="button" class="button primary"></button>
@@ -20,15 +20,17 @@
       <div id="tiles-area" class="tiles-area" data-tauri-drag-region>
         <ul id="tiles" class="tiles"></ul>
       </div>
-      <form id="tile-form" class="tile-form" hidden>
-        <label><span id="tile-name-label"></span><input id="tile-name" maxlength="80" /></label>
-        <label><span id="tile-url-label"></span><input id="tile-url" inputmode="url" /></label>
-        <p id="tile-error" class="tile-error" role="alert"></p>
-        <div class="tile-form-actions">
-          <button id="tile-cancel" type="button" class="button"></button>
-          <button id="tile-save" type="submit" class="button primary"></button>
-        </div>
-      </form>
+      <div id="tile-form-ground" class="card-ground" data-tauri-drag-region hidden>
+        <form id="tile-form" class="tile-form" role="dialog" aria-modal="true">
+          <label><span id="tile-name-label"></span><input id="tile-name" maxlength="80" /></label>
+          <label><span id="tile-url-label"></span><input id="tile-url" inputmode="url" /></label>
+          <p id="tile-error" class="tile-error" role="alert"></p>
+          <div class="tile-form-actions">
+            <button id="tile-cancel" type="button" class="button"></button>
+            <button id="tile-save" type="submit" class="button primary"></button>
+          </div>
+        </form>
+      </div>
       <p id="about" class="about" data-tauri-drag-region>floawty</p>
     </main>
     <div id="intro" class="intro" tabindex="-1" data-tauri-drag-region hidden>

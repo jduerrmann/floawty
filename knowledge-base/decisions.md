@@ -52,6 +52,7 @@ One line per decision record in `decisions/`. Template: `templates/t-decision.md
 - [[bar-leaves-the-page-clickable]] – bar above the page in window mode, only as wide as its controls over a service
 - [[own-service-symbols]] – superseded: own SVG symbols on the brand colour
 - [[animations-switch]] – one switch turns all floawty animations off, glow stays; default on
+- [[add-page-form-over-tiles]] – the add-page form is a centred card over the dimmed tiles, which keep their size
 - [[first-start-notice-over-tiles]] – the notice is a centred card over inert tiles until OK
 - [[brand-intro]] – a 2 s jellyfish intro on the first start and every new version; then notice or last service
 - [[redrawn-service-logos]] – tiles show redrawn service logos with glass effects; trademarks kept apart from GPL, NOTICE

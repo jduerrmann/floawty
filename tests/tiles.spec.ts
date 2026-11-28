@@ -157,7 +157,12 @@ test('an own page becomes a tile, survives a restart and can be removed', async 
     await expect(home.locator('#tile-error')).not.toBeEmpty();
     await home.locator('#tile-url').fill('example.com');
     await home.locator('#tile-save').click();
-    await expect(home.getByRole('button', { name: 'My page', exact: true })).toBeVisible();
+    const tile = home.getByRole('button', { name: 'My page', exact: true });
+    await expect(tile).toBeVisible();
+    await expect(tile).toBeFocused();
+    expect(await home.locator('#tiles-area').evaluate((area) => (area as HTMLElement).inert)).toBe(
+      false,
+    );
   } finally {
     await first.stop();
   }
@@ -173,6 +178,58 @@ test('an own page becomes a tile, survives a restart and can be removed', async 
     await expect(second.home.locator('li.custom')).toHaveCount(0);
   } finally {
     await second.stop();
+  }
+});
+
+test('the add-page form lies over the tiles and leaves them as they are', async () => {
+  const app = await launch(freshProfile());
+  const home = app.home;
+  try {
+    await home.locator('#notice-ok').click();
+    const tile = home.locator('#tiles > li').first();
+    const before = await tile.boundingBox();
+    await home.locator('.tile-add').click();
+    await expect(home.locator('#tile-form')).toBeVisible();
+    expect(await tile.boundingBox()).toEqual(before);
+    expect(await home.locator('#tiles-area').evaluate((area) => (area as HTMLElement).inert)).toBe(
+      true,
+    );
+    const form = await home.locator('#tile-form').boundingBox();
+    const width = await home.evaluate(() => innerWidth);
+    expect(Math.abs((form?.x ?? 0) * 2 + (form?.width ?? 0) - width)).toBeLessThan(2);
+    await home.locator('#tile-cancel').click();
+    await expect(home.locator('#tile-form')).toBeHidden();
+    expect(await home.locator('#tiles-area').evaluate((area) => (area as HTMLElement).inert)).toBe(
+      false,
+    );
+  } finally {
+    await app.stop();
+  }
+});
+
+test('renaming an own page uses the same card and gives the focus back to its tile', async () => {
+  const app = await launch(freshProfile());
+  const home = app.home;
+  try {
+    await home.locator('#notice-ok').click();
+    await home.locator('.tile-add').click();
+    await home.locator('#tile-name').fill('Old name');
+    await home.locator('#tile-url').fill('example.com');
+    await home.locator('#tile-save').click();
+    const item = home.locator('li.custom');
+    await item.locator('.tile-more').click();
+    await item.locator('.tile-menu button').first().click();
+    await expect(home.locator('#tile-form')).toBeVisible();
+    await expect(home.locator('#tile-url')).toBeDisabled();
+    await home.locator('#tile-name').fill('New name');
+    await home.locator('#tile-save').click();
+    const tile = home.getByRole('button', { name: 'New name', exact: true });
+    await expect(tile).toBeFocused();
+    expect(await home.locator('#tiles-area').evaluate((area) => (area as HTMLElement).inert)).toBe(
+      false,
+    );
+  } finally {
+    await app.stop();
   }
 });
 

@@ -25,7 +25,7 @@
   --control-edge: light-dark(rgb(0 0 0 / 14%), rgb(255 255 255 / 16%));
   --shadow-color: light-dark(rgb(40 40 90 / 26%), rgb(0 0 0 / 55%));
 
-  /* Dims the start page behind the first-start notice, in both schemes. */
+  /* Dims the start page behind a card (first-start notice, add-page form), in both schemes. */
   --scrim: rgb(8 10 22 / 55%);
 
   --radius-s: 6px;
