@@ -57,6 +57,7 @@ One line per decision record in `decisions/`. Template: `templates/t-decision.md
 - [[glass-design-follows-windows-theme]] – one glass design for home, settings and bar; follows Windows light/dark; cyan accent
 - [[floawty-theme-choice]] – floawty's own light/dark (default like Windows), title bar via DWM, never Tauri's theme API
 - [[tiles-tilt-with-light]] – tiles tilt 7° under a moving light, never outside their box; no loop
+- [[tile-light-follows-onto-the-name]] – the hover light sits under the pointer, on the name too; AA at rest and on focus only
 - [[home-stays-awake-under-a-service]] – non-goal: no sleeping home under a service; saves only ~3 MB on real WebView2
 - [[bundled-service-logos]] – superseded: official logos
 - [[overlay-controls]] – hover bar, tiles, settings, hide pauses, Shorts after one run (partly superseded)

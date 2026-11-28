@@ -4,13 +4,14 @@ area: ui
 tags: [tiles, hover, motion, resources]
 status: active
 created: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-28
 source: visual plan "Hell/Dunkel und Hover-Effekt", rounds 1–3, 2026-11-22
 ---
 
 # Tiles tilt towards the pointer under a moving light
 
-Can be switched off, the tilt stays the default: [[animations-switch]].
+Can be switched off, the tilt stays the default: [[animations-switch]]. The light
+follows the pointer onto the name: [[tile-light-follows-onto-the-name]].
 
 ## Context
 The 3 % growth on hover felt flat and pushed edge tiles out of the scroll area.

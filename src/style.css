@@ -123,8 +123,11 @@ body {
 .tiles li {
   position: relative;
   z-index: 0;
-  /* Holds the glow above the neighbours until it has faded. */
-  transition: z-index 0s 150ms;
+  /* Holds the glow above the neighbours until it has faded; the light glides after the pointer. */
+  transition:
+    z-index 0s 150ms,
+    --light-x var(--ease),
+    --light-y var(--ease);
 }
 
 .tiles li:hover {

@@ -28,13 +28,17 @@ test('switched off, a tile keeps the glow and stands still', async ({ page }) =>
   await page
     .locator('#tiles > li')
     .first()
-    .evaluate((item) => item.style.setProperty('--light-x', '90%'));
+    .evaluate((item) => {
+      item.style.setProperty('--light-x', '90%');
+      item.style.setProperty('--light-y', '90%');
+    });
   expect(await style(page, '.tile-face', 'opacity', '::before')).toBe('1');
   for (const part of ['.tile-face', '.tile-symbol', '.tile-more']) {
     expect(await style(page, part, 'transform'), part).toBe('none');
     expect(await style(page, part, 'transition-duration'), part).toBe('0s');
   }
   expect(await style(page, '.tile-face', '--light-x')).toBe('50%');
+  expect(await style(page, '.tile-face', '--light-y')).toBe('10%');
 });
 
 test('switched on again, a tile tilts again', async ({ page }) => {

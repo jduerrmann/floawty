@@ -4,7 +4,7 @@ area: services
 tags: [tiles, services, webview, navigation, privacy]
 status: active
 created: 2026-11-17
-updated: 2026-11-27
+updated: 2026-11-28
 source: mvp-04 implementation, mvp-05
 ---
 
@@ -105,7 +105,11 @@ page inside the main window.
   place reaches CSS as custom properties on the `<li>`, so the ⋯ button turns with the
   face. Light, rim and glow fade by opacity; focus, reduced motion and switched-off
   animations ([[animations-switch]], [[tech-bar-and-settings]]) have no tilt.
-  The light ends above the shade under the name, which has no contrast to spare.
+  The light sits under the pointer, on the name too ([[tile-light-follows-onto-the-name]]);
+  `--light-x/-y` are registered, so it glides. Without a pointer it rests at the top,
+  clear of the name. The face tilts in `--ease` and settles back in `--ease-back`, the
+  ⋯ button with it; a press adds `--press` to the push-back. `tiltStyle` also sets
+  `--shadow-x/-y`, which casts the logo's shadow away from the light.
   The tile area's padding against an equal negative margin gives the glow room
   without moving the grid (`tests/adapters/tile-hover.spec.ts`, headless).
 - First-start notice ([[first-start-notice-over-tiles]]): `.notice-ground` dims the page
