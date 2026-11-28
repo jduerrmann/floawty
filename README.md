@@ -1,21 +1,33 @@
-<h1>
+<h1 align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-dark.svg">
     <img src="assets/brand/logo-light.svg" alt="floawty" width="420">
   </picture>
 </h1>
 
-**Watch videos in a small, always-on-top overlay – while you do something else.**
+<p align="center">
+  <b>Watch videos in a small, always-on-top overlay – while you do something else.</b>
+</p>
+
+<p align="center">
+  <a href="../../releases"><img src="https://img.shields.io/github/v/release/jduerrmann/floawty?include_prereleases&label=release&color=0e8ea6" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-7d3ced" alt="Windows 10 and 11">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-dc2978" alt="GPL-3.0 license"></a>
+</p>
+
+<p align="center">
+  <img src="assets/readme/hero.svg" alt="A floawty overlay plays a video over an editor, turns see-through with its opacity slider, snaps into the top corner, and with click-through on lets a click pass through to the editor" width="860">
+</p>
 
 floawty is a free, open-source desktop app that shows YouTube, Netflix, Prime Video
 and other streaming services in a floating window. You choose how big it is, how
 transparent it is and where on the screen it sits. It stays on top of everything
 else, and can even let your mouse click right through it.
 
-> **Status:** planning the first version (Tauri, Windows). There is no download yet.
-> See the [phases in the overview](knowledge-base/overview.md#phases).
+> **Status:** first release candidate, [v0.1.0-rc.1](../../releases). Try it and
+> [tell us what breaks](../../issues).
 
-## Planned features
+## Features
 
 - Floating overlay, always on top
 - Adjustable size, opacity and position (snap to corners, multi-monitor)
@@ -25,6 +37,41 @@ else, and can even let your mouse click right through it.
   Apple TV, or any custom URL
 - **Auto mode for YouTube Shorts and TikTok** – automatically moves on to the next video
 - English and German interface
+
+### See-through and click-through
+
+Drag the opacity slider in the bar down to see your work behind the video. With
+click-through on (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>), your
+clicks go to the app underneath; a small dot in the corner shows that it is on.
+
+<p align="center">
+  <img src="assets/readme/see-through.svg" alt="The opacity slider turns the overlay from solid to see-through; with click-through on, a click on a checkbox behind the overlay ticks it" width="860">
+</p>
+
+### Snaps into place, on any monitor
+
+Drag the overlay by its grip: near an edge or corner of a screen it snaps into place,
+and floawty remembers where it was.
+
+<p align="center">
+  <img src="assets/readme/snap.svg" alt="The overlay is dragged into the bottom-right corner of the first monitor, where it snaps, then over to the top-left corner of the second monitor" width="860">
+</p>
+
+### Auto mode for Shorts and TikTok
+
+When a short ends, floawty moves on to the next one the way you would – through the
+service's own controls. You choose the pause before the next video and whether it
+waits while your mouse is over floawty. It never likes, follows, comments or skips ads.
+
+<p align="center">
+  <img src="assets/readme/auto-mode.svg" alt="A portrait overlay next to a thesis plays a short of the floawty jellyfish running an endless lane game; when it ends, the next short starts" width="860">
+</p>
+
+### Your services, one click away
+
+<p align="center">
+  <img src="assets/readme/tiles.svg" alt="floawty's home: tiles for YouTube, YouTube Shorts, TikTok, Twitch, Netflix, Prime Video, Disney+, RTL+, Crunchyroll and Apple TV light up under the mouse" width="860">
+</p>
 
 ## Promises
 
@@ -48,11 +95,11 @@ else, and can even let your mouse click right through it.
 
 ## Install
 
-Once released: download the latest version from the
-[Releases](../../releases) page – portable build or installer, no admin rights needed.
-Windows 10 and 11 only for now. Both use the same settings and logins. If WebView2 is
-missing (rare on Windows 10 and 11), the installer downloads it from Microsoft; the
-portable build shows a link to Microsoft's download page instead.
+Download the latest version from the [Releases](../../releases) page – the portable
+build (`floawty-…-portable.exe`) or the installer (`floawty-…-setup.exe`), no admin
+rights needed. Windows 10 and 11 only for now. Both use the same settings and logins.
+If WebView2 is missing (rare on Windows 10 and 11), the installer downloads it from
+Microsoft; the portable build shows a link to Microsoft's download page instead.
 
 To take floawty to another PC, use Settings → Data → "Export settings" and "Import
 settings": settings, own tiles and hotkeys come along, sign-ins never do. To back up
@@ -71,6 +118,7 @@ layout. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the project rules in
 [GPL-3.0](LICENSE). floawty is not affiliated with YouTube, Netflix, Amazon, Disney,
 Twitch or any other service it can display. All trademarks belong to their owners.
 
-The service logos on the tiles (`src/assets/logos/`) are the one exception to the
-GPL: they are trademarks of their owners, redrawn only to name each service, and
-not licensed under GPL-3.0. See [the logo notice](src/assets/logos/NOTICE.md).
+The service logos on the tiles (`src/assets/logos/`, and the tile picture
+`assets/readme/tiles.svg` built from them) are the one exception to the GPL: they are
+trademarks of their owners, redrawn only to name each service, and not licensed under
+GPL-3.0. See [the logo notice](src/assets/logos/NOTICE.md).

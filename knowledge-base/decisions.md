@@ -2,7 +2,7 @@
 type: moc
 tags: [decisions]
 created: 2026-11-16
-updated: 2026-11-27
+updated: 2026-11-28
 source: conversation
 ---
 
@@ -67,4 +67,5 @@ One line per decision record in `decisions/`. Template: `templates/t-decision.md
 - [[unsigned-first-then-signpath]] – unsigned releases with checksums first, SignPath Foundation signing later
 - [[release-pipeline]] – CI checks every PR; a tag after local checks publishes setup, portable and SHA256SUMS at once
 - [[updates-by-tauri-updater]] – updates by click or, if turned on, automatically on quit; portable only links to the release
+- [[readme-pictures-drawn-by-hand]] – README's animated SVGs drawn by hand, real behaviour only; redraw when the UI they show changes
 - [[one-running-floawty]] – a second start brings the open window to the front; tauri-plugin-single-instance

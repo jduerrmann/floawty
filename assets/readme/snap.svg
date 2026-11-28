@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="340" viewBox="0 0 860 340" font-family="'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif" role="img" aria-label="The overlay is dragged by its grip, snaps into a corner of the first monitor, then moves to the second monitor and snaps into its corner">
+<style>
+.wall{fill:#e9ecf8}.frame{fill:#2a2c40}.screen{fill:#f6f7fc}.stand{fill:#b9bcd0}.ln{fill:#d4d7e6}.tx{fill:#1c1d2b}.mut{fill:#585a70}.glass{fill:#fffffff0;stroke:#fff}.cur{fill:#1c1d2b;stroke:#fff}
+@media (prefers-color-scheme: dark){.wall{fill:#0f1226}.frame{fill:#05060f}.screen{fill:#1a1c30}.stand{fill:#2c2f4a}.ln{fill:#2c3050}.tx{fill:#ecebf5}.mut{fill:#a9a8bf}.glass{fill:#201e40f0;stroke:#ffffff22}.cur{fill:#fff;stroke:#1c1d2b}}
+.a{animation-duration:10s;animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+.ov{animation-name:ov}.mouse{animation-name:mouse}.bar{animation-name:bar}.fl1{animation-name:fl1}.fl2{animation-name:fl2}.fade{animation-name:fade}
+.jf{animation:swim 3s ease-in-out infinite}
+@keyframes ov{0%,10%{transform:translate(0,0)}28%{transform:translate(138px,79px)}30%,45%{transform:translate(144px,85px)}70%{transform:translate(350px,-16px)}72%,92%{transform:translate(360px,-24px)}93%,100%{transform:translate(0,0)}}
+@keyframes fade{0%,88%{opacity:1}91%,95%{opacity:0}99%,100%{opacity:1}}
+@keyframes mouse{0%{transform:translate(200px,200px)}8%,10%{transform:translate(103px,74px)}28%{transform:translate(241px,153px)}30%,45%{transform:translate(247px,159px)}70%{transform:translate(453px,58px)}72%,76%{transform:translate(463px,50px)}88%{transform:translate(640px,200px)}100%{transform:translate(200px,200px)}}
+@keyframes bar{0%,6%{opacity:0}9%,33%{opacity:1}37%,41%{opacity:0}44%,74%{opacity:1}78%,100%{opacity:0}}
+@keyframes fl1{0%,29%{opacity:0}30%{opacity:.9}36%,100%{opacity:0}}
+@keyframes fl2{0%,71%{opacity:0}72%{opacity:.9}78%,100%{opacity:0}}
+@keyframes swim{50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}.bar,.fl1,.fl2{opacity:0}.mouse{transform:translate(200px,200px)}}
+</style>
+<defs>
+<linearGradient id="v" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#312e81"/><stop offset=".55" stop-color="#5b21b6"/><stop offset="1" stop-color="#be185d"/></linearGradient>
+<clipPath id="vc"><rect width="176" height="99" rx="8"/></clipPath>
+<g id="jelly"><g fill="none" stroke="#fff8f4" stroke-width="19" stroke-linecap="round"><path d="M82 150c-16 22 10 30-6 56"/><path d="M128 150c-16 24 16 36 0 64"/><path d="M174 150c16 22-10 30 6 56"/></g><path d="M44 122C44 70 78 38 128 38s84 32 84 84v18c0 18-14 30-32 30H76c-18 0-32-12-32-30z" fill="#fff8f4"/><rect x="66" y="78" width="124" height="70" rx="28" fill="#1e1545"/><path d="M92 117q11-18 22 0M142 117q11-18 22 0" fill="none" stroke="#67e8f9" stroke-width="10" stroke-linecap="round"/></g>
+<g id="lines" class="ln"><rect x="20" y="22" width="150" height="8" rx="4"/><rect x="20" y="42" width="240" height="6" rx="3"/><rect x="20" y="56" width="210" height="6" rx="3"/><rect x="20" y="70" width="250" height="6" rx="3"/><rect x="20" y="92" width="190" height="6" rx="3"/><rect x="20" y="106" width="230" height="6" rx="3"/><rect x="20" y="120" width="160" height="6" rx="3"/></g>
+</defs>
+<rect width="860" height="340" rx="16" class="wall"/>
+<g transform="translate(40 26)">
+<rect x="160" y="236" width="60" height="30" class="stand"/><rect x="120" y="262" width="140" height="10" rx="5" class="stand"/>
+<rect width="380" height="240" rx="12" class="frame"/><rect x="10" y="10" width="360" height="208" rx="4" class="screen"/>
+<use href="#lines" transform="translate(10 10)"/>
+<text x="190" y="232" font-size="10" text-anchor="middle" fill="#8a8aa3">1</text>
+</g>
+<g transform="translate(440 26)">
+<rect x="160" y="236" width="60" height="30" class="stand"/><rect x="120" y="262" width="140" height="10" rx="5" class="stand"/>
+<rect width="380" height="240" rx="12" class="frame"/><rect x="10" y="10" width="360" height="208" rx="4" class="screen"/>
+<use href="#lines" transform="translate(10 10)"/>
+<text x="190" y="232" font-size="10" text-anchor="middle" fill="#8a8aa3">2</text>
+</g>
+<!-- corner flashes where the overlay snaps -->
+<path d="M410 206v38h-38" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" class="a fl1"/>
+<path d="M450 74v-38h38" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" class="a fl2"/>
+<g class="a ov"><g class="a fade"><g transform="translate(90 60)">
+<rect x="-1" y="2" width="178" height="102" rx="9" fill="#000" opacity=".2"/>
+<g clip-path="url(#vc)"><rect width="176" height="99" fill="url(#v)"/><circle cx="30" cy="20" r="40" fill="#f472b6" opacity=".25"/><g class="jf"><use href="#jelly" transform="translate(66 14) scale(.17)"/></g></g>
+<rect x=".5" y=".5" width="175" height="98" rx="8" fill="none" stroke="#fff" stroke-opacity=".35"/>
+<g class="a bar"><rect x="4" y="4" width="168" height="20" rx="6" class="glass"/><g class="mut"><circle cx="11" cy="10" r="1.1"/><circle cx="15" cy="10" r="1.1"/><circle cx="11" cy="14" r="1.1"/><circle cx="15" cy="14" r="1.1"/><circle cx="11" cy="18" r="1.1"/><circle cx="15" cy="18" r="1.1"/></g><rect x="40" y="12.5" width="60" height="3" rx="1.5" fill="#22d3ee"/><circle cx="100" cy="14" r="4" fill="#22d3ee"/><g fill="#8a8aa3"><rect x="112" y="10" width="8" height="8" rx="2"/><rect x="126" y="10" width="8" height="8" rx="2"/><rect x="140" y="10" width="8" height="8" rx="2"/><path d="M155 10l7 7M162 10l-7 7" stroke="#8a8aa3" stroke-width="1.5" stroke-linecap="round"/></g></g>
+</g></g></g>
+<g class="a mouse"><path d="M0 0v18l5-4.5 3.5 7.5 3-1.4-3.4-7.3H15z" class="cur" stroke-width="1.2" stroke-linejoin="round"/></g>
+</svg>

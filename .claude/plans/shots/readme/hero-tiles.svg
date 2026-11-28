@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="460" viewBox="0 0 860 460" font-family="'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif" font-weight="600">
+<style>
+.wall{fill:#eceffa}.tx{fill:#fff}
+@media (prefers-color-scheme: dark){.wall{fill:#0f1226}}
+.grid{animation:grid 8s ease infinite}
+.pick{animation:pick 8s ease infinite;transform-box:fill-box;transform-origin:center}
+.vid{animation:vid 8s ease infinite}
+.jf{animation:swim 3s ease-in-out infinite}
+@keyframes grid{0%,38%{opacity:1}46%,92%{opacity:0}100%{opacity:1}}
+@keyframes pick{0%,20%{transform:scale(1);filter:none}28%,34%{transform:scale(1.06);filter:brightness(1.25)}40%{transform:scale(.97)}}
+@keyframes vid{0%,40%{opacity:0;transform:scale(.96)}48%,90%{opacity:1;transform:scale(1)}98%,100%{opacity:0}}
+@keyframes swim{50%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}.vid{opacity:0}}
+</style>
+<defs>
+<linearGradient id="v" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#312e81"/><stop offset=".55" stop-color="#5b21b6"/><stop offset="1" stop-color="#be185d"/></linearGradient>
+</defs>
+<rect width="860" height="460" rx="16" class="wall"/>
+<g transform="translate(130 70)">
+<rect width="600" height="320" rx="16" fill="#151032"/>
+<g class="grid" font-size="15" text-anchor="middle">
+<g class="pick"><rect x="20" y="30" width="130" height="110" rx="14" fill="#c4161c"/><text x="85" y="120" class="tx">YouTube</text></g>
+<rect x="160" y="30" width="130" height="110" rx="14" fill="#a5161c"/><text x="225" y="120" class="tx">Shorts</text>
+<rect x="300" y="30" width="130" height="110" rx="14" fill="#14777a"/><text x="365" y="120" class="tx">TikTok</text>
+<rect x="440" y="30" width="130" height="110" rx="14" fill="#7c3aed"/><text x="505" y="120" class="tx">Twitch</text>
+<rect x="20" y="160" width="130" height="110" rx="14" fill="#9f1219"/><text x="85" y="250" class="tx">Netflix</text>
+<rect x="160" y="160" width="130" height="110" rx="14" fill="#1d5fae"/><text x="225" y="250" class="tx">Prime Video</text>
+<rect x="300" y="160" width="130" height="110" rx="14" fill="#2c4fb5"/><text x="365" y="250" class="tx">Disney+</text>
+<rect x="440" y="160" width="130" height="110" rx="14" fill="#c0122f"/><text x="505" y="250" class="tx">RTL+</text>
+<text x="300" y="300" font-size="12" font-weight="400" fill="#a9a8bf">logos as in the app go here</text>
+</g>
+<g class="vid">
+<rect width="600" height="320" rx="16" fill="url(#v)"/>
+<g class="jf"><g transform="translate(236 60) scale(.5)">
+<g fill="none" stroke="#fff8f4" stroke-width="19" stroke-linecap="round"><path d="M82 150c-16 22 10 30-6 56"/><path d="M128 150c-16 24 16 36 0 64"/><path d="M174 150c16 22-10 30 6 56"/></g>
+<path d="M44 122C44 70 78 38 128 38s84 32 84 84v18c0 18-14 30-32 30H76c-18 0-32-12-32-30z" fill="#fff8f4"/>
+<rect x="66" y="78" width="124" height="70" rx="28" fill="#1e1545"/>
+<path d="M92 117q11-18 22 0M142 117q11-18 22 0" fill="none" stroke="#67e8f9" stroke-width="10" stroke-linecap="round"/>
+</g></g>
+<rect x="0" y="0" width="600" height="40" rx="16" fill="#000" opacity=".35"/>
+<text x="20" y="26" font-size="13" fill="#fff" font-weight="400">← Home      opacity ━━━━━○──      ⇱  ✕</text>
+</g>
+</g>
+</svg>

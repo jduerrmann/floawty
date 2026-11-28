@@ -4,7 +4,7 @@ area: ui
 tags: [tiles, logos, trademarks, license]
 status: active
 created: 2026-11-21
-updated: 2026-11-21
+updated: 2026-11-28
 source: visual plan "Startseite und Einstellungen neu gestalten", round 4, and the maintainer's answer, 2026-11-21
 ---
 
@@ -49,4 +49,6 @@ logo (colour, effects), which the glass tiles do.
 - The maintainer accepts the risk of a complaint or a takedown request; the
   maintainer was told the logos break typical brand rules by the glass effects.
 - README and the licence section name the trademark exception.
+- The README's tile picture shows the logos too (maintainer's OK, 2026-11-28;
+  [[readme-pictures-drawn-by-hand]]).
 - A new service needs its logo redrawn the same way, or an own symbol.

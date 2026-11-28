@@ -17,8 +17,9 @@ licence. Each logo is a trademark of its owner:
 | `crunchyroll.svg` | Crunchyroll | Crunchyroll, LLC |
 | `appletv.svg` | Apple TV | Apple Inc. |
 
-- floawty shows a logo only on the tile that opens the service, to name the service.
-  It implies no endorsement: floawty is not affiliated with, sponsored or approved by
+- floawty shows a logo only on the tile that opens the service, to name the service,
+  and in the README's picture of those tiles (`assets/readme/tiles.svg`, built from
+  these files and under this notice too). It implies no endorsement: floawty is not affiliated with, sponsored or approved by
   any of these companies.
 - **Provenance** (2026-11-21): nine logos were redrawn for floawty as plain SVG
   shapes by a coding agent, with circles, pills and curves placed by eye after the

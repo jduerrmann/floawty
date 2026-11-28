@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="320" viewBox="0 0 860 320" font-family="'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif" role="img" aria-label="The overlay's opacity slider turns it from solid to see-through; with click-through on, a click on a checkbox behind the overlay reaches the app underneath">
+<style>
+.wall{fill:#e9ecf8}.win{fill:#fff;stroke:#d5d8e6}.tb{fill:#f3f4fa}.ln{fill:#c9cce0}.row{stroke:#e6e8f2}.box{fill:#fff;stroke:#9a9db5}.tx{fill:#1c1d2b}.mut{fill:#585a70}.glass{fill:#fffffff0;stroke:#fff}.key{fill:#fff;stroke:#c9cce0}.acc{fill:#0e8ea6}.cur{fill:#1c1d2b;stroke:#fff}
+@media (prefers-color-scheme: dark){.wall{fill:#0f1226}.win{fill:#1a1c30;stroke:#2c2f4a}.tb{fill:#22253c}.ln{fill:#34385a}.row{stroke:#262942}.box{fill:#1a1c30;stroke:#5a5e80}.tx{fill:#ecebf5}.mut{fill:#a9a8bf}.glass{fill:#201e40f0;stroke:#ffffff22}.key{fill:#22253c;stroke:#3a3e60}.acc{fill:#22d3ee}.cur{fill:#fff;stroke:#1c1d2b}}
+.a{animation-duration:10s;animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+.vid{animation-name:vid}.bar{animation-name:bar}.knob{animation-name:knob}.fill{animation-name:fill;transform-box:fill-box;transform-origin:left}.mouse{animation-name:mouse}.keys{animation-name:keys}.dot{animation-name:dot}.hint{animation-name:hint}.check{animation-name:check}.ring{animation-name:ring;transform-box:fill-box;transform-origin:center}
+.jf{animation:swim 3.2s ease-in-out infinite}
+@keyframes vid{0%,16%{opacity:1}24%,28%{opacity:.7}36%,92%{opacity:.4}96%,100%{opacity:1}}
+@keyframes bar{0%,11%{opacity:0}13%,44%{opacity:1}48%,100%{opacity:0}}
+@keyframes knob{0%,16%{transform:translateX(0)}24%,28%{transform:translateX(-30px)}36%,92%{transform:translateX(-60px)}96%,100%{transform:translateX(0)}}
+@keyframes fill{0%,16%{transform:scaleX(1)}24%,28%{transform:scaleX(.7)}36%,92%{transform:scaleX(.4)}96%,100%{transform:scaleX(1)}}
+@keyframes mouse{0%,4%{transform:translate(300px,250px)}13%,16%{transform:translate(668px,99px)}24%,28%{transform:translate(638px,99px)}36%,40%{transform:translate(608px,99px)}48%,58%{transform:translate(380px,240px)}70%{transform:translate(768px,162px)}72%{transform:translate(768px,162px) scale(.82)}74%,86%{transform:translate(768px,162px)}100%{transform:translate(300px,250px)}}
+@keyframes keys{0%,49%{opacity:0;transform:translateY(8px)}51%,60%{opacity:1;transform:translateY(0)}63%,100%{opacity:0;transform:translateY(0)}}
+@keyframes dot{0%,54%{opacity:0}56%,92%{opacity:1}94%,100%{opacity:0}}
+@keyframes hint{0%,54%{opacity:0}56%,66%{opacity:1}69%,100%{opacity:0}}
+@keyframes check{0%,72%{opacity:0}73%,92%{opacity:1}95%,100%{opacity:0}}
+@keyframes ring{0%,72%{opacity:0;transform:scale(.3)}73%{opacity:.9;transform:scale(.3)}78%,100%{opacity:0;transform:scale(1.6)}}
+@keyframes swim{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}.vid{opacity:.4}.knob{transform:translateX(-60px)}.fill{transform:scaleX(.4)}.keys,.hint,.ring{opacity:0}.mouse{transform:translate(300px,250px)}}
+</style>
+<defs>
+<linearGradient id="v" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#312e81"/><stop offset=".55" stop-color="#5b21b6"/><stop offset="1" stop-color="#be185d"/></linearGradient>
+<clipPath id="vc"><rect width="300" height="170" rx="12"/></clipPath>
+<g id="jelly"><g fill="none" stroke="#fff8f4" stroke-width="19" stroke-linecap="round"><path d="M82 150c-16 22 10 30-6 56"/><path d="M128 150c-16 24 16 36 0 64"/><path d="M174 150c16 22-10 30 6 56"/></g><path d="M44 122C44 70 78 38 128 38s84 32 84 84v18c0 18-14 30-32 30H76c-18 0-32-12-32-30z" fill="#fff8f4"/><rect x="66" y="78" width="124" height="70" rx="28" fill="#1e1545"/><path d="M92 117q11-18 22 0M142 117q11-18 22 0" fill="none" stroke="#67e8f9" stroke-width="10" stroke-linecap="round"/></g>
+<path id="tick" d="M-5 0l3.5 3.5L5-4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</defs>
+<rect width="860" height="320" rx="16" class="wall"/>
+<rect x="40.5" y="28.5" width="779" height="263" rx="10" class="win"/>
+<path d="M41 58V38.5a10 10 0 0 1 10-10h758a10 10 0 0 1 10 10V58z" class="tb"/>
+<circle cx="62" cy="43" r="5" fill="#f26d6d"/><circle cx="80" cy="43" r="5" fill="#f2c14e"/><circle cx="98" cy="43" r="5" fill="#5ccf7a"/>
+<text x="120" y="48" font-size="12.5" class="mut">Tasks</text>
+<g>
+<path d="M64 112H796M64 152H796M64 192H796M64 232H796" class="row"/>
+<rect x="64" y="82" width="200" height="9" rx="4.5" class="ln"/><rect x="64" y="122" width="260" height="9" rx="4.5" class="ln"/><rect x="64" y="162" width="180" height="9" rx="4.5" class="ln"/><rect x="64" y="202" width="240" height="9" rx="4.5" class="ln"/><rect x="64" y="242" width="150" height="9" rx="4.5" class="ln"/>
+<rect x="760.5" y="78.5" width="17" height="17" rx="4" class="acc"/><use href="#tick" transform="translate(769 87)"/>
+<rect x="760.5" y="118.5" width="17" height="17" rx="4" class="acc"/><use href="#tick" transform="translate(769 127)"/>
+<rect x="760.5" y="158.5" width="17" height="17" rx="4" class="box"/>
+<g class="a check"><rect x="760.5" y="158.5" width="17" height="17" rx="4" class="acc"/><use href="#tick" transform="translate(769 167)"/></g>
+<rect x="760.5" y="198.5" width="17" height="17" rx="4" class="box"/>
+<rect x="760.5" y="238.5" width="17" height="17" rx="4" class="box"/>
+</g>
+<g class="a keys" font-size="13" text-anchor="middle">
+<rect x="64.5" y="262.5" width="44" height="22" rx="5" class="key"/><text x="86.5" y="278" class="tx">Ctrl</text>
+<rect x="114.5" y="262.5" width="40" height="22" rx="5" class="key"/><text x="134.5" y="278" class="tx">Alt</text>
+<rect x="160.5" y="262.5" width="50" height="22" rx="5" class="key"/><text x="185.5" y="278" class="tx">Shift</text>
+<rect x="216.5" y="262.5" width="28" height="22" rx="5" class="key"/><text x="230.5" y="278" class="tx">D</text>
+</g>
+<g transform="translate(500 82)">
+<g class="a vid">
+<rect x="-1" y="3" width="302" height="174" rx="13" fill="#000" opacity=".2"/>
+<g clip-path="url(#vc)"><rect width="300" height="170" fill="url(#v)"/><circle cx="60" cy="36" r="64" fill="#f472b6" opacity=".25"/><circle cx="256" cy="150" r="74" fill="#22d3ee" opacity=".18"/><g class="jf"><use href="#jelly" transform="translate(116 34) scale(.27)"/></g></g>
+<rect x=".5" y=".5" width="299" height="169" rx="12" fill="none" stroke="#fff" stroke-opacity=".35"/>
+</g>
+<g class="a bar">
+<rect x="6" y="6" width="288" height="26" rx="8" class="glass"/>
+<g fill="#8a8aa3"><circle cx="15" cy="15" r="1.4"/><circle cx="20" cy="15" r="1.4"/><circle cx="15" cy="20" r="1.4"/><circle cx="20" cy="20" r="1.4"/><circle cx="15" cy="25" r="1.4"/><circle cx="20" cy="25" r="1.4"/></g>
+<path d="M40 14l-5 5 5 5" fill="none" stroke="#8a8aa3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="70" y="17.5" width="100" height="3" rx="1.5" fill="#8a8aa3" opacity=".4"/>
+<rect x="70" y="17.5" width="100" height="3" rx="1.5" class="a fill acc"/>
+<g class="a knob"><circle cx="170" cy="19" r="6" class="acc"/></g>
+<g fill="#8a8aa3"><rect x="190" y="13" width="12" height="12" rx="3"/><rect x="212" y="13" width="12" height="12" rx="3"/><rect x="234" y="13" width="12" height="12" rx="3"/><rect x="256" y="13" width="12" height="12" rx="3" opacity=".7"/></g>
+<path d="M276 14l8 8M284 14l-8 8" stroke="#8a8aa3" stroke-width="1.8" stroke-linecap="round"/>
+</g>
+<g class="a hint"><rect x="6" y="4" width="274" height="24" rx="6" class="glass"/><text x="272" y="20.5" font-size="11" text-anchor="end" class="tx">Click-through is on – Ctrl+Alt+Shift+D turns it off</text></g>
+<g class="a dot"><circle cx="288" cy="12" r="5" fill="#000" opacity=".5"/><circle cx="288" cy="12" r="4" fill="#22d3ee"/></g>
+</g>
+<circle cx="769" cy="167" r="14" fill="none" stroke="#22d3ee" stroke-width="2" class="a ring"/>
+<g class="a mouse"><path d="M0 0v18l5-4.5 3.5 7.5 3-1.4-3.4-7.3H15z" class="cur" stroke-width="1.2" stroke-linejoin="round"/></g>
+</svg>

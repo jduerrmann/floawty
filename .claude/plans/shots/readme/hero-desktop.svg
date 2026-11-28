@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="460" viewBox="0 0 860 460" font-family="'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif">
+<style>
+.wall{fill:#e9ecf8}.win{fill:#ffffff}.edge{stroke:#d5d8e6}.tb{fill:#f3f4fa}.ln{fill:#c9cce0}.ln2{fill:#9fb7e8}.ln3{fill:#e7a6c4}.tx{fill:#1c1d2b}.mut{fill:#585a70}.chip{fill:#ffffffd9}.cur{fill:#1c1d2b;stroke:#fff}
+@media (prefers-color-scheme: dark){.wall{fill:#0f1226}.win{fill:#1a1c30}.edge{stroke:#2c2f4a}.tb{fill:#22253c}.ln{fill:#34385a}.ln2{fill:#3f5a96}.ln3{fill:#8a4568}.tx{fill:#ecebf5}.mut{fill:#a9a8bf}.chip{fill:#201e40e6}.cur{fill:#fff;stroke:#1c1d2b}}
+.ov{animation:move 12s cubic-bezier(.2,.8,.2,1) infinite}
+.op{animation:op 12s ease-in-out infinite}
+.ct{animation:ct 12s linear infinite}
+.mouse{animation:mouse 12s cubic-bezier(.4,0,.2,1) infinite}
+.jf{animation:swim 3s ease-in-out infinite}
+.prog{animation:prog 12s linear infinite;transform-box:fill-box;transform-origin:left}
+.caret{animation:blink 1s steps(1) infinite}
+.type{animation:type 12s steps(14) infinite;transform-box:fill-box;transform-origin:left}
+.chipop{animation:chipop 12s ease infinite}
+@keyframes move{0%,52%{transform:translate(0,0)}60%{transform:translate(-4px,-232px)}63%{transform:translate(0,-236px)}63.1%,88%{transform:translate(0,-236px)}96%,100%{transform:translate(0,0)}}
+@keyframes op{0%,12%{opacity:1}20%,88%{opacity:.45}96%,100%{opacity:1}}
+@keyframes chipop{0%,10%{opacity:0}14%,24%{opacity:1}28%,100%{opacity:0}}
+@keyframes ct{0%,28%{opacity:0}31%,46%{opacity:1}50%,100%{opacity:0}}
+@keyframes mouse{0%,26%{transform:translate(380px,120px)}36%{transform:translate(640px,360px)}42%{transform:translate(640px,360px)}44%{transform:translate(640px,360px) scale(.85)}46%,50%{transform:translate(640px,360px)}54%{transform:translate(700px,350px)}62%{transform:translate(700px,114px)}70%,100%{transform:translate(380px,120px)}}
+@keyframes swim{50%{transform:translateY(-8px)}}
+@keyframes prog{0%{transform:scaleX(.05)}100%{transform:scaleX(1)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes type{0%,40%{transform:scaleX(0)}48%,100%{transform:scaleX(1)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}.op{opacity:.85}}
+</style>
+<defs>
+<linearGradient id="v" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#312e81"/><stop offset=".55" stop-color="#5b21b6"/><stop offset="1" stop-color="#be185d"/></linearGradient>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6467f1"/><stop offset=".5" stop-color="#7d3ced"/><stop offset="1" stop-color="#dc2978"/></linearGradient>
+<clipPath id="vc"><rect width="300" height="170" rx="12"/></clipPath>
+</defs>
+<rect width="860" height="460" rx="16" class="wall"/>
+<!-- editor window, someone else's work -->
+<g>
+<rect x="40" y="36" width="600" height="388" rx="10" class="win edge" stroke-width="1"/>
+<rect x="40.5" y="36.5" width="599" height="32" rx="10" class="tb"/>
+<circle cx="62" cy="52" r="5" fill="#f26d6d"/><circle cx="80" cy="52" r="5" fill="#f2c14e"/><circle cx="98" cy="52" r="5" fill="#5ccf7a"/>
+<text x="120" y="57" font-size="12.5" class="mut">report.md – your work</text>
+<rect x="64" y="94" width="220" height="12" rx="6" class="tx" opacity=".85"/>
+<rect x="64" y="124" width="480" height="9" rx="4.5" class="ln"/>
+<rect x="64" y="144" width="420" height="9" rx="4.5" class="ln"/>
+<rect x="64" y="164" width="510" height="9" rx="4.5" class="ln"/>
+<rect x="64" y="196" width="160" height="10" rx="5" class="ln2"/>
+<rect x="64" y="222" width="470" height="9" rx="4.5" class="ln"/>
+<rect x="64" y="242" width="380" height="9" rx="4.5" class="ln"/>
+<rect x="64" y="262" width="440" height="9" rx="4.5" class="ln3" opacity=".6"/>
+<rect x="64" y="294" width="500" height="9" rx="4.5" class="ln"/>
+<rect x="64" y="314" width="300" height="9" rx="4.5" class="ln"/>
+<rect x="64" y="346" width="230" height="9" rx="4.5" class="ln2 type"/>
+<rect x="296" y="342" width="2" height="17" class="tx caret"/>
+</g>
+<!-- the floawty overlay -->
+<g class="ov"><g transform="translate(520 250)"><g class="op">
+<rect x="-1" y="2" width="302" height="174" rx="13" fill="#000" opacity=".18"/>
+<g clip-path="url(#vc)">
+<rect width="300" height="170" fill="url(#v)"/>
+<circle cx="70" cy="40" r="60" fill="#f472b6" opacity=".25"/>
+<circle cx="250" cy="150" r="70" fill="#22d3ee" opacity=".18"/>
+<g class="jf"><g transform="translate(118 30) scale(.25)">
+<g fill="none" stroke="#fff8f4" stroke-width="19" stroke-linecap="round"><path d="M82 150c-16 22 10 30-6 56"/><path d="M128 150c-16 24 16 36 0 64"/><path d="M174 150c16 22-10 30 6 56"/></g>
+<path d="M44 122C44 70 78 38 128 38s84 32 84 84v18c0 18-14 30-32 30H76c-18 0-32-12-32-30z" fill="#fff8f4"/>
+<rect x="66" y="78" width="124" height="70" rx="28" fill="#1e1545"/>
+<path d="M92 117q11-18 22 0M142 117q11-18 22 0" fill="none" stroke="#67e8f9" stroke-width="10" stroke-linecap="round"/>
+</g></g>
+<rect x="12" y="156" width="276" height="4" rx="2" fill="#fff" opacity=".25"/>
+<rect x="12" y="156" width="276" height="4" rx="2" fill="#22d3ee" class="prog"/>
+</g>
+<rect x=".5" y=".5" width="299" height="169" rx="12" fill="none" stroke="#fff" stroke-opacity=".35"/>
+</g>
+<g class="chipop"><rect x="92" y="-36" width="116" height="26" rx="13" class="chip"/><text x="150" y="-18.5" font-size="12.5" text-anchor="middle" class="tx">opacity 45 %</text></g>
+<g class="ct"><rect x="88" y="-36" width="124" height="26" rx="13" class="chip"/><circle cx="104" cy="-23" r="4" fill="#22d3ee"/><text x="156" y="-18.5" font-size="12.5" text-anchor="middle" class="tx">click-through</text></g>
+</g></g>
+<!-- the mouse -->
+<g class="mouse"><path d="M0 0v18l5-4.5 3.5 7.5 3-1.4-3.4-7.3H15z" class="cur" stroke-width="1.2" stroke-linejoin="round"/></g>
+</svg>
