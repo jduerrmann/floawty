@@ -45,7 +45,14 @@ and README, CHANGELOG and the notes describe the released state.
 - `npm run verify`, `npm run smoke:real`, `npm run measure`, fresh-Windows run, live
   checks (maintainer).
 
+## Evidence
+- 2026-11-28, local check of the CI-built `v0.1.0-rc.1` setup (CONTRIBUTING step 2):
+  downloaded, checksums verified, installed silently (exit 0), all hidden app tests
+  82/82 against the installed exe (`FLOAWTY_TEST_EXE`). Started from Claude Code, the
+  install lands in the Claude app's AppData container, not the real
+  `%LOCALAPPDATA%`; the maintainer's own install comes from Explorer.
+
 ## Resume here
 Ready: rel-04 to rel-06 are done, the short feeds since 2026-11-21. `v0.1.0-rc.1` is
-published (pre-release, CI-built). First: the local check of its setup (CONTRIBUTING
-step 2), then the fresh-Windows run and the rc.1 → rc.2 update path.
+published (pre-release, CI-built) and checked locally. Next: the fresh-Windows run and
+the rc.1 → rc.2 update path.
