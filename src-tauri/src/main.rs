@@ -12,6 +12,7 @@ mod fullscreen;
 mod geometry;
 mod hotkeys;
 mod hover;
+mod intro;
 mod logbook;
 mod mode;
 mod navigation;
@@ -95,6 +96,7 @@ fn setup(app: &AppHandle, webview: &str) -> tauri::Result<()> {
     let version = app.package_info().version.to_string();
     let build = distribution::Build::current().name();
     logbook::write(app, &logbook::startup_message(&version, build, webview));
+    let intro_due = intro::start(app, &version);
     if !app.state::<Overlay>().settings().graphics_acceleration {
         logbook::write(app, "graphics acceleration is off");
     }
@@ -108,7 +110,8 @@ fn setup(app: &AppHandle, webview: &str) -> tauri::Result<()> {
     overlay::place_and_show(app)?;
     let settings = app.state::<Overlay>().settings();
     hotkeys::register(app, &settings.hotkeys);
-    add_bar_and_last_service(app, settings.last_service);
+    // While the intro plays, its end reopens the last service (`intro::finish`).
+    add_bar_and_last_service(app, settings.last_service.filter(|_| !intro_due));
 
     watch_main_window(app);
     single_instance::listen(app);
@@ -159,6 +162,7 @@ fn main() {
             commands::set_bar_width,
             commands::tiles_state,
             commands::accept_notice,
+            commands::intro_finished,
             commands::set_custom_tiles,
             commands::open_service,
             commands::close_service,

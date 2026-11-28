@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="./style.css" />
     <link rel="stylesheet" href="./tiles.css" />
     <link rel="stylesheet" href="./settings.css" />
+    <link rel="stylesheet" href="./intro.css" />
   </head>
   <body>
     <main id="home" class="home" data-tauri-drag-region>
@@ -30,6 +31,22 @@
       </form>
       <p id="about" class="about" data-tauri-drag-region>floawty</p>
     </main>
+    <div id="intro" class="intro" tabindex="-1" data-tauri-drag-region hidden>
+      <img
+        class="intro-jellyfish"
+        src="./assets/brand/intro-jellyfish.svg"
+        alt=""
+        draggable="false"
+      />
+      <img
+        class="intro-name"
+        src="./assets/brand/intro-lettering.svg"
+        alt="floawty"
+        draggable="false"
+      />
+      <p id="intro-version" class="intro-version"></p>
+      <p id="intro-skip" class="intro-skip"></p>
+    </div>
     <section id="settings-panel" class="settings" aria-labelledby="settings-title" hidden>
       <header class="settings-header" data-tauri-drag-region>
         <h1 id="settings-title" data-tauri-drag-region></h1>

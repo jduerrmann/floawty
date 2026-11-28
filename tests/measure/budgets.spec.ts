@@ -7,7 +7,14 @@ import path from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { expect, test, type Page } from '@playwright/test';
 import { youtube } from '../../src/services/youtube/manifest';
-import { freshProfile, launch, startFloawty, type Profile, type RunningApp } from '../app';
+import {
+  freshProfile,
+  launch,
+  startFloawty,
+  type Profile,
+  type RunningApp,
+  type StartOptions,
+} from '../app';
 import { EXE } from '../tested-exe';
 
 const ROOT = path.join(import.meta.dirname, '..', '..');
@@ -154,17 +161,26 @@ test('download size and start time', async () => {
 });
 
 test('idle on the tiles, without the debug port', async () => {
-  const app = await startFloawty(plainStart());
+  await measureIdle('idle');
+});
+
+// A new version: the intro plays once, then floawty idles on the tiles.
+test('idle after the intro, without the debug port', async () => {
+  await measureIdle('idle-after-intro', { introDue: true });
+});
+
+async function measureIdle(scenario: string, options: StartOptions = {}): Promise<void> {
+  const app = await startFloawty(plainStart(), [], false, options);
   try {
     await delay(SETTLE_MS);
-    const idle = measure('idle', app.pid);
-    console.log(readFileSync(path.join(RESULTS, `${APP}-idle-hosts.txt`), 'utf8'));
+    const idle = measure(scenario, app.pid);
+    console.log(readFileSync(path.join(RESULTS, `${APP}-${scenario}-hosts.txt`), 'utf8'));
     expect(idle.ramMB).toBeLessThanOrEqual(BUDGET.idleMB);
     expect(idle.cpu).toBeLessThan(BUDGET.idleCpu);
   } finally {
     await app.stop();
   }
-});
+}
 
 test('idle after pointing at every tile', async () => {
   await measureAfterHover('idle-after-hover');

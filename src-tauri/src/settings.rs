@@ -158,6 +158,8 @@ pub struct Settings {
     /// On keeps a page's fullscreen inside the window, in both modes; off fills the screen.
     pub fullscreen_in_window: bool,
     pub keep_awake: KeepAwake,
+    /// The app version the intro last greeted; stays a string, another type would reset the file.
+    pub intro_seen_version: Option<String>,
     /// Keys this version does not know, kept so saving never loses a newer floawty's settings.
     #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
@@ -187,6 +189,7 @@ impl Default for Settings {
             always_on_top: true,
             fullscreen_in_window: true,
             keep_awake: KeepAwake::Off,
+            intro_seen_version: None,
             extra: serde_json::Map::new(),
         }
     }
@@ -270,9 +273,16 @@ mod tests {
     }
 
     #[test]
+    fn a_file_from_before_the_intro_has_greeted_no_version() {
+        let settings = parse(r#"{ "version": 1, "noticeAccepted": true }"#);
+        assert_eq!(settings.intro_seen_version, None);
+    }
+
+    #[test]
     fn custom_tiles_and_the_last_service_survive_a_round_trip() {
         let settings = Settings {
             notice_accepted: true,
+            intro_seen_version: Some("0.1.0".into()),
             custom_tiles: vec![CustomTile {
                 id: "custom-1".into(),
                 name: "My stream".into(),

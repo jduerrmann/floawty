@@ -116,6 +116,16 @@ page inside the main window.
   above the tiles without taking room; `home.ts` makes the tile area inert until OK
   and focuses OK, again when the settings close. Narrow (< 360 px) or flat (< 200 px) windows put OK beside the text;
   the text scrolls only where it cannot fit (`tests/adapters/first-start-notice.spec.ts`, headless).
+- Brand intro ([[brand-intro]]): at start `intro::start` compares `introSeenVersion`
+  with the app version, stores the new one at once and holds the last service back;
+  `tiles_state` says `introDue` while the page has not reported the end, so a reload
+  replays it. `#intro` lies over everything (bar area too) and keeps the focus: a timer
+  (2 s, 1 s still), a mousedown (the drag still starts) or any key (swallowed, its
+  autorepeat too until keyup) ends it, opening the settings too, also when they are
+  already open as a reloaded page starts; then the element leaves the page (at once
+  when not due), a waiting notice gets the focus, and once the settings are closed the
+  page calls `intro_finished`, which reopens the last service only the first time. The images are `src/assets/brand/intro-*.svg`, checked against
+  the icon master in `src/app-icon.test.ts`.
 - "+" is a mask in the text colour, so it follows a chosen theme.
 - The release CSS targets Chrome 123 (`build.cssTarget`), so `light-dark()` stays
   native and a part can pin its colour scheme; WebView2 is evergreen.
@@ -132,6 +142,7 @@ page inside the main window.
 | `src/custom-tiles.ts` | own pages: name and URL rules, https added, duplicates, allowed domain = host without `www.` | Vitest |
 | `src/opening.ts` | which tile shows the opening: the click at once, then the shell's `opening` | Vitest |
 | `src/tiles.ts`, `src/home.ts` | tiles, opening mark, options menu (rename, remove; a popover in the top layer, placed by the ⋯ button and kept inside the window), add/rename form, first-start notice | Playwright |
+| `src/intro.ts`, `src/intro-plan.ts`, `src/intro.css`, `src-tauri/src/intro.rs` | brand intro: due, kind (first, update), length, end and report | Vitest, unit, `tests/intro.spec.ts` |
 | `src/tilt.ts` | `tiltOf` (tilt that stays in the box), `tiltStyle` (its custom properties) | Vitest, `tests/adapters/tile-hover.spec.ts` |
 | `src/tile-colors.ts` | `labelShade`, `contrastWithWhite`, the own-page colour | Vitest |
 | `src/tokens.css`, `src/style.css`, `src/tiles.css` | design values as `light-dark()` pairs, page and glass cards, tiles | Playwright (fit), screenshots |
@@ -142,9 +153,9 @@ page inside the main window.
 | `src-tauri/src/sign_in.rs`, `sign_in_window.rs` | sign-in pop-ups: open, navigation, title and place (pure); the owned window and its close watcher | unit, `tests/sign-in.spec.ts` |
 | `src/services/_zoom/page.ts` | in every service: frozen `__floawtyZoom(on)` (a frozen no-op outside http(s)); scales the largest video to the view's width when on, the view is wider than 16:9 (× 1.01), the picture (letterboxed by `object-fit: contain`) fills ≥ 95 % of the height, the box is centred, the page applies no transform of its own and the scale is ≤ 1.5; window `resize`, captured `loadedmetadata`/`resize` and a ResizeObserver on the main video, no polling | `tests/adapters/zoom.spec.ts` |
 | `src/services/netflix/page.ts` | no page scrollbar on `/watch/` (Navigation API follows page changes) | `tests/adapters/netflix.spec.ts` |
-| `src-tauri/src/commands.rs` | `tiles_state`, `accept_notice`, `set_custom_tiles`, `open_service` / `close_service` (async) | Playwright |
+| `src-tauri/src/commands.rs` | `tiles_state`, `accept_notice`, `intro_finished` (async), `set_custom_tiles`, `open_service` / `close_service` (async) | Playwright |
 
-Settings gain `noticeAccepted`, `customTiles`, `lastService` (id, URL, allowed
+Settings gain `noticeAccepted`, `introSeenVersion`, `customTiles`, `lastService` (id, URL, allowed
 domains, sign-in hosts) and the hotkey `playPause` (Ctrl+Alt+Shift+Space): it pauses every playing video and audio,
 or else plays the video across the middle of the window (else the page's only video) –
 `src-tauri/src/play_pause.js`, tested in `tests/adapters/play-pause.spec.ts`; feeds like
@@ -152,7 +163,8 @@ TikTok keep the previous item's video in the page.
 
 Tests run the release build with `FLOAWTY_DATA_DIR` and `WEBVIEW2_USER_DATA_FOLDER`
 set to fresh temporary folders (`tests/app.ts`), so they never touch the user's data,
-and with `--mute-audio`, so they stay silent.
+and with `--mute-audio`, so they stay silent. `startFloawty` marks the tested version
+greeted in that folder (`tests/intro-seen.ts`) unless a test passes `introDue`.
 
 ## Known gaps
 

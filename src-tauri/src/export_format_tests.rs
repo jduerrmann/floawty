@@ -75,6 +75,7 @@ fn local() -> Settings {
         window: Some(rect),
         notice_accepted: true,
         update_check: true,
+        intro_seen_version: Some("0.1.0".into()),
         last_service: Some(OpenService {
             id: "netflix".into(),
             url: "https://www.netflix.com/browse".into(),
@@ -346,7 +347,8 @@ fn an_import_replaces_the_tiles_as_a_whole() {
 fn an_import_never_touches_what_stays_on_this_pc() {
     let hostile = r#", "noticeAccepted": false, "updateCheck": false, "mode": "floaty",
         "floaty": { "x": 1, "y": 2, "width": 3, "height": 4 }, "window": null,
-        "floatyPortrait": null, "lastService": null, "theme": "dark""#;
+        "floatyPortrait": null, "lastService": null, "introSeenVersion": "9.9.9",
+        "theme": "dark""#;
     let imported = check_import(&with(hostile), &local()).unwrap();
     assert_eq!(
         imported,

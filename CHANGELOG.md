@@ -9,6 +9,9 @@ User-facing changes, in plain language. Format based on
 - On the start page the light on a tile now sits under the mouse pointer, down to the
   name, and glides after it. A tile settles back softly, gives a little when clicked,
   and its logo casts a shadow away from the light.
+- floawty greets you with a short intro: the jellyfish swims in on floawty's colours,
+  on the first start and once after every update, then with the new version number.
+  A click or any key skips it; with animations off it stands still for a second.
 
 ## [0.1.0-rc.1] - 2026-11-28
 
