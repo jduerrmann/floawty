@@ -131,8 +131,10 @@ jobs:
           url="https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/$setup"
           node scripts/changelog-section.mjs "$version" notes.md
           node scripts/latest-json.mjs "$version" "$url" "release/$setup.sig" release/latest.json notes.md
+          # The signature lives in latest.json; a .sig next to the setup would only repeat it.
+          rm "release/$setup.sig"
           cd release
-          sha256sum "$setup" "floawty-$version-portable.exe" "$setup.sig" latest.json > SHA256SUMS.txt
+          sha256sum "$setup" "floawty-$version-portable.exe" latest.json > SHA256SUMS.txt
           sha256sum -c SHA256SUMS.txt
           cat SHA256SUMS.txt
 
