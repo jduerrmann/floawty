@@ -23,11 +23,13 @@ vanished. The maintainer wanted the form to lie over the tiles instead.
   focus. On close the focus goes back to the tile it was for, or to "+".
 - In windows too flat for the card it scrolls inside itself, and an error scrolls into
   view.
+- Escape and a click on the dimmed ground beside the card close it like Cancel
+  (maintainer, 2026-11-28); so that ground is no drag region for the window.
 
 ## Alternatives
 - At the bottom over the last row, tiles not dimmed and still clickable – not chosen.
 
 ## Consequences
-- Escape and a click on the dimmed ground do not close the card (open question).
 - `tests/tiles.spec.ts` checks that the tiles keep their size, that the tile area is
-  inert while the card is open, and where the focus goes after Save, Cancel and Rename.
+  inert while the card is open, that Escape and the ground close it, and where the focus
+  goes after Save, Cancel and Rename.

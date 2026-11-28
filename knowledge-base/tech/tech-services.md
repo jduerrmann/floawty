@@ -116,7 +116,8 @@ page inside the main window.
   `.card-ground` dims the page above the tiles without taking room, so the tiles keep
   their size; `home.ts` makes the tile area inert while either card is open. The notice
   waits for OK and focuses it, again when the settings close; the form is a modal
-  dialog that focuses the name, closes on Save or Cancel and gives the focus back to
+  dialog that focuses the name, closes on Save, Cancel, Escape or a click on its ground
+  (no drag region there) and gives the focus back to
   its tile or "+" ([[add-page-form-over-tiles]], `tests/tiles.spec.ts`). Narrow (< 360 px) or flat (< 200 px) windows put OK beside the text;
   the text scrolls only where it cannot fit (`tests/adapters/first-start-notice.spec.ts`, headless).
 - Brand intro ([[brand-intro]]): at start `intro::start` compares `introSeenVersion`

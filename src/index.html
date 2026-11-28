@@ -20,8 +20,8 @@
       <div id="tiles-area" class="tiles-area" data-tauri-drag-region>
         <ul id="tiles" class="tiles"></ul>
       </div>
-      <div id="tile-form-ground" class="card-ground" data-tauri-drag-region hidden>
-        <form id="tile-form" class="tile-form" role="dialog" aria-modal="true">
+      <div id="tile-form-ground" class="card-ground" hidden>
+        <form id="tile-form" class="tile-form" role="dialog" aria-modal="true" tabindex="-1">
           <label><span id="tile-name-label"></span><input id="tile-name" maxlength="80" /></label>
           <label><span id="tile-url-label"></span><input id="tile-url" inputmode="url" /></label>
           <p id="tile-error" class="tile-error" role="alert"></p>

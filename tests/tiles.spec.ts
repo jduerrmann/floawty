@@ -207,6 +207,41 @@ test('the add-page form lies over the tiles and leaves them as they are', async 
   }
 });
 
+test('Escape or a click on the dimmed ground closes the add-page card like Cancel', async () => {
+  const app = await launch(freshProfile());
+  const home = app.home;
+  try {
+    await home.locator('#notice-ok').click();
+    const ground = home.locator('#tile-form-ground');
+    await home.locator('.tile-add').click();
+    await home.locator('#tile-name').fill('Not saved');
+    await home.keyboard.press('Escape');
+    await expect(ground).toBeHidden();
+    await expect(home.locator('.tile-add')).toBeFocused();
+    await home.locator('.tile-add').click();
+    // A click on the card itself keeps it open, and Escape still reaches it afterwards.
+    await home.locator('#tile-form').click({ position: { x: 5, y: 5 } });
+    await expect(ground).toBeVisible();
+    await home.keyboard.press('Escape');
+    await expect(ground).toBeHidden();
+    await home.locator('.tile-add').click();
+    const box = await ground.boundingBox();
+    const corner = { x: (box?.x ?? 0) + 4, y: (box?.y ?? 0) + (box?.height ?? 0) - 4 };
+    // A selection dragged out of a field and released on the ground is no click on it.
+    const field = await home.locator('#tile-name').boundingBox();
+    await home.mouse.move((field?.x ?? 0) + 10, (field?.y ?? 0) + 10);
+    await home.mouse.down();
+    await home.mouse.move(corner.x, corner.y, { steps: 4 });
+    await home.mouse.up();
+    await expect(ground).toBeVisible();
+    await home.mouse.click(corner.x, corner.y);
+    await expect(ground).toBeHidden();
+    await expect(home.locator('li.custom')).toHaveCount(0);
+  } finally {
+    await app.stop();
+  }
+});
+
 test('renaming an own page uses the same card and gives the focus back to its tile', async () => {
   const app = await launch(freshProfile());
   const home = app.home;

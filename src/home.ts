@@ -61,6 +61,22 @@ function closeForm(list: HTMLElement, tileId: string | null): void {
   list.querySelector<HTMLElement>(target)?.focus();
 }
 
+// The card is a dialog: Escape and a click beside it leave it as Cancel does.
+function wireCancel(cancel: () => void): void {
+  const ground = element('tile-form-ground');
+  // A selection dragged out of a field ends its click on the ground; only a press there counts.
+  let pressedOnGround = false;
+  element('tile-cancel').onclick = cancel;
+  ground.onmousedown = (event) => (pressedOnGround = event.target === ground);
+  ground.onclick = (event) => {
+    if (pressedOnGround && event.target === ground) cancel();
+  };
+  // A held Escape from the bar repeats into the page; only a fresh press closes.
+  ground.onkeydown = (event) => {
+    if (event.key === 'Escape' && !event.repeat) cancel();
+  };
+}
+
 /** Shows the home page; the returned view marks the tile whose service opens. */
 export function startHome(language: Language): StateView {
   let opening = NOT_OPENING;
@@ -149,7 +165,7 @@ async function showTiles(
     save(renaming ? tiles.map((other) => (other.id === tile.id ? tile : other)) : [...tiles, tile]);
     closeForm(list, tile.id);
   };
-  element('tile-cancel').onclick = () => closeForm(list, renaming?.id ?? null);
+  wireCancel(() => closeForm(list, renaming?.id ?? null));
 
   showNotice(language, state.noticeAccepted);
   labelForm(language);
