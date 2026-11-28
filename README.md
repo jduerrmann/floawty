@@ -72,14 +72,14 @@ waits while your mouse is over floawty. It never likes, follows, comments or ski
 ### Your services, one click away
 
 <p align="center">
-  <img src="assets/readme/tiles.svg" alt="floawty's home: tiles for YouTube, YouTube Shorts, TikTok, Twitch, Netflix, Prime Video, Disney+, RTL+, Crunchyroll and Apple TV, and Add page, light up under the mouse" width="860">
+  <img src="assets/readme/tiles.svg" alt="floawty's home with tiles for YouTube, YouTube Shorts, TikTok, Twitch, Netflix, Prime Video, Disney+, RTL+, Crunchyroll and Apple TV: the mouse wanders over a few, which tilt and light up under it, then clicks Prime Video, which opens while the others step back" width="860">
 </p>
 
 Missing a service? Add any website as your own tile: give it a name and its web
 address, and it opens in floawty like the others.
 
 <p align="center">
-  <img src="assets/readme/add-page.svg" alt="A click on Add page opens a form; the name Plex and the web address app.plex.tv are typed in, and Save adds a Plex tile with a globe" width="860">
+  <img src="assets/readme/add-page.svg" alt="A click on Add page opens a form over the dimmed tiles; the name Plex and the web address app.plex.tv are typed in, and Save adds a Plex tile with a globe" width="860">
 </p>
 
 ## Promises

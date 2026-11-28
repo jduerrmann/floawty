@@ -28,7 +28,11 @@ floawty's UI is HTML in WebView2, and a real video can't be shown.
 - Scenes show only what the app does, with its real controls and texts: the opacity
   slider in the bar, the click-through dot and hint with `Ctrl+Alt+Shift+D`, snapping
   flush to corners, the auto mode moving on as a short ends (pause set to 0 s), the
-  "Add page" form and an own page's globe tile.
+  tilt, light and floating logo of a hovered tile (after `src/tilt.ts`, its perspective
+  turned into a flat matrix through three corners), the opening state after a click,
+  the "Add page" card over the dimmed tiles and an own page's globe tile.
+- The pointer moves like a person choosing: a smooth path over a few tiles with
+  pauses, then one click; never a mechanical sweep over every tile.
 - `tiles.svg` and `add-page.svg` are drawn after reference shots of the real home
   page (720 × 405, light and dark, taken once in the adapter browser, not kept): its
   grid, the redrawn service logos in tile order, the tile colours of
