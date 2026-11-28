@@ -3,6 +3,9 @@
 const MAX_DEGREES = 7;
 const VIEW_DISTANCE = 2.5;
 const FLOAT_PERCENT = 3;
+// The logo's shadow falls up to this far away from the light, below a small drop.
+const SHADOW_REACH_PX = 3;
+const SHADOW_DROP_PX = 2;
 
 /** The pointer within the tile, 0 to 1 from the top left. */
 export interface Pointer {
@@ -37,7 +40,7 @@ export function tiltOf(pointer: Pointer, { width, height }: Size): Tilt {
   };
 }
 
-/** The same as custom properties for tiles.css, with the light and the floating logo. */
+/** The same as custom properties for tiles.css, with the light, the floating logo and its shadow. */
 export function tiltStyle(pointer: Pointer, size: Size): Record<string, string> {
   const { rotateX, rotateY, back, perspective } = tiltOf(pointer, size);
   const [x, y] = [clamp(pointer.x), clamp(pointer.y)];
@@ -46,6 +49,8 @@ export function tiltStyle(pointer: Pointer, size: Size): Record<string, string> 
     '--light-y': `${y * 100}%`,
     '--float-x': `${(x - 0.5) * 2 * FLOAT_PERCENT}%`,
     '--float-y': `${(y - 0.5) * 2 * FLOAT_PERCENT}%`,
+    '--shadow-x': `${(0.5 - x) * 2 * SHADOW_REACH_PX}px`,
+    '--shadow-y': `${(0.5 - y) * 2 * SHADOW_REACH_PX + SHADOW_DROP_PX}px`,
     '--rotate-x': `${rotateX}deg`,
     '--rotate-y': `${rotateY}deg`,
     '--back': `${back}px`,

@@ -73,9 +73,23 @@ describe('tiltStyle', () => {
       '--light-y': '0%',
       '--float-x': '1.5%',
       '--float-y': '-3%',
+      '--shadow-x': '-1.5px',
+      '--shadow-y': '5px',
       '--perspective': '1000px',
       '--tile-width': '400px',
       '--tile-height': '200px',
     });
+  });
+});
+
+describe('the logo shadow', () => {
+  it('drops straight down under a pointer in the middle', () => {
+    const style = tiltStyle({ x: 0.5, y: 0.5 }, { width: 400, height: 200 });
+    expect([style['--shadow-x'], style['--shadow-y']]).toEqual(['0px', '2px']);
+  });
+
+  it('stays within reach for a pointer beyond the tile', () => {
+    const style = tiltStyle({ x: -3, y: 4 }, { width: 400, height: 200 });
+    expect([style['--shadow-x'], style['--shadow-y']]).toEqual(['3px', '-1px']);
   });
 });

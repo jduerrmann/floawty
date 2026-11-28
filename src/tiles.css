@@ -1,3 +1,16 @@
+/* Registered, so the light glides to the pointer instead of jumping; it rests at the top. */
+@property --light-x {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 50%;
+}
+
+@property --light-y {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 10%;
+}
+
 /* Colour-glass tiles: tinted at the top, a shade under the name that keeps white text at AA.
    Sizes follow width and height, so the name stays below the 60 % stop in any overlay shape. */
 .tile {
@@ -41,7 +54,7 @@
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 28%),
     0 6px 14px -9px color-mix(in srgb, var(--tint) 70%, var(--shadow-color));
-  transition: transform var(--ease);
+  transition: transform var(--ease-back);
 }
 
 /* The light with the glow lies under logo and name, the bright rim above them. */
@@ -56,12 +69,12 @@
   transition: opacity var(--ease);
 }
 
-/* The light ends above 60 %, where the shade under the name starts: AA has no room for more. */
+/* The light goes onto the name too: hovered, the name may fall below AA, a choice made for all tiles. */
 .tile-face::before {
   z-index: -1;
   background: radial-gradient(
-    45% 32% at var(--light-x, 50%) calc(var(--light-y, 30%) * 0.26),
-    rgb(255 255 255 / 28%),
+    50% 42% at var(--light-x) var(--light-y),
+    rgb(255 255 255 / 36%),
     transparent
   );
   box-shadow:
@@ -71,11 +84,7 @@
 
 .tile-face::after {
   padding: 2px;
-  background: radial-gradient(
-    50% 80% at var(--light-x, 50%) var(--light-y, 30%),
-    #ffffff,
-    transparent
-  );
+  background: radial-gradient(50% 80% at var(--light-x) var(--light-y), #ffffff, transparent);
   mask:
     linear-gradient(#000000 0 0) content-box exclude,
     linear-gradient(#000000 0 0);
@@ -88,9 +97,10 @@
   opacity: 1;
 }
 
+/* Without a pointer the light stands at the top, clear of the name's AA shade. */
 .tiles li:not(:hover) .tile:focus-visible .tile-face {
   --light-x: 50%;
-  --light-y: 30%;
+  --light-y: 10%;
 }
 
 .tile-symbol {
@@ -100,7 +110,7 @@
   margin: min(8cqi, 14cqb) 0 min(4cqi, 6cqb);
   object-fit: contain;
   filter: drop-shadow(0 1px 2px rgb(0 0 0 / 30%));
-  transition: transform var(--ease);
+  transition: transform var(--ease-back);
 }
 
 .tile-name {
@@ -154,18 +164,34 @@
 /* The ⋯ button rides on the face, so it turns round the face's centre, not its own. */
 .tiles .tile-more {
   transform-origin: calc(26px - var(--tile-width, 0px) / 2) calc(var(--tile-height, 0px) / 2 - 4px);
+  transition: transform var(--ease-back);
+}
+
+/* The face follows the pointer quickly and settles back slowly once it leaves. */
+.tiles li:hover :is(.tile-face, .tile-more, .tile-symbol) {
   transition: transform var(--ease);
+}
+
+/* A press sinks the face further back, which keeps every corner inside the box. */
+.tiles li:has(> .tile:active) {
+  --press: calc(var(--perspective, 1000px) * 0.03);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-still]) .tiles li:hover .tile-face,
   :root:not([data-still]) .tiles li:hover .tile-more {
-    transform: perspective(var(--perspective, 1000px)) translateZ(var(--back, 0px))
-      rotateX(var(--rotate-x, 0deg)) rotateY(var(--rotate-y, 0deg));
+    transform: perspective(var(--perspective, 1000px))
+      translateZ(calc(var(--back, 0px) - var(--press, 0px))) rotateX(var(--rotate-x, 0deg))
+      rotateY(var(--rotate-y, 0deg));
   }
 
   :root:not([data-still]) .tiles li:hover .tile-symbol {
     transform: translate(var(--float-x, 0%), var(--float-y, 0%)) scale(1.06);
+  }
+
+  /* Not on "+": its symbol is a mask, which would cut the shadow off. */
+  :root:not([data-still]) .tiles li:hover .tile:not(.tile-add) .tile-symbol {
+    filter: drop-shadow(var(--shadow-x, 0px) var(--shadow-y, 1px) 3px rgb(0 0 0 / 35%));
   }
 }
 
@@ -205,13 +231,13 @@
 @media (prefers-reduced-motion: reduce) {
   .tiles li .tile-face {
     --light-x: 50%;
-    --light-y: 30%;
+    --light-y: 10%;
   }
 }
 
 :root[data-still] .tiles li .tile-face {
   --light-x: 50%;
-  --light-y: 30%;
+  --light-y: 10%;
 }
 
 .tile-more:hover {

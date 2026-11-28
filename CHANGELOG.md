@@ -6,6 +6,10 @@ User-facing changes, in plain language. Format based on
 
 ## [Unreleased]
 
+- On the start page the light on a tile now sits under the mouse pointer, down to the
+  name, and glides after it. A tile settles back softly, gives a little when clicked,
+  and its logo casts a shadow away from the light.
+
 ## [0.1.0-rc.1] - 2026-11-28
 
 - "Update automatically" (off by default) checks GitHub at start and once a day. The

@@ -128,12 +128,18 @@ test('the ⋯ button stays in place on the face', async ({ page }) => {
   expect(button?.y).toBeCloseTo(mark?.y ?? NaN, 0);
 });
 
-test('reduced motion keeps the glow and drops the tilt', async ({ page }) => {
+test('reduced motion keeps the glow, the light at the top, and drops the tilt', async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await showHome(page, 480, 270, 11);
-  await pointTile(page, 1, { x: 0.9, y: 0.1 });
+  await pointTile(page, 1, { x: 0.9, y: 0.9 });
   const face = page.locator('.tile-face').nth(1);
   expect(await face.evaluate((element) => getComputedStyle(element).transform)).toBe('none');
+  const light = await face.evaluate((element) =>
+    ['--light-x', '--light-y'].map((name) => getComputedStyle(element).getPropertyValue(name)),
+  );
+  expect(light).toEqual(['50%', '10%']);
   await expect
     .poll(() => face.evaluate((element) => getComputedStyle(element, '::before').opacity))
     .toBe('1');
@@ -162,64 +168,224 @@ test('a glowing tile stays above its neighbour while it fades', async ({ page })
   await expect.poll(layer).toBe('0');
 });
 
+test('pressed, the face sinks back inside its box and the ⋯ button sinks with it', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await showHome(page, 1740, 994, 11);
+  await page.addStyleTag({ content: '* { transition: none !important; }' });
+  const item = page.locator('#tiles > li').nth(5);
+  await item.locator('.tile-face').evaluate((face) => {
+    const mark = document.createElement('i');
+    mark.className = 'mark';
+    mark.style.cssText = 'position:absolute;top:3px;right:3px;width:22px;height:22px';
+    face.append(mark);
+  });
+  await pointTile(page, 5, { x: 0.8, y: 0.2 });
+  const faceBox = () =>
+    item.locator('.tile-face').evaluate((face) => {
+      const tilted = face.getBoundingClientRect();
+      const box = face.closest('li')?.getBoundingClientRect() ?? tilted;
+      return {
+        area: tilted.width * tilted.height,
+        beyond: Math.max(
+          box.left - tilted.left,
+          tilted.right - box.right,
+          box.top - tilted.top,
+          tilted.bottom - box.bottom,
+        ),
+      };
+    });
+  const hovered = await faceBox();
+  await page.mouse.down();
+  const pressed = await faceBox();
+  expect(pressed.area).toBeLessThan(hovered.area * 0.98);
+  expect(pressed.beyond).toBeLessThanOrEqual(0.05);
+  const box = (selector: string) => item.locator(selector).boundingBox();
+  const [button, mark] = [await box('.tile-more'), await box('.mark')];
+  expect(button?.x).toBeCloseTo(mark?.x ?? NaN, 0);
+  expect(button?.y).toBeCloseTo(mark?.y ?? NaN, 0);
+  await page.mouse.up();
+});
+
+test('the ⋯ button turns back with the face, slower than it tilts', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await showHome(page, 1740, 994, 11);
+  const item = page.locator('#tiles > li').nth(5);
+  const durations = () =>
+    item.evaluate((element) =>
+      ['.tile-face', '.tile-more'].map(
+        (part) => getComputedStyle(element.querySelector(part) as Element).transitionDuration,
+      ),
+    );
+  const [face, button] = await durations();
+  expect(button).toBe(face);
+  await item.locator('.tile').hover();
+  const [hoveredFace, hoveredButton] = await durations();
+  expect(hoveredButton).toBe(hoveredFace);
+  expect(parseFloat(face ?? '')).toBeGreaterThan(parseFloat(hoveredFace ?? '') * 2);
+});
+
+test('the light glides to the pointer instead of jumping', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await showHome(page, 1740, 994, 11);
+  const item = page.locator('#tiles > li').first();
+  await item.locator('.tile').hover();
+  const started = await item.evaluate((element) => {
+    element.style.setProperty('--light-x', '90%');
+    const face = element.querySelector('.tile-face') as Element;
+    return getComputedStyle(face).getPropertyValue('--light-x');
+  });
+  expect(started).not.toBe('90%');
+  const now = () =>
+    item
+      .locator('.tile-face')
+      .evaluate((face) => getComputedStyle(face).getPropertyValue('--light-x'));
+  await expect.poll(now).toBe('90%');
+});
+
+test("the logo's shadow falls away from the light", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await showHome(page, 1740, 994, 11);
+  await page.addStyleTag({ content: '* { transition: none !important; }' });
+  await pointTile(page, 2, { x: 0.1, y: 0.1 });
+  const filter = await page
+    .locator('.tile-symbol')
+    .nth(2)
+    .evaluate((symbol) => getComputedStyle(symbol).filter);
+  const [x = NaN, y = NaN] = (filter.match(/(-?[\d.]+)px (-?[\d.]+)px/) ?? []).slice(1).map(Number);
+  expect(x).toBeGreaterThan(1);
+  expect(y).toBeGreaterThan(x);
+});
+
 // The GPU rounds a gradient by a step of 255 between two paints; light would add dozens.
 const ROUNDING = 2;
 
-/** How much brighter the brightest changed colour channel got, in steps of 255. */
-function rise(page: Page, before: Buffer, after: Buffer): Promise<number> {
+interface Picture {
+  width: number;
+  height: number;
+  data: number[];
+}
+
+/** Decodes two screenshots of the same place into RGBA arrays. */
+function decode(page: Page, before: Buffer, after: Buffer): Promise<Picture[]> {
   return page.evaluate(
-    async (sources) => {
-      const read = async (source: string): Promise<Uint8ClampedArray> => {
-        const image = new Image();
-        image.src = source;
-        await image.decode();
-        const context = new OffscreenCanvas(image.width, image.height).getContext('2d');
-        if (!context) throw new Error('no canvas');
-        context.drawImage(image, 0, 0);
-        return context.getImageData(0, 0, image.width, image.height).data;
-      };
-      const [dark, lit] = [await read(sources[0] ?? ''), await read(sources[1] ?? '')];
-      return lit.reduce((most, value, index) => Math.max(most, value - (dark[index] ?? 0)), 0);
-    },
+    async (sources) =>
+      Promise.all(
+        sources.map(async (source) => {
+          const image = new Image();
+          image.src = source;
+          await image.decode();
+          const context = new OffscreenCanvas(image.width, image.height).getContext('2d');
+          if (!context) throw new Error('no canvas');
+          context.drawImage(image, 0, 0);
+          const { data } = context.getImageData(0, 0, image.width, image.height);
+          return { width: image.width, height: image.height, data: [...data] };
+        }),
+      ),
     [before, after].map((image) => `data:image/png;base64,${image.toString('base64')}`),
   );
 }
 
-// The shade under the name is the lightest that reaches AA, so any light on it would break AA.
+/** How much brighter the brightest changed colour channel got, in steps of 255. */
+async function rise(page: Page, before: Buffer, after: Buffer): Promise<number> {
+  const [dark, lit] = await decode(page, before, after);
+  return (lit?.data ?? []).reduce(
+    (most, value, index) => Math.max(most, value - (dark?.data[index] ?? 0)),
+    0,
+  );
+}
+
+/** Where white light lies thickest: per pixel, how far it moved the roomiest channel to white. */
+async function peakOfLight(page: Page, before: Buffer, after: Buffer): Promise<Pointer> {
+  const [dark, lit] = await decode(page, before, after);
+  if (!dark || !lit) throw new Error('no picture');
+  let [best, strongest] = [{ x: NaN, y: NaN }, -1];
+  for (let pixel = 0; pixel < dark.width * dark.height; pixel += 1) {
+    const roomiest = [0, 1, 2]
+      .map((channel) => pixel * 4 + channel)
+      .reduce((most, index) =>
+        (dark.data[index] ?? 255) < (dark.data[most] ?? 255) ? index : most,
+      );
+    const room = 255 - (dark.data[roomiest] ?? 255);
+    const moved = (lit.data[roomiest] ?? 0) - (dark.data[roomiest] ?? 0);
+    const strength = room < 40 ? 0 : moved / room;
+    if (strength > strongest) {
+      strongest = strength;
+      best = { x: pixel % dark.width, y: Math.floor(pixel / dark.width) };
+    }
+  }
+  return best;
+}
+
+const STILL =
+  '*, *::before, *::after { transition: none !important; } .tile-face, .tile-symbol { transform: none !important; }';
+const ORANGE = '.tile { --tint: #f47521; --shade: #b05417; } .tile-name { color: transparent; }';
+const SCREENS: [number, number][] = [
+  [240, 135],
+  [480, 270],
+  [1740, 994],
+];
+
 for (const colorScheme of ['light', 'dark'] as const) {
-  for (const [width, height] of [
-    [240, 135],
-    [480, 270],
-    [1740, 994],
-  ] as const) {
-    test(`the light never reaches the name: ${colorScheme}, ${width} × ${height}`, async ({
+  for (const [width, height] of SCREENS) {
+    test(`the light lies under the pointer, on the name too: ${colorScheme}, ${width} × ${height}`, async ({
       page,
     }) => {
       await page.emulateMedia({ colorScheme, reducedMotion: 'no-preference' });
       await showHome(page, width, height, 11);
+      // Only the light: the rim and the logo would brighten on their own.
       await page.addStyleTag({
-        content:
-          '* { transition: none !important; } .tile-face, .tile-symbol { transform: none !important; }' +
-          '.tile { --tint: #f47521; --shade: #b05417; } .tile-name { color: transparent; }',
+        content: `${STILL} ${ORANGE} .tile-face::after { display: none; } .tile-symbol { visibility: hidden; }`,
       });
-      const name = page.locator('.tile-name').nth(1);
-      const clip = await name.boundingBox();
+      const face = await page.locator('.tile-face').nth(1).boundingBox();
+      if (!face) throw new Error('the face has no box');
+      // Inside the rim, so the glow along the edge does not count.
+      const inset = 4;
+      const clip = {
+        x: face.x + inset,
+        y: face.y + inset,
+        width: face.width - 2 * inset,
+        height: face.height - 2 * inset,
+      };
+      const resting = await page.screenshot({ clip });
+      for (const pointer of [
+        { x: 0.3, y: 0.3 },
+        { x: 0.5, y: 0.5 },
+        { x: 0.75, y: 0.86 },
+        { x: 0.5, y: 0.9 },
+      ]) {
+        await pointTile(page, 1, pointer);
+        const peak = await peakOfLight(page, resting, await page.screenshot({ clip }));
+        const name = `pointer at ${pointer.x}/${pointer.y}`;
+        expect(Math.abs(peak.x + inset - face.width * pointer.x), name).toBeLessThanOrEqual(6);
+        expect(Math.abs(peak.y + inset - face.height * pointer.y), name).toBeLessThanOrEqual(6);
+      }
+    });
+
+    // The shade under the name is the lightest that reaches AA, so a light that stands still keeps off it.
+    test(`focus and switched-off animations keep the light off the name: ${colorScheme}, ${width} × ${height}`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ colorScheme, reducedMotion: 'no-preference' });
+      await showHome(page, width, height, 11);
+      await page.addStyleTag({ content: `${STILL} ${ORANGE}` });
+      const clip = await page.locator('.tile-name').nth(1).boundingBox();
       if (!clip) throw new Error('the name has no box');
       const resting = await page.screenshot({ clip });
-      for (const pointer of [...POINTERS, { x: 0.5, y: 0.88 }]) {
-        await pointTile(page, 1, pointer);
-        const lit = await page.screenshot({ clip });
-        expect(
-          await rise(page, resting, lit),
-          `pointer at ${pointer.x}/${pointer.y}`,
-        ).toBeLessThanOrEqual(ROUNDING);
-      }
+      // The pointer leaves its light low on the tile; focus must still lift it off the name.
+      await pointTile(page, 1, { x: 0.5, y: 0.9 });
       await page.mouse.move(1, 1);
       // Tile, its options button, then this tile.
       for (let press = 0; press < 3; press += 1) await page.keyboard.press('Tab');
       await expect(page.locator('.tile').nth(1)).toBeFocused();
       const focused = await page.screenshot({ clip });
       expect(await rise(page, resting, focused), 'keyboard focus').toBeLessThanOrEqual(ROUNDING);
+      await page.locator('.tile').nth(1).blur();
+      await page.evaluate(() => document.documentElement.setAttribute('data-still', ''));
+      await pointTile(page, 1, { x: 0.5, y: 0.9 });
+      const off = await page.screenshot({ clip });
+      expect(await rise(page, resting, off), 'animations off').toBeLessThanOrEqual(ROUNDING);
     });
   }
 }
