@@ -6,6 +6,7 @@ use crate::awake::KeepAwake;
 use crate::bar;
 use crate::fullscreen;
 use crate::hotkeys::{self, Action};
+use crate::intro::{self, Intro};
 use crate::logbook;
 use crate::overlay::{self, Overlay, OverlayState};
 use crate::page;
@@ -27,6 +28,7 @@ fn report(result: tauri::Result<()>) -> CommandResult {
 #[serde(rename_all = "camelCase")]
 pub struct TilesState {
     notice_accepted: bool,
+    intro_due: bool,
     custom_tiles: Vec<CustomTile>,
 }
 
@@ -75,6 +77,8 @@ pub fn tiles_state(app: AppHandle) -> TilesState {
     let settings = app.state::<Overlay>().settings();
     TilesState {
         notice_accepted: settings.notice_accepted,
+        // Due until the page reports the end, so a reload before that plays it again.
+        intro_due: app.state::<Intro>().pending(),
         custom_tiles: settings.custom_tiles,
     }
 }
@@ -83,6 +87,16 @@ pub fn tiles_state(app: AppHandle) -> TilesState {
 pub fn accept_notice(app: AppHandle) {
     app.state::<Overlay>()
         .update(&app, |s| s.notice_accepted = true);
+}
+
+// Async: reopening the last service creates a WebView2, which deadlocks a sync command.
+#[tauri::command]
+pub async fn intro_finished(app: AppHandle) -> CommandResult {
+    let result = intro::finish(&app);
+    if let Err(error) = &result {
+        logbook::write(&app, &format!("could not reopen the last service: {error}"));
+    }
+    report(result)
 }
 
 #[tauri::command]

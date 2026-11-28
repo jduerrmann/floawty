@@ -9,6 +9,8 @@ const TUNED = [32, 24, 20, 16].map((size) =>
   path.join('src-tauri', 'icons', 'source', `icon-${size}.svg`),
 );
 const LOGOS = ['light', 'dark'].map((theme) => path.join('assets', 'brand', `logo-${theme}.svg`));
+const INTRO_JELLYFISH = path.join('src', 'assets', 'brand', 'intro-jellyfish.svg');
+const INTRO_LETTERING = path.join('src', 'assets', 'brand', 'intro-lettering.svg');
 const ICO_HEADER = 6;
 const ICO_ENTRY = 16;
 
@@ -83,11 +85,26 @@ describe('app icon', () => {
     expect(shapes(read(file))).toEqual(expect.arrayContaining(master));
   });
 
-  it.each([MASTER, ...TUNED, ...LOGOS])('%s is plain SVG', (file) => {
-    const svg = read(file);
-    expect(svg).toContain('<svg');
-    expect(svg).not.toMatch(
-      /<(text|image|script|style|use|foreignObject)|font|data:|href=| on\w+=/i,
-    );
+  it("the intro's jellyfish is the master without its tile", () => {
+    const jellyfish = shapes(read(INTRO_JELLYFISH));
+    expect(paths(read(INTRO_JELLYFISH))).toEqual(paths(read(MASTER)));
+    expect(shapes(read(MASTER))).toEqual(expect.arrayContaining(jellyfish));
   });
+
+  it("the intro's lettering has the logo's strokes", () => {
+    const lettering = paths(read(INTRO_LETTERING));
+    expect(lettering).toHaveLength(2);
+    expect(paths(read(LOGOS[1] ?? ''))).toEqual(expect.arrayContaining(lettering));
+  });
+
+  it.each([MASTER, ...TUNED, ...LOGOS, INTRO_JELLYFISH, INTRO_LETTERING])(
+    '%s is plain SVG',
+    (file) => {
+      const svg = read(file);
+      expect(svg).toContain('<svg');
+      expect(svg).not.toMatch(
+        /<(text|image|script|style|use|foreignObject)|font|data:|href=| on\w+=/i,
+      );
+    },
+  );
 });

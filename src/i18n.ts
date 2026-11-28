@@ -8,6 +8,8 @@ const en = {
   noticeText:
     'floawty shows the services through Microsoft Edge WebView2, a part of Windows that sends diagnostic data to Microsoft and loads updates of its own parts, such as the video DRM module, from Microsoft. floawty itself collects nothing.',
   noticeOk: 'OK',
+  introSkip: 'Click to skip',
+  introVersion: 'Version {version}',
   tilesLabel: 'Services',
   addTile: 'Add page',
   tileName: 'Name',
@@ -135,6 +137,8 @@ const de: Record<MessageKey, string> = {
   noticeText:
     'floawty zeigt die Dienste mit Microsoft Edge WebView2 an, einem Teil von Windows, der Diagnosedaten an Microsoft sendet und Updates seiner eigenen Bausteine, etwa des DRM-Moduls für Videos, von Microsoft lädt. floawty selbst sammelt nichts.',
   noticeOk: 'OK',
+  introSkip: 'Klicken zum Überspringen',
+  introVersion: 'Version {version}',
   tilesLabel: 'Dienste',
   addTile: 'Seite hinzufügen',
   tileName: 'Name',

@@ -6,6 +6,10 @@ User-facing changes, in plain language. Format based on
 
 ## [Unreleased]
 
+- floawty greets you with a short intro: the jellyfish swims in on floawty's colours,
+  on the first start and once after every update, then with the new version number.
+  A click or any key skips it; with animations off it stands still for a second.
+
 ## [0.1.0-rc.1] - 2026-11-28
 
 - "Update automatically" (off by default) checks GitHub at start and once a day. The

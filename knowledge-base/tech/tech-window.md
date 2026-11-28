@@ -103,6 +103,7 @@ Settings file (v1):
     "alwaysOnTop": "Ctrl+Alt+Shift+T"
   },
   "noticeAccepted": true,
+  "introSeenVersion": "0.1.0",
   "customTiles": [],
   "lastService": null,
   "language": "system",

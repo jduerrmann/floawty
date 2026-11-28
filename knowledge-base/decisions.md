@@ -2,7 +2,7 @@
 type: moc
 tags: [decisions]
 created: 2026-11-16
-updated: 2026-11-27
+updated: 2026-11-28
 source: conversation
 ---
 
@@ -53,6 +53,7 @@ One line per decision record in `decisions/`. Template: `templates/t-decision.md
 - [[own-service-symbols]] – superseded: own SVG symbols on the brand colour
 - [[animations-switch]] – one switch turns all floawty animations off, glow stays; default on
 - [[first-start-notice-over-tiles]] – the notice is a centred card over inert tiles until OK
+- [[brand-intro]] – a 2 s jellyfish intro on the first start and every new version; then notice or last service
 - [[redrawn-service-logos]] – tiles show redrawn service logos with glass effects; trademarks kept apart from GPL, NOTICE
 - [[glass-design-follows-windows-theme]] – one glass design for home, settings and bar; follows Windows light/dark; cyan accent
 - [[floawty-theme-choice]] – floawty's own light/dark (default like Windows), title bar via DWM, never Tauri's theme API

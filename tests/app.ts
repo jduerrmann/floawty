@@ -9,6 +9,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { chromium, expect, type Browser, type Page } from '@playwright/test';
 import { hiddenInput, type AppInput, type LauncherInput } from './app-input';
 import { startOnFreePort } from './debug-port';
+import { markIntroSeen } from './intro-seen';
 import {
   buttonCommand,
   cursorCommand,
@@ -82,10 +83,14 @@ export interface RunningApp extends Omit<AppInput, 'stop'> {
   stop: () => Promise<void>;
 }
 
-/** Another exe than the tested build, and the pages it may open outside floawty in a hidden run. */
+/**
+ * Another exe than the tested build, the pages it may open outside floawty in a hidden run,
+ * and whether the brand intro stays due (otherwise the tested version counts as greeted).
+ */
 export interface StartOptions {
   exe?: string;
   allowedOpens?: number;
+  introDue?: boolean;
 }
 
 export function freshProfile(): Profile {
@@ -220,6 +225,7 @@ export async function startFloawty(
       'start app tests through npm run smoke:hidden, smoke:real, smoke or measure, which hold the run lock',
     );
   }
+  if (env.FLOAWTY_DATA_DIR && !options.introDue) markIntroSeen(env.FLOAWTY_DATA_DIR);
   if (env.FLOAWTY_TEST_HIDDEN !== '1') {
     if (reportStart) throw new Error('the start time is measured by the hidden launcher');
     return startVisible(env, args, options.exe ?? EXE);

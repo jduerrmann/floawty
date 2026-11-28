@@ -1,13 +1,16 @@
-// floawty's home page: the WebView2 notice, the tiles and the form for own pages.
+// floawty's home page: the brand intro, the WebView2 notice, the tiles and the form for own pages.
 import { invoke } from '@tauri-apps/api/core';
 import { createCustomTile, type CustomTile } from './custom-tiles';
 import { t, type Language } from './i18n';
+import { playIntro } from './intro';
+import { introKind } from './intro-plan';
 import { afterClick, afterFailure, afterState, NOT_OPENING, shownTile } from './opening';
-import type { StateView } from './state';
+import type { OverlayState, StateView } from './state';
 import { renderTiles, showOpening } from './tiles';
 
 interface TilesState {
   noticeAccepted: boolean;
+  introDue: boolean;
   customTiles: CustomTile[];
 }
 
@@ -33,6 +36,11 @@ function showNotice(language: Language, accepted: boolean): void {
   if (!accepted) ok.focus();
 }
 
+// The intro held the focus; a waiting notice gets it back.
+function focusWaitingNotice(): void {
+  if (!element('notice').hidden) element('notice-ok').focus();
+}
+
 function labelForm(language: Language): void {
   element('tile-name-label').textContent = t(language, 'tileName');
   element('tile-url-label').textContent = t(language, 'tileUrl');
@@ -55,10 +63,23 @@ export function startHome(language: Language): StateView {
       mark();
     });
   };
-  void showTiles(language, onOpen, mark);
+  let latest: OverlayState | undefined;
+  let showIntro: StateView = () => undefined;
+  void showTiles(language, onOpen, mark).then((state) => {
+    const kind = introKind(state.introDue, state.noticeAccepted);
+    if (!kind) {
+      element('intro').remove();
+      return;
+    }
+    showIntro = playIntro(kind, language, focusWaitingNotice);
+    // Settings may already be open, e.g. after a new language reloaded the page.
+    if (latest) showIntro(latest);
+  });
   return (state) => {
+    latest = state;
     opening = afterState(opening, state.opening);
     mark();
+    showIntro(state);
   };
 }
 
@@ -66,7 +87,7 @@ async function showTiles(
   language: Language,
   onOpen: (id: string, open: () => Promise<unknown>) => void,
   afterRender: () => void,
-): Promise<void> {
+): Promise<TilesState> {
   const state = await invoke<TilesState>('tiles_state');
   let tiles = state.customTiles;
   const list = element('tiles');
@@ -118,4 +139,5 @@ async function showTiles(
   showNotice(language, state.noticeAccepted);
   labelForm(language);
   render();
+  return state;
 }
