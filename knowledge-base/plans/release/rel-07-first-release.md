@@ -3,7 +3,7 @@ type: plan
 tags: [package, release, dist]
 status: planned
 created: 2026-11-20
-updated: 2026-11-27
+updated: 2026-11-28
 source: visual plan "Phase 3 – Release-Pipeline", approved 2026-11-20; advisor review
 ---
 
@@ -46,4 +46,6 @@ and README, CHANGELOG and the notes describe the released state.
   checks (maintainer).
 
 ## Resume here
-Not started; waits for rel-04 to rel-06 and sf-01 to sf-04.
+Ready: rel-04 to rel-06 are done, the short feeds since 2026-11-21. `v0.1.0-rc.1` is
+published (pre-release, CI-built). First: the local check of its setup (CONTRIBUTING
+step 2), then the fresh-Windows run and the rc.1 → rc.2 update path.
