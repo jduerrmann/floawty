@@ -63,6 +63,8 @@ test('a second start restores a minimized floawty', async () => {
   const profile = profileReady();
   const first = await start(profile);
   try {
+    // The window exists before floawty shows it; a minimize sent earlier can be lost.
+    await expect.poll(visible(first)).toBe(true);
     minimize(first.pid);
     await expect.poll(() => windowFlags(first.pid).minimized).toBe(true);
     const second = await start(profile).catch(() => null);
@@ -82,8 +84,8 @@ test('floawtys with different data folders run side by side', async () => {
   let second: Floawty | undefined;
   try {
     second = await start(profileReady());
-    expect(windowFlags(second.pid).visible).toBe(true);
-    expect(windowFlags(first.pid).visible).toBe(true);
+    await expect.poll(visible(second)).toBe(true);
+    await expect.poll(visible(first)).toBe(true);
   } finally {
     await second?.stop();
     await first.stop();
