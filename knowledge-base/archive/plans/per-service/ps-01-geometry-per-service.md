@@ -1,9 +1,9 @@
 ---
 type: plan
 tags: [package]
-status: in-progress
+status: done
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 source: conversation
 ---
 
@@ -75,11 +75,8 @@ off by default ([[geometry-per-service]]).
   and the video path did not change.
 
 ## Resume here
-2026-11-29 on `feat/per-service`, nothing committed. Code, notes and review done.
-`npm run check` green (Rust 242 tests). On the final build: stage 1
-(`per-service.spec.ts`) 3/3; stage 2 all hidden app tests 97 passed, 1 failed
-(`settings-transfer.spec.ts` listed the old export keys; list updated, that spec
-5/5 on the same build).
-Measured (see Evidence), no regression. Not done: a look at the three switches in
-the settings panel; a mixed-DPI monitor switch (both need the maintainer).
-Next: commit after the maintainer's OK, then set `done` and archive the plan.
+Done, merged into `main` with `4895a51` (2026-11-29). Final build: `npm run check`
+green (Rust 242 tests), `per-service.spec.ts` 3/3, all hidden app tests 97/98, the
+one failure `settings-transfer.spec.ts` (old key list), 5/5 after its update. Left for the maintainer: a look
+at the three switches in the settings panel and a mixed-DPI monitor switch; both are
+part of the live checks on the installed rc.2 ([[rel-07-first-release]]).
