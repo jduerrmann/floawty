@@ -1,7 +1,7 @@
 ---
 type: plan
 tags: [package, release, dist]
-status: in-progress
+status: done
 created: 2026-11-20
 updated: 2026-11-29
 source: visual plan "Phase 3 – Release-Pipeline", approved 2026-11-20; advisor review
@@ -45,7 +45,7 @@ and README, CHANGELOG and the notes describe the released state.
 - [x] Minimum tested WebView2 version written down: 158.0.4370.45 (README,
       [[tech-distribution]]); lowered only if a later release check passes on an
       older runtime.
-- [ ] Tag `v0.1.0` pushed on the maintainer's explicit request; release public.
+- [x] Tag `v0.1.0` pushed on the maintainer's explicit request; release public (2026-11-29).
 
 ## Checks
 - `npm run verify`, `npm run smoke:real`, `npm run measure`, fresh-Windows run, live
@@ -95,10 +95,11 @@ and README, CHANGELOG and the notes describe the released state.
 - 2026-11-29, 0.1.0 prepared (versions, CHANGELOG `[0.1.0]` folding both rc sections,
   README status, SmartScreen and checksums, phases in [[overview]]): `release-check
   v0.1.0` OK, `npm run verify` green with 98/98 hidden app tests.
+- 2026-11-29, `v0.1.0` (`3910326`): both workflow jobs green, published as the latest
+  release (not a pre-release); the four assets verify against `SHA256SUMS.txt`,
+  `latest.json` names 0.1.0 with a signature bound to that version, and the updater
+  endpoint `/releases/latest/download/latest.json` serves 0.1.0.
 
 ## Resume here
-2026-11-29: rc.2 published and checked (update path, live checks, measurement,
-Sandbox, SmartScreen); 0.1.0 prepared on `main`, `npm run verify` green,
-`npm run smoke:real` 2/2 on that build. Next: commit, then push `main` and tag `v0.1.0`
-on the maintainer's explicit request; afterwards set `done` and archive the plan
-(rel-08 stays open for SignPath).
+Done: 0.1.0 is public since 2026-11-29. The release plan stays active only for rel-08
+(SignPath).

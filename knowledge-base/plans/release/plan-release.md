@@ -3,7 +3,7 @@ type: plan
 tags: [plan-map, release, dist]
 status: active
 created: 2026-11-20
-updated: 2026-11-27
+updated: 2026-11-29
 source: visual plan "Phase 3 – Release-Pipeline", rounds 1–2, approved 2026-11-20; "Release 0.1.0 – der Rest", approved 2026-11-27
 ---
 
@@ -66,7 +66,7 @@ Decisions: [[release-pipeline]], [[updates-by-tauri-updater]],
 | 08 | [[rel-08-signpath]] | Releases are signed through SignPath Foundation | 07 |
 
 Order (maintainer, 2026-11-27): 03, 05, 04, 06, 07; 08 after 0.1.0. One commit per
-package after the maintainer's OK. 01 and 02 are done.
+package after the maintainer's OK. 01 to 07 are done: 0.1.0 is public since 2026-11-29; 08 is open.
 02, 03 and 05 share `main.rs` and the settings files, so they run one after another,
 not as parallel writers. 08 waits for SignPath's acceptance.
 
