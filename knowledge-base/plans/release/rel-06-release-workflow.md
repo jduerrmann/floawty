@@ -102,6 +102,9 @@ with the CHANGELOG section once every asset is attached.
   `tauri.conf.json`; `/releases/latest` still answers 404, so the updater sees nothing.
   Criterion 1 is proven by the script's tests and its run against the repo, not by a
   refused tag. The local check of the rc setup is due before `v0.1.0` (rel-07).
+- After rc.1 (maintainer, 2026-11-28): the `.sig` asset is no longer uploaded, as
+  `latest.json` carries the same signature; checksums cover setup, portable and
+  `latest.json`.
 
 ## Resume here
 Done. Next: rel-07.

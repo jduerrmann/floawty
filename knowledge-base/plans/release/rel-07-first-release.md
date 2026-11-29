@@ -45,7 +45,24 @@ and README, CHANGELOG and the notes describe the released state.
 - `npm run verify`, `npm run smoke:real`, `npm run measure`, fresh-Windows run, live
   checks (maintainer).
 
+## Evidence
+- 2026-11-28, local check of the CI-built `v0.1.0-rc.1` setup (CONTRIBUTING step 2):
+  downloaded, checksums verified, installed silently (exit 0), all hidden app tests
+  82/82 against the installed exe (`FLOAWTY_TEST_EXE`). Started from Claude Code, the
+  install lands in the Claude app's AppData container, not the real
+  `%LOCALAPPDATA%`; the maintainer's own install comes from Explorer.
+- 2026-11-29, Windows Sandbox with `v0.1.0-rc.1` (config outside the repo in
+  `C:\Projects\floawty-sandbox`; the Sandbox only starts as administrator on this PC, as
+  started normally its client crashes on a missing `WinRT.Runtime`): a logon script
+  made the standard account `floawty-test` (not in Administrators) and ran the setup
+  as it, exit 0, installed in its `%LOCALAPPDATA%` without any elevation. Maintainer:
+  first-start notice shows, YouTube plays, the portable build starts as the same
+  account. No desktop shortcut showed on the visible desktop, which belongs to the
+  Sandbox's admin account; whether `floawty.lnk` landed on `floawty-test`'s desktop
+  is unchecked (the script now logs it). SmartScreen not tried yet.
+
 ## Resume here
 Ready: rel-04 to rel-06 are done, the short feeds since 2026-11-21. `v0.1.0-rc.1` is
-published (pre-release, CI-built). First: the local check of its setup (CONTRIBUTING
-step 2), then the fresh-Windows run and the rc.1 → rc.2 update path.
+published (pre-release, CI-built), checked locally and in the Sandbox. Open from the
+fresh-Windows run: the shortcut and SmartScreen (next Sandbox run). Next: the rc.1 →
+rc.2 update path.

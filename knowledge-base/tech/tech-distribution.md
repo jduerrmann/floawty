@@ -24,7 +24,9 @@ setup's file list (fails on the test launcher or shim) and a silent install into
 runner, hidden or visible, so the rc setup is smoke-tested locally (CONTRIBUTING). Job
 `publish` (environment `release`, `contents: write`, GitHub's own actions only): `tauri
 signer sign --app-version`, `scripts/latest-json.mjs`, `scripts/changelog-section.mjs`,
-`SHA256SUMS.txt`, then `gh release create`, which publishes after the last upload; rc
+`SHA256SUMS.txt`, then `gh release create`, which publishes after the last upload. The
+release holds portable, setup, `latest.json` (it carries the signature, so no `.sig` is
+uploaded since rc.2) and `SHA256SUMS.txt`; rc
 tags become pre-releases. `workflow_dispatch` runs `build` only. `ci.yml` builds
 portable and setup on every push to `main`. Steps for the maintainer: CONTRIBUTING.md.
 
