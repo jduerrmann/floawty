@@ -3,7 +3,7 @@ type: moc
 tags: [plans]
 status: active
 created: 2026-11-16
-updated: 2026-11-28
+updated: 2026-11-29
 source: conversation
 ---
 
@@ -15,6 +15,7 @@ Single resume entry for multi-session work. Rules: [[planning]].
 |---|---|---|
 | release | floawty 0.1.0 public: CI, installer and portable, checksums, updates, settings export | [[plan-release]] |
 | per-service | services remember size, place and opacity in the floaty view, switches off by default | [[plan-per-service]] |
+| skip | floawty presses the services' own skip intro, recap, next-episode and, by switch, ad skip buttons | [[plan-skip]] |
 
 Archived: stack spike ([[plan-stack-spike]]), done 2026-11-17; MVP ([[plan-mvp]]), done
 2026-11-20; always on top as a switch ([[plan-on-top]]), done 2026-11-20; short feeds
