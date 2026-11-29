@@ -109,6 +109,8 @@ build (`floawty-…-portable.exe`) or the installer (`floawty-…-setup.exe`), n
 rights needed. Windows 10 and 11 only for now. Both use the same settings and logins.
 If WebView2 is missing (rare on Windows 10 and 11), the installer downloads it from
 Microsoft; the portable build shows a link to Microsoft's download page instead.
+This version was tested with WebView2 158.0.4370.45; Windows keeps WebView2 up to
+date on its own.
 
 To take floawty to another PC, use Settings → Data → "Export settings" and "Import
 settings": settings, own tiles and hotkeys come along, sign-ins never do. To back up

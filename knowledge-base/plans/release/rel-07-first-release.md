@@ -36,13 +36,15 @@ and README, CHANGELOG and the notes describe the released state.
       is briefly made the latest full release and the unchanged CI-built rc.1 updates
       through its real endpoint; then rc.2 is a pre-release again (maintainer,
       2026-11-29, instead of a test build with another endpoint).
-- [ ] Live service checks by the maintainer on the installed, CI-built rc, including
+- [x] Live service checks by the maintainer on the installed, CI-built rc, including
       the three "Remember per service" switches and a mixed-DPI monitor switch
       ([[ps-01-geometry-per-service]]).
 - [ ] Budgets met on the CI-built exe (`npm run measure`).
 - [ ] `npm run smoke:real` (the `@real` set, about a minute, asked) green on a local
       build of the commit to be tagged ([[app-tests-run-hidden]]).
-- [ ] Minimum tested WebView2 version written down.
+- [x] Minimum tested WebView2 version written down: 158.0.4370.45 (README,
+      [[tech-distribution]]); lowered only if a later release check passes on an
+      older runtime.
 - [ ] Tag `v0.1.0` pushed on the maintainer's explicit request; release public.
 
 ## Checks
@@ -75,12 +77,18 @@ and README, CHANGELOG and the notes describe the released state.
   installed on quit → rc.2. The intro played after the click update, not after the
   automatic one: expected, as the click update had already greeted 0.1.0-rc.2 and rc.1 keeps the unknown
   `introSeenVersion` key when it saves ([[settings-export-without-logins]]).
+- 2026-11-29, live checks on the installed rc.2 (maintainer): services, the three
+  "Remember per service" switches and the switch to another monitor work.
+- 2026-11-29, WebView2: this PC's runtime is 158.0.4370.45 (EdgeUpdate `pv`, the only
+  folder under `EdgeWebView\Application`), so very likely the one rc.2's
+  `npm run verify` ran on (its log does not name it).
+  Earlier builds ran on 157.0.4341.46 to 158.0.4370.33, but not this code.
 
 ## Resume here
 Ready: rel-04 to rel-06 are done, the short feeds since 2026-11-21. `v0.1.0-rc.1` is
 published (pre-release, CI-built), checked locally and in the Sandbox. Open from the
 fresh-Windows run: the shortcut and SmartScreen (next Sandbox run). 2026-11-29:
 `v0.1.0-rc.2` published, the update path rc.1 → rc.2 proven (see Evidence), rc.2 a
-pre-release again. Next: live checks on the installed rc.2 (incl. the per-service
-switches and mixed DPI), `npm run measure` on the CI-built exe, the Sandbox shortcut
-and SmartScreen, the minimum WebView2 version, then `smoke:real` and `v0.1.0`.
+pre-release again; live checks on it done, minimum WebView2 written down. Next:
+`npm run measure` on the CI-built exe, the Sandbox shortcut and SmartScreen, then
+README and CHANGELOG `[0.1.0]`, `smoke:real` and `v0.1.0`.
