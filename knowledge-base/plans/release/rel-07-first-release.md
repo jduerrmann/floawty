@@ -31,7 +31,7 @@ and README, CHANGELOG and the notes describe the released state.
       logon script creates a standard local account, as the Sandbox user is an
       administrator): setup and portable start without UAC, the first-start notice
       shows, YouTube plays; SmartScreen behaviour noted.
-- [ ] Update path proven before 0.1.0: rc.1 → rc.2 by click and automatically.
+- [x] Update path proven before 0.1.0: rc.1 → rc.2 by click and automatically.
       `/releases/latest` skips pre-releases and no stable release exists yet, so rc.2
       is briefly made the latest full release and the unchanged CI-built rc.1 updates
       through its real endpoint; then rc.2 is a pre-release again (maintainer,
@@ -64,13 +64,23 @@ and README, CHANGELOG and the notes describe the released state.
   account. No desktop shortcut showed on the visible desktop, which belongs to the
   Sandbox's admin account; whether `floawty.lnk` landed on `floawty-test`'s desktop
   is unchecked (the script now logs it). SmartScreen not tried yet.
+- 2026-11-29, `v0.1.0-rc.2` (`fee3d12`; before it `release-check` and `npm run verify`
+  with 98/98 hidden app tests): both workflow jobs green, the four assets verify
+  against `SHA256SUMS.txt`, `latest.json` names 0.1.0-rc.2 and its signature is bound
+  to that version. Made the latest full release for the update test, the real
+  endpoint served 0.1.0-rc.2; afterwards a pre-release again
+  (`/releases/latest` 404 by the API).
+- 2026-11-29, update path (maintainer, Explorer install): rc.1 → rc.2 by click, then
+  rc.1 reinstalled, "Update automatically" on, downloaded in the background and
+  installed on quit → rc.2. The intro played after the click update, not after the
+  automatic one: expected, as the click update had already greeted 0.1.0-rc.2 and rc.1 keeps the unknown
+  `introSeenVersion` key when it saves ([[settings-export-without-logins]]).
 
 ## Resume here
 Ready: rel-04 to rel-06 are done, the short feeds since 2026-11-21. `v0.1.0-rc.1` is
 published (pre-release, CI-built), checked locally and in the Sandbox. Open from the
-fresh-Windows run: the shortcut and SmartScreen (next Sandbox run). 2026-11-29: rc.2
-prepared on `main` (versions, CHANGELOG section, `release-check` OK, `npm run verify` green with 98/98 hidden app
-tests). Next: push `main`
-and tag `v0.1.0-rc.2` on the maintainer's request, then the update path (criterion 2):
-`gh release edit v0.1.0-rc.2 --prerelease=false --latest`, rc.1 updates by click and
-automatically, then `gh release edit v0.1.0-rc.2 --prerelease`.
+fresh-Windows run: the shortcut and SmartScreen (next Sandbox run). 2026-11-29:
+`v0.1.0-rc.2` published, the update path rc.1 → rc.2 proven (see Evidence), rc.2 a
+pre-release again. Next: live checks on the installed rc.2 (incl. the per-service
+switches and mixed DPI), `npm run measure` on the CI-built exe, the Sandbox shortcut
+and SmartScreen, the minimum WebView2 version, then `smoke:real` and `v0.1.0`.
