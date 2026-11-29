@@ -210,13 +210,18 @@ fn turn_axis(start: i32, length: u32, new_length: u32, area_start: i32, area_len
     turned.clamp(area_start, area_end - new_length as i32)
 }
 
-/// Where to put a saved window now; `None` when its monitor is gone.
-pub fn restore(saved: Rect, work_areas: &[Rect]) -> Option<Rect> {
-    let area = work_areas
+/// The work area `rect` overlaps most; `None` when it lies on no monitor.
+pub fn work_area_of(rect: Rect, work_areas: &[Rect]) -> Option<Rect> {
+    work_areas
         .iter()
         .copied()
-        .filter(|area| area.overlap_area(saved) > 0)
-        .max_by_key(|area| area.overlap_area(saved))?;
+        .filter(|area| area.overlap_area(rect) > 0)
+        .max_by_key(|area| area.overlap_area(rect))
+}
+
+/// Where to put a saved window now; `None` when its monitor is gone.
+pub fn restore(saved: Rect, work_areas: &[Rect]) -> Option<Rect> {
+    let area = work_area_of(saved, work_areas)?;
     let width = saved.width.min(area.width);
     let height = saved.height.min(area.height);
     Some(Rect {

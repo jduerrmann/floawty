@@ -154,6 +154,14 @@ pub fn trim(app: &AppHandle, showing: bool) {
         .for_each(|number| close_number(app, number));
 }
 
+/// The id of the shown or opening service.
+pub fn shown_id(app: &AppHandle) -> Option<String> {
+    views(app)
+        .shown
+        .as_ref()
+        .map(|entry| entry.service.id.clone())
+}
+
 /// Whether a service is shown or opening, for a trim after the setting changed.
 pub fn showing(app: &AppHandle) -> bool {
     views(app).shown.is_some()

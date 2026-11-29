@@ -5,6 +5,7 @@ use crate::awake::KeepAwake;
 use crate::geometry::Rect;
 use crate::mode::Mode;
 use crate::opacity;
+use crate::per_service::{self, Geometries, Opacities};
 
 pub const CURRENT_VERSION: u32 = 1;
 const DEFAULT_SHORTS_PAUSE: f64 = 1.0;
@@ -125,6 +126,12 @@ pub struct Preferences {
     pub shorts: Shorts,
     pub update_check: bool,
     pub fullscreen_in_window: bool,
+    #[serde(default)]
+    pub remember_size: bool,
+    #[serde(default)]
+    pub remember_place: bool,
+    #[serde(default)]
+    pub remember_opacity: bool,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -160,6 +167,13 @@ pub struct Settings {
     pub keep_awake: KeepAwake,
     /// The app version the intro last greeted; stays a string, another type would reset the file.
     pub intro_seen_version: Option<String>,
+    /// Flat switches, so a fourth one later is a new top-level key an older floawty keeps.
+    pub remember_size: bool,
+    pub remember_place: bool,
+    pub remember_opacity: bool,
+    /// Never exported: places belong to this PC's monitors.
+    pub service_geometry: Geometries,
+    pub service_opacity: Opacities,
     /// Keys this version does not know, kept so saving never loses a newer floawty's settings.
     #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
@@ -190,6 +204,11 @@ impl Default for Settings {
             fullscreen_in_window: true,
             keep_awake: KeepAwake::Off,
             intro_seen_version: None,
+            remember_size: false,
+            remember_place: false,
+            remember_opacity: false,
+            service_geometry: Geometries::new(),
+            service_opacity: Opacities::new(),
             extra: serde_json::Map::new(),
         }
     }
@@ -212,6 +231,10 @@ pub fn migrate(settings: &mut Settings) {
     settings.version = CURRENT_VERSION;
     settings.opacity = opacity::clamp(settings.opacity);
     settings.shorts.pause_seconds = clamp_shorts_pause(settings.shorts.pause_seconds);
+    for value in settings.service_opacity.values_mut() {
+        *value = opacity::clamp(*value);
+    }
+    per_service::prune(settings);
 }
 
 /// Takes the panel's choices, kept within their ranges.
@@ -225,6 +248,9 @@ pub fn apply_preferences(settings: &mut Settings, preferences: Preferences) {
     };
     settings.update_check = preferences.update_check;
     settings.fullscreen_in_window = preferences.fullscreen_in_window;
+    settings.remember_size = preferences.remember_size;
+    settings.remember_place = preferences.remember_place;
+    settings.remember_opacity = preferences.remember_opacity;
 }
 
 pub fn to_json(settings: &Settings) -> String {
@@ -466,6 +492,9 @@ mod tests {
                 },
                 update_check: true,
                 fullscreen_in_window: false,
+                remember_size: true,
+                remember_place: false,
+                remember_opacity: true,
             },
         );
         let text = to_json(&settings);
@@ -492,6 +521,9 @@ mod tests {
                     shorts,
                     update_check: false,
                     fullscreen_in_window: true,
+                    remember_size: false,
+                    remember_place: false,
+                    remember_opacity: false,
                 },
             );
             settings.shorts.pause_seconds

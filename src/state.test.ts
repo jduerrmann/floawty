@@ -42,6 +42,9 @@ const preferences: Preferences = {
   updateCheck: true,
   fullscreenInWindow: false,
   shorts: { auto: false, pauseSeconds: 2, holdOnHover: false, portraitSize: 'separate' },
+  rememberSize: true,
+  rememberPlace: false,
+  rememberOpacity: true,
 };
 
 describe('preferencesOf', () => {
@@ -60,6 +63,9 @@ describe('withShortsAuto', () => {
       updateCheck: true,
       fullscreenInWindow: false,
       shorts: { auto: true, pauseSeconds: 2, holdOnHover: false, portraitSize: 'separate' },
+      rememberSize: true,
+      rememberPlace: false,
+      rememberOpacity: true,
     });
   });
 });

@@ -20,6 +20,7 @@ mod opacity;
 mod overlay;
 mod page;
 mod paths;
+mod per_service;
 mod persistence;
 mod reset;
 mod service;
