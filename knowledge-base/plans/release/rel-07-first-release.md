@@ -1,9 +1,9 @@
 ---
 type: plan
 tags: [package, release, dist]
-status: planned
+status: in-progress
 created: 2026-11-20
-updated: 2026-11-28
+updated: 2026-11-29
 source: visual plan "Phase 3 – Release-Pipeline", approved 2026-11-20; advisor review
 ---
 
@@ -31,10 +31,14 @@ and README, CHANGELOG and the notes describe the released state.
       logon script creates a standard local account, as the Sandbox user is an
       administrator): setup and portable start without UAC, the first-start notice
       shows, YouTube plays; SmartScreen behaviour noted.
-- [ ] Update path proven before 0.1.0: rc.1 → rc.2 by click and automatically, with
-      a test build whose endpoint points at the rc release (`/releases/latest` skips
-      pre-releases).
-- [ ] Live service checks by the maintainer on the installed, CI-built rc.
+- [ ] Update path proven before 0.1.0: rc.1 → rc.2 by click and automatically.
+      `/releases/latest` skips pre-releases and no stable release exists yet, so rc.2
+      is briefly made the latest full release and the unchanged CI-built rc.1 updates
+      through its real endpoint; then rc.2 is a pre-release again (maintainer,
+      2026-11-29, instead of a test build with another endpoint).
+- [ ] Live service checks by the maintainer on the installed, CI-built rc, including
+      the three "Remember per service" switches and a mixed-DPI monitor switch
+      ([[ps-01-geometry-per-service]]).
 - [ ] Budgets met on the CI-built exe (`npm run measure`).
 - [ ] `npm run smoke:real` (the `@real` set, about a minute, asked) green on a local
       build of the commit to be tagged ([[app-tests-run-hidden]]).
@@ -64,5 +68,9 @@ and README, CHANGELOG and the notes describe the released state.
 ## Resume here
 Ready: rel-04 to rel-06 are done, the short feeds since 2026-11-21. `v0.1.0-rc.1` is
 published (pre-release, CI-built), checked locally and in the Sandbox. Open from the
-fresh-Windows run: the shortcut and SmartScreen (next Sandbox run). Next: the rc.1 →
-rc.2 update path.
+fresh-Windows run: the shortcut and SmartScreen (next Sandbox run). 2026-11-29: rc.2
+prepared on `main` (versions, CHANGELOG section, `release-check` OK, `npm run verify` green with 98/98 hidden app
+tests). Next: push `main`
+and tag `v0.1.0-rc.2` on the maintainer's request, then the update path (criterion 2):
+`gh release edit v0.1.0-rc.2 --prerelease=false --latest`, rc.1 updates by click and
+automatically, then `gh release edit v0.1.0-rc.2 --prerelease`.

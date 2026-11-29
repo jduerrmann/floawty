@@ -6,6 +6,8 @@ User-facing changes, in plain language. Format based on
 
 ## [Unreleased]
 
+## [0.1.0-rc.2] - 2026-11-29
+
 - On the start page the light on a tile now sits under the mouse pointer, down to the
   name, and glides after it. A tile settles back softly, gives a little when clicked,
   and its logo casts a shadow away from the light.
