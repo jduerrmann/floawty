@@ -28,6 +28,11 @@ const TEXTS: [string, MessageKey][] = [
   ['keep-awake-off', 'keepAwakeOff'],
   ['keep-awake-last', 'keepAwakeLast'],
   ['keep-awake-three', 'keepAwakeThree'],
+  ['remember-label', 'rememberPerService'],
+  ['remember-note', 'rememberPerServiceNote'],
+  ['remember-size-label', 'rememberSize'],
+  ['remember-place-label', 'rememberPlace'],
+  ['remember-opacity-label', 'rememberOpacity'],
   ['hotkeys-title', 'hotkeysTitle'],
   ['shorts-title', 'shortsTitle'],
   ['shorts-pause-label', 'shortsPause'],
@@ -118,6 +123,7 @@ function wirePreferences(current: () => OverlayState): void {
   wireTheme(change);
   wireAnimations(change);
   wireKeepAwake();
+  wireRemember(change);
   wireShorts(change);
   const updateCheck = element<HTMLInputElement>('update-check');
   updateCheck.addEventListener('change', () =>
@@ -152,6 +158,19 @@ function wireKeepAwake(): void {
   }
 }
 
+const REMEMBER = [
+  ['remember-size', 'rememberSize'],
+  ['remember-place', 'rememberPlace'],
+  ['remember-opacity', 'rememberOpacity'],
+] as const;
+
+function wireRemember(change: Change): void {
+  for (const [id, key] of REMEMBER) {
+    const box = element<HTMLInputElement>(id);
+    box.addEventListener('change', () => change((p) => ({ ...p, [key]: box.checked })));
+  }
+}
+
 function wireAnimations(change: Change): void {
   const box = element<HTMLInputElement>('animations');
   box.addEventListener('change', () => change((p) => ({ ...p, animations: box.checked })));
@@ -178,6 +197,7 @@ function showValues(state: OverlayState): void {
   element<HTMLInputElement>('update-check').checked = state.updateCheck;
   element<HTMLInputElement>('fullscreen-in-window').checked = state.fullscreenInWindow;
   for (const radio of keepAwakeRadios()) radio.checked = radio.value === state.keepAwake;
+  for (const [id, key] of REMEMBER) element<HTMLInputElement>(id).checked = state[key];
   // An open restart question keeps the box as the user just set it.
   if (element('restart-confirm').hidden) {
     element<HTMLInputElement>('graphics-acceleration').checked = state.graphicsAcceleration;

@@ -6,14 +6,16 @@ use serde_json::Value;
 
 use crate::awake::KeepAwake;
 use crate::hotkeys;
+use crate::per_service::{self, Opacities};
 use crate::settings::{
     self, CustomTile, Hotkeys, Language, Settings, Shorts, Theme, CURRENT_VERSION,
 };
 
 const KIND: &str = "floawty-settings";
 const MAX_TILE_NAME: usize = 40;
+const MAX_SERVICE_ID: usize = 40;
 /// Keys the file may carry; everything else in `settings.json` stays on this PC.
-const ALLOWED_KEYS: [&str; 13] = [
+const ALLOWED_KEYS: [&str; 17] = [
     "opacity",
     "hotkeys",
     "customTiles",
@@ -27,6 +29,10 @@ const ALLOWED_KEYS: [&str; 13] = [
     "alwaysOnTop",
     "fullscreenInWindow",
     "keepAwake",
+    "rememberSize",
+    "rememberPlace",
+    "rememberOpacity",
+    "serviceOpacity",
 ];
 /// Keys whose value is an object; serde would also read an array as one.
 const OBJECT_KEYS: [&str; 2] = ["hotkeys", "shorts"];
@@ -74,6 +80,10 @@ struct Export<'a> {
     always_on_top: bool,
     fullscreen_in_window: bool,
     keep_awake: KeepAwake,
+    remember_size: bool,
+    remember_place: bool,
+    remember_opacity: bool,
+    service_opacity: &'a Opacities,
 }
 
 pub fn export_text(settings: &Settings) -> String {
@@ -93,6 +103,10 @@ pub fn export_text(settings: &Settings) -> String {
         always_on_top: settings.always_on_top,
         fullscreen_in_window: settings.fullscreen_in_window,
         keep_awake: settings.keep_awake,
+        remember_size: settings.remember_size,
+        remember_place: settings.remember_place,
+        remember_opacity: settings.remember_opacity,
+        service_opacity: &settings.service_opacity,
     };
     let mut text = serde_json::to_string_pretty(&export).expect("an export always serializes");
     text.push('\n');
@@ -152,7 +166,20 @@ fn well_shaped(file: &Value) -> bool {
             .as_array()
             .is_some_and(|tiles| tiles.iter().all(Value::is_object))
     });
-    objects && tiles
+    let opacity = file.get("serviceOpacity").is_none_or(|opacity| {
+        opacity
+            .as_object()
+            .is_some_and(|map| map.keys().all(|id| service_id(id)))
+    });
+    objects && tiles && opacity
+}
+
+// Rust does not know the services, so a key only has to look like a tile id.
+fn service_id(id: &str) -> bool {
+    (1..=MAX_SERVICE_ID).contains(&id.len())
+        && id
+            .chars()
+            .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
 }
 
 /// An unknown word became the enum's default; read back, it differs from the file's.
@@ -217,6 +244,12 @@ pub fn copy_allowed(to: &mut Settings, from: &Settings) {
     to.always_on_top = from.always_on_top;
     to.fullscreen_in_window = from.fullscreen_in_window;
     to.keep_awake = from.keep_awake;
+    to.remember_size = from.remember_size;
+    to.remember_place = from.remember_place;
+    to.remember_opacity = from.remember_opacity;
+    to.service_opacity = from.service_opacity.clone();
+    // Places stay on this PC, but those of own tiles the import removed go.
+    per_service::prune(to);
 }
 
 #[cfg(test)]

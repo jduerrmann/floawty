@@ -54,7 +54,9 @@ page (`src/index.html`) under the bar. Both pages follow one state from the shel
   `::after`. Accessible names come from `aria-label`, the buttons have no text.
 - **Settings page:** cards General (language, theme, animations, page fullscreen in the
   window ([[page-fullscreen-stays-in-window]]), keep services awake (three segments Off /
-  Last / Up to 3, `set_keep_awake`, [[services-stay-awake-on-request]]), the update row,
+  Last / Up to 3, `set_keep_awake`, [[services-stay-awake-on-request]]), remember per
+  service (three switches Size / Place / Opacity in a `.switch-group`, sent with the
+  preferences, [[geometry-per-service]]), the update row,
   update check, graphics acceleration),
   Hotkeys, Shorts and TikTok, Data (export, import, reset), then the trademark line for
   the logos ([[redrawn-service-logos]]). On/off settings are checkboxes with `role="switch"` (Space
@@ -103,7 +105,9 @@ page (`src/index.html`) under the bar. Both pages follow one state from the shel
   window) write or read `floawty-settings.json`: `"kind": "floawty-settings"`,
   `version`, and only opacity, hotkeys, customTiles, language, theme, animations,
   shorts, videoOnly, zoom, graphicsAcceleration, alwaysOnTop, fullscreenInWindow,
-  keepAwake. The import is strict (`export_format.rs`: marker, version not newer, no
+  keepAwake, rememberSize, rememberPlace, rememberOpacity, serviceOpacity (keys that
+  look like tile ids; an import replaces the map, prunes gone own tiles from both maps,
+  and the open service shows its imported opacity at once). The import is strict (`export_format.rs`: marker, version not newer, no
   wrong type, hotkeys with Ctrl/Alt/Win and none shared, the panel's tile rules),
   asks once, then applies live (`pending_import`, `apply_import`) and reloads the page
   once; a changed graphics acceleration is not applied but asked after the reload

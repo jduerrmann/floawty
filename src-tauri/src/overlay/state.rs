@@ -11,6 +11,7 @@ use crate::geometry::{Aspect, Rect};
 use crate::logbook;
 use crate::mode::Mode;
 use crate::page::Problem;
+use crate::per_service;
 use crate::persistence;
 use crate::settings::{Hotkeys, Language, OpenService, Settings, Shorts, Theme};
 
@@ -56,6 +57,9 @@ pub struct OverlayState {
     pub page_problems: Vec<Problem>,
     pub opening: Option<String>,
     pub keep_awake: KeepAwake,
+    pub remember_size: bool,
+    pub remember_place: bool,
+    pub remember_opacity: bool,
     pub update_found: Option<String>,
     pub update_ready: bool,
     pub portable: bool,
@@ -86,6 +90,9 @@ impl Overlay {
     pub fn update(&self, app: &AppHandle, change: impl FnOnce(&mut Settings)) {
         let mut settings = self.settings.lock().unwrap();
         change(&mut settings);
+        // Every change: own tiles may be gone, and the open service keeps its values.
+        per_service::prune(&mut settings);
+        per_service::capture(&mut settings);
         if let Err(error) = persistence::save(&self.settings_path, &settings) {
             logbook::write(app, &format!("could not save settings: {error}"));
         }
@@ -151,6 +158,9 @@ impl Overlay {
             page_problems: self.page_problems.lock().unwrap().clone(),
             opening: self.opening(),
             keep_awake: settings.keep_awake,
+            remember_size: settings.remember_size,
+            remember_place: settings.remember_place,
+            remember_opacity: settings.remember_opacity,
             update_found: update.0,
             update_ready: update.1,
             portable: Build::current() == Build::Portable,

@@ -14,6 +14,7 @@ use crate::logbook;
 use crate::mode::Mode;
 use crate::overlay::{self, Overlay};
 use crate::page;
+use crate::per_service;
 use crate::service;
 use crate::settings::{CustomTile, Settings};
 use crate::theme;
@@ -176,13 +177,17 @@ fn go_live(app: &AppHandle, before: &Settings, incoming: &Settings) {
             logbook::write(app, &format!("an imported setting did not apply: {error}"));
         }
     };
-    note(overlay::set_opacity(app, incoming.opacity));
+    // The open service shows its imported opacity at once, and keeps it.
+    let opacity = per_service::open_opacity(incoming);
+    note(overlay::set_opacity(app, opacity));
     // Window mode has no always-on-top switch; it takes the value for the floaty view later.
     if before.mode == Mode::Floaty && incoming.always_on_top != before.always_on_top {
         note(overlay::toggle_always_on_top(app));
     }
-    app.state::<Overlay>()
-        .update(app, |s| copy_allowed(s, incoming));
+    app.state::<Overlay>().update(app, |s| {
+        copy_allowed(s, incoming);
+        s.opacity = opacity;
+    });
     if incoming.hotkeys != before.hotkeys {
         // Registers the saved hotkeys anew.
         hotkeys::set_paused(app, false);

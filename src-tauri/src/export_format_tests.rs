@@ -3,9 +3,10 @@ use crate::awake::KeepAwake;
 use crate::geometry::Rect;
 use crate::mode::Mode;
 use crate::opacity;
+use crate::per_service::Geometry;
 use crate::settings::{CustomTile, Hotkeys, Language, OpenService, PortraitSize, Shorts, Theme};
 
-const ALLOWED_KEYS: [&str; 13] = [
+const ALLOWED_KEYS: [&str; 17] = [
     "alwaysOnTop",
     "animations",
     "customTiles",
@@ -15,6 +16,10 @@ const ALLOWED_KEYS: [&str; 13] = [
     "keepAwake",
     "language",
     "opacity",
+    "rememberOpacity",
+    "rememberPlace",
+    "rememberSize",
+    "serviceOpacity",
     "shorts",
     "theme",
     "videoOnly",
@@ -56,6 +61,10 @@ fn changed() -> Settings {
         always_on_top: false,
         fullscreen_in_window: false,
         keep_awake: KeepAwake::Three,
+        remember_size: true,
+        remember_place: true,
+        remember_opacity: true,
+        service_opacity: [("custom-1".to_string(), 0.6), ("netflix".to_string(), 0.4)].into(),
         ..Settings::default()
     }
 }
@@ -82,6 +91,14 @@ fn local() -> Settings {
             allowed_domains: vec!["netflix.com".into()],
             sign_in_hosts: vec![],
         }),
+        service_geometry: [(
+            "netflix".to_string(),
+            Geometry {
+                floaty: rect,
+                floaty_portrait: None,
+            },
+        )]
+        .into(),
         ..Settings::default()
     }
 }
@@ -210,6 +227,14 @@ fn one_wrong_value_rejects_the_whole_file() {
         r#""customTiles": [["custom-1", "A", "https://a.example.com/"]]"#,
         r#""customTiles": ["x"]"#,
         r#""customTiles": [null]"#,
+        r#""rememberSize": "yes""#,
+        r#""rememberPlace": 1"#,
+        r#""rememberOpacity": null"#,
+        r#""serviceOpacity": [0.5]"#,
+        r#""serviceOpacity": { "netflix": "half" }"#,
+        r#""serviceOpacity": { "Net Flix": 0.5 }"#,
+        r#""serviceOpacity": { "": 0.5 }"#,
+        r#""serviceOpacity": null"#,
     ] {
         let text = with(&format!(", {wrong}"));
         assert_eq!(import(&text), Err(ImportError::Broken), "{wrong}");
@@ -348,6 +373,7 @@ fn an_import_never_touches_what_stays_on_this_pc() {
     let hostile = r#", "noticeAccepted": false, "updateCheck": false, "mode": "floaty",
         "floaty": { "x": 1, "y": 2, "width": 3, "height": 4 }, "window": null,
         "floatyPortrait": null, "lastService": null, "introSeenVersion": "9.9.9",
+        "serviceGeometry": { "netflix": { "floaty": { "x": 1, "y": 2, "width": 3, "height": 4 } } },
         "theme": "dark""#;
     let imported = check_import(&with(hostile), &local()).unwrap();
     assert_eq!(
@@ -430,4 +456,32 @@ fn the_error_codes_are_the_ones_the_page_knows() {
             "invalidTile"
         ]
     );
+}
+
+#[test]
+fn an_import_replaces_the_per_service_opacity_and_forgets_gone_own_tiles() {
+    let current = Settings {
+        service_opacity: [("twitch".to_string(), 0.3)].into(),
+        ..Settings::default()
+    };
+    let text = with(r#", "serviceOpacity": { "netflix": 7, "custom-4": 0.5 }"#);
+    let imported = check_import(&text, &current).unwrap();
+    assert_eq!(
+        imported.service_opacity,
+        [("netflix".to_string(), 1.0)].into()
+    );
+}
+
+#[test]
+fn copying_drops_the_places_of_own_tiles_the_import_removed() {
+    let mut target = Settings {
+        custom_tiles: vec![tile("custom-1", "Old", "https://old.example.com/")],
+        service_geometry: local().service_geometry,
+        ..Settings::default()
+    };
+    target
+        .service_geometry
+        .insert("custom-1".into(), local().service_geometry["netflix"]);
+    copy_allowed(&mut target, &Settings::default());
+    assert_eq!(target.service_geometry, local().service_geometry);
 }

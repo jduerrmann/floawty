@@ -20,6 +20,10 @@ export interface Preferences {
   shorts: Shorts;
   updateCheck: boolean;
   fullscreenInWindow: boolean;
+  /** What each service brings back in the floaty view; all off by default. */
+  rememberSize: boolean;
+  rememberPlace: boolean;
+  rememberOpacity: boolean;
 }
 
 export interface OverlayState extends Preferences {
@@ -54,7 +58,18 @@ export type StateView = (state: OverlayState) => void;
 
 export function preferencesOf(state: OverlayState): Preferences {
   const { language, theme, animations, shorts, updateCheck, fullscreenInWindow } = state;
-  return { language, theme, animations, shorts, updateCheck, fullscreenInWindow };
+  const { rememberSize, rememberPlace, rememberOpacity } = state;
+  return {
+    language,
+    theme,
+    animations,
+    shorts,
+    updateCheck,
+    fullscreenInWindow,
+    rememberSize,
+    rememberPlace,
+    rememberOpacity,
+  };
 }
 
 // tokens.css pins the scheme from this; the session copy is for reloads, which the startup script reads.

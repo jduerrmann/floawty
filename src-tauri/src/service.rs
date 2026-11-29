@@ -20,7 +20,7 @@ use crate::sign_in_window;
 use crate::theme;
 
 mod keep;
-pub use keep::Views;
+pub use keep::{shown_id, Views};
 
 // The shown or opening webview's number (0: none); callbacks of hidden webviews check it.
 static SHOWN: AtomicU64 = AtomicU64::new(0);
@@ -135,9 +135,9 @@ fn reveal(app: &AppHandle) {
     let Some(service) = app.state::<Overlay>().end_opening() else {
         return;
     };
-    app.state::<Overlay>()
-        .update(app, |s| s.last_service = Some(service));
+    // Fits the bar and the service at once; the main-thread task tells the new last service.
     overlay::emit_state(app);
+    overlay::take_service(app, service);
 }
 
 /// Puts the service below `top` (the bar in window mode) and fills the rest of the window.

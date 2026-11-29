@@ -14,6 +14,10 @@ User-facing changes, in plain language. Format based on
   A click or any key skips it; with animations off it stands still for a second.
 - "Add page" opens its form as a card in the middle, over the dimmed tiles, which keep
   their size instead of shrinking. Escape or a click beside the card closes it.
+- Settings → General → "Remember per service": with "Size", "Place" or "Opacity" on,
+  each service comes back in the floaty view the way you left it, for example YouTube
+  small in a corner and Netflix big. All three are off by default. The opacity per
+  service goes into the settings export, size and place stay on this PC.
 
 ## [0.1.0-rc.1] - 2026-11-28
 

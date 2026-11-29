@@ -41,6 +41,7 @@ One line per decision record in `decisions/`. Template: `templates/t-decision.md
 
 ## ui
 
+- [[geometry-per-service]] – three switches remember size, place, opacity per service in the floaty view; default off
 - [[jellyfish-brand]] – the logo is a jellyfish with a screen face; one shape at every icon size; icon and README only
 - [[mvp-scope-and-controls]] – MVP scope, bar over the video, window mode ↔ floaty view, Ctrl+Alt+Shift hotkeys, click-through dot
 - [[settings-export-without-logins]] – export/import carries settings, own tiles and hotkeys, never logins or profile files

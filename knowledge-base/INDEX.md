@@ -40,6 +40,7 @@ Vault conventions and budgets: `CLAUDE.md` in this folder.
 - [[overview]] – what floawty is, who it is for, the core experience and phases
 - [[decisions]] – MOC of all decision records
 - [[open-questions]] – unresolved questions; search before asking
+- [[ideas]] – rough feature ideas the maintainer liked, not yet planned
 
 ## Rules
 

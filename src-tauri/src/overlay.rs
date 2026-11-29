@@ -12,8 +12,10 @@ use crate::service;
 use crate::settings::Settings;
 use crate::sign_in_window;
 
+mod recall;
 mod settle;
 mod state;
+pub use recall::take_service;
 pub use settle::settle_later;
 pub use state::{Overlay, OverlayState};
 
