@@ -27,7 +27,7 @@ and README, CHANGELOG and the notes describe the released state.
   [[webview2-diagnostics-disclosed]].
 
 ## Acceptance criteria
-- [ ] Fresh Windows in Windows Sandbox (the maintainer turns it on once; a `.wsb`
+- [x] Fresh Windows in Windows Sandbox (the maintainer turns it on once; a `.wsb`
       logon script creates a standard local account, as the Sandbox user is an
       administrator): setup and portable start without UAC, the first-start notice
       shows, YouTube plays; SmartScreen behaviour noted.
@@ -39,9 +39,9 @@ and README, CHANGELOG and the notes describe the released state.
 - [x] Live service checks by the maintainer on the installed, CI-built rc, including
       the three "Remember per service" switches and a mixed-DPI monitor switch
       ([[ps-01-geometry-per-service]]).
-- [ ] Budgets met on the CI-built exe (`npm run measure`).
-- [ ] `npm run smoke:real` (the `@real` set, about a minute, asked) green on a local
-      build of the commit to be tagged ([[app-tests-run-hidden]]).
+- [x] Budgets met on the CI-built exe (`npm run measure`): rc.2, [[mvp-measurements]].
+- [x] `npm run smoke:real` (the `@real` set, about a minute, asked) green on a local
+      build of the commit to be tagged ([[app-tests-run-hidden]]): 2/2, 2026-11-29.
 - [x] Minimum tested WebView2 version written down: 158.0.4370.45 (README,
       [[tech-distribution]]); lowered only if a later release check passes on an
       older runtime.
@@ -83,12 +83,22 @@ and README, CHANGELOG and the notes describe the released state.
   folder under `EdgeWebView\Application`), so very likely the one rc.2's
   `npm run verify` ran on (its log does not name it).
   Earlier builds ran on 157.0.4341.46 to 158.0.4370.33, but not this code.
+- 2026-11-29, measurement on the installed CI-built rc.2: all six budgets met
+  ([[mvp-measurements]] "Release 0.1.0").
+- 2026-11-29, Windows Sandbox with `v0.1.0-rc.2`: setup as `floawty-test` exit 0,
+  desktop shortcut and Start menu entry present (script log). SmartScreen on a copy
+  marked as downloaded (`Zone.Identifier` ZoneId=3): "Der Computer wurde durch Windows
+  geschützt", publisher "Unbekannter Herausgeber", with "Trotzdem ausführen" shown at
+  once (no "Weitere Informationen" step); README says so. The tiles showed no tilt
+  there, very likely as the Sandbox turns Windows' animation effects off (reduced
+  motion, tiles only glow).
+- 2026-11-29, 0.1.0 prepared (versions, CHANGELOG `[0.1.0]` folding both rc sections,
+  README status, SmartScreen and checksums, phases in [[overview]]): `release-check
+  v0.1.0` OK, `npm run verify` green with 98/98 hidden app tests.
 
 ## Resume here
-Ready: rel-04 to rel-06 are done, the short feeds since 2026-11-21. `v0.1.0-rc.1` is
-published (pre-release, CI-built), checked locally and in the Sandbox. Open from the
-fresh-Windows run: the shortcut and SmartScreen (next Sandbox run). 2026-11-29:
-`v0.1.0-rc.2` published, the update path rc.1 → rc.2 proven (see Evidence), rc.2 a
-pre-release again; live checks on it done, minimum WebView2 written down. Next:
-`npm run measure` on the CI-built exe, the Sandbox shortcut and SmartScreen, then
-README and CHANGELOG `[0.1.0]`, `smoke:real` and `v0.1.0`.
+2026-11-29: rc.2 published and checked (update path, live checks, measurement,
+Sandbox, SmartScreen); 0.1.0 prepared on `main`, `npm run verify` green,
+`npm run smoke:real` 2/2 on that build. Next: commit, then push `main` and tag `v0.1.0`
+on the maintainer's explicit request; afterwards set `done` and archive the plan
+(rel-08 stays open for SignPath).

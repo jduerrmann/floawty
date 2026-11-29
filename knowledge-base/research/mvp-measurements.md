@@ -3,7 +3,7 @@ type: research
 tags: [mvp, performance, network, services]
 status: active
 created: 2026-11-18
-updated: 2026-11-27
+updated: 2026-11-29
 source: npm run measure and maintainer checks, 2026-11-18
 ---
 
@@ -68,6 +68,16 @@ medians of 3, ms from the click (page clock); probe `tests/measure/open-compare.
 Hidden, fresh profile, "Up to 3", 60 s medians on the tiles (`tests/measure/keep-awake.spec.ts`):
 YouTube awake 526.7 MB / 0 % CPU; YouTube, Twitch and TikTok awake 1149.5 MB / 0.05 %.
 Against 218.9 MB with Off: about 310 MB per awake service.
+
+## Release 0.1.0 (2026-11-29)
+
+Hidden, `npm run measure -- budgets.spec.ts` against the installed, CI-built
+`v0.1.0-rc.2` setup (`FLOAWTY_TEST_EXE`), WebView2 158.0.4370.45, all six within budget:
+download 4.1 MiB; start to visible window 300 ms (median of 5); idle on the tiles
+218.2 MB, after the intro 229.4 MB, after pointing at every tile 249.1 MB (animations off
+225.7 MB), CPU 0 %; YouTube 1080p at 70 % 724.3 MB, 0.37 % CPU, 61.4 fps, 3 frames
+dropped; hidden and paused 714.1 MB, 0.06 %. Idle traffic only to the known Microsoft
+range `2620:1ec:33::/48`. 0.1.0 differs from rc.2 only in version and texts.
 
 ## Network while idle
 

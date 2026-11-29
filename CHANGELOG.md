@@ -6,7 +6,7 @@ User-facing changes, in plain language. Format based on
 
 ## [Unreleased]
 
-## [0.1.0-rc.2] - 2026-11-29
+## [0.1.0] - 2026-11-29
 
 - On the start page the light on a tile now sits under the mouse pointer, down to the
   name, and glides after it. A tile settles back softly, gives a little when clicked,
@@ -20,9 +20,6 @@ User-facing changes, in plain language. Format based on
   each service comes back in the floaty view the way you left it, for example YouTube
   small in a corner and Netflix big. All three are off by default. The opacity per
   service goes into the settings export, size and place stay on this PC.
-
-## [0.1.0-rc.1] - 2026-11-28
-
 - "Update automatically" (off by default) checks GitHub at start and once a day. The
   installed floawty downloads a found update in the background and installs it when
   you quit; the portable build shows it with a dot on the settings button.
@@ -82,8 +79,7 @@ User-facing changes, in plain language. Format based on
   services, transparency, click-through, Shorts auto mode, window mode, settings and
   close. Drag the window by the bar.
 - Settings inside floawty (the video pauses meanwhile): language, your own hotkeys
-  (press the new keys, conflicts are shown), pause between Shorts, update check (off,
-  not available yet) and "Reset all data".
+  (press the new keys, conflicts are shown), pause between Shorts and "Reset all data".
 - English and German everywhere; German shows hotkeys as Strg+Alt+Umschalt.
 - The click-through dot is now visible over a service too.
 - Window mode shows the bar above the page, so buttons at the top of a site (like

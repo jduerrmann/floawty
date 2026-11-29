@@ -24,7 +24,7 @@ and other streaming services in a floating window. You choose how big it is, how
 transparent it is and where on the screen it sits. It stays on top of everything
 else, and can even let your mouse click right through it.
 
-> **Status:** first release candidate, [v0.1.0-rc.1](../../releases). Try it and
+> **Status:** first public version, [v0.1.0](../../releases/latest). Try it and
 > [tell us what breaks](../../issues).
 
 ## Features
@@ -111,6 +111,15 @@ If WebView2 is missing (rare on Windows 10 and 11), the installer downloads it f
 Microsoft; the portable build shows a link to Microsoft's download page instead.
 This version was tested with WebView2 158.0.4370.45; Windows keeps WebView2 up to
 date on its own.
+
+floawty is not code-signed yet, so Windows SmartScreen may warn the first time you
+start it ("unknown publisher"): click "Run anyway" (on older Windows first "More
+info"). To check that your download is the one
+GitHub built, compare its hash with the line in `SHA256SUMS.txt` on the release page:
+
+```powershell
+Get-FileHash .\floawty-0.1.0-setup.exe -Algorithm SHA256
+```
 
 To take floawty to another PC, use Settings → Data → "Export settings" and "Import
 settings": settings, own tiles and hotkeys come along, sign-ins never do. To back up
