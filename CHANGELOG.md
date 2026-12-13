@@ -6,6 +6,11 @@ User-facing changes, in plain language. Format based on
 
 ## [Unreleased]
 
+- Settings → Series: floawty can press Netflix's own "Skip intro", "Skip recap" and
+  "Next episode" buttons and answer "Are you still watching?" for you, each with its
+  own switch, all off by default. Ctrl+Alt+Shift+S presses the button that is showing,
+  with the switches off too. Nothing is pressed while Netflix shows its ad badge.
+
 ## [0.1.0] - 2026-11-29
 
 - On the start page the light on a tile now sits under the mouse pointer, down to the

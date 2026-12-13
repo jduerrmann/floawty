@@ -2,7 +2,7 @@
 type: moc
 tags: [decisions]
 created: 2026-11-16
-updated: 2026-11-29
+updated: 2026-12-05
 source: conversation
 ---
 
@@ -14,6 +14,7 @@ One line per decision record in `decisions/`. Template: `templates/t-decision.md
 
 - [[core-principles]] – GPL-3.0, no ads, no server, no tracking, no accounts, fair to services, light on resources
 - [[skip-ads-with-the-services-own-button]] – amends #7: an ad's own skip button may be pressed by setting or hotkey
+- [[skip-press-as-a-real-click]] – amends #7: a control that ignores a script click is pressed as the user's click
 - [[stack-by-spike]] – Tauri 2 on WebView2, Windows only; resource budgets; Electron rejected
 - [[webview2-diagnostics-disclosed]] – WebView2's Microsoft connection is disclosed at first start, in PRIVACY and README
 - [[webview2-component-updates-disclosed]] – WebView2's component updater (DRM module) stays on and is disclosed too
@@ -31,6 +32,7 @@ One line per decision record in `decisions/`. Template: `templates/t-decision.md
 - [[drm-services-in-first-release]] – Netflix, Prime Video, Disney+ and RTL+ ship in the first release
 - [[services-stay-awake-on-request]] – a setting keeps the last or up to three services loaded; default Off, amends §7
 - [[skip-with-the-services-own-buttons]] – four switches and a hotkey press the services' skip intro, recap and credits buttons
+- [[skip-series-without-a-no-ad-signal]] – series buttons pressed while no known ad marker is in the page; amends the ad gate
 - [[service-shows-when-page-starts]] – the tile shows the opening; the service fills its place when its page starts loading
 - [[shared-webview2-profile-in-mvp]] – one shared WebView2 profile until Tauri exposes per-service profiles
 - [[google-login-honest-user-agent-first]] – Google login is a must; honest user agent first, Chrome only if blocked

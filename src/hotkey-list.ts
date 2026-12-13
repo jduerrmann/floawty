@@ -20,6 +20,7 @@ const ACTION_LABELS: Record<HotkeyAction, MessageKey> = {
   videoOnly: 'hotkeyVideoOnly',
   zoom: 'hotkeyZoom',
   alwaysOnTop: 'hotkeyAlwaysOnTop',
+  skip: 'hotkeySkip',
 };
 
 function row(language: Language, action: HotkeyAction): [HTMLElement, HTMLButtonElement] {

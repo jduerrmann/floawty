@@ -4,7 +4,7 @@ area: shorts
 tags: [shorts, youtube, tiktok, page-script]
 status: active
 created: 2026-11-17
-updated: 2026-11-21
+updated: 2026-12-05
 source: mvp-06 implementation
 ---
 
@@ -88,7 +88,9 @@ activated from the start and the scripted click paged, so the blocked phase is a
 | `src-tauri/src/overlay.rs`, `geometry.rs`, `mode.rs` | turning the floaty view ([[tech-window]]) | unit |
 
 Status: `{ aspect: "portrait" | "landscape", problems: ("controls-missing" | "player-missing")[] }`.
-Input: `{ shorts: { auto, pauseSeconds, holdOnHover }, hover, active, videoOnly }` ([[tech-video-only]]). On other
+Input: `{ shorts: { auto, pauseSeconds, holdOnHover }, hover, active, videoOnly, skip: { intro, recap, credits,
+stillWatching, ad }, skipNow }` ([[tech-video-only]], [[tech-skip]]); `skipNow` is true only in the `skip`
+hotkey's sync (`sync_skip`). On other
 hosts the top frame gets a frozen no-op bridge, so a page cannot catch the input.
 
 ## Known gaps

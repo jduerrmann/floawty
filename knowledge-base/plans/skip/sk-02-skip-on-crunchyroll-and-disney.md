@@ -3,7 +3,7 @@ type: plan
 tags: [package]
 status: planned
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-05
 source: visual plan "Intro überspringen", rounds 0–1
 ---
 
@@ -40,4 +40,5 @@ module from [[sk-01-skip-on-netflix]].
 - Independent review (advisor).
 
 ## Resume here
-Not started; needs sk-01 done. Next action: live probe of both players' buttons.
+Not started; needs sk-01 done. Live probe done ([[skip-controls-probe]]). Next action:
+choose how to tell the kinds apart by label per UI language.

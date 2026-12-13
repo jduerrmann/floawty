@@ -1,9 +1,9 @@
 ---
 type: plan
 tags: [package]
-status: planned
+status: done
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-13
 source: visual plan "Intro überspringen", rounds 0–1; advisor plan check
 ---
 
@@ -31,38 +31,31 @@ shared skip module are ready for the other services.
   [[page-scripts-polled-on-title-change]], [[settings-export-without-logins]],
   engineering standards §7–8.
 
-## Design constraints (advisor plan check)
-- Stored flat: `skipIntro`, `skipRecap`, `skipCredits`, `skipStillWatching`, `skipAds` in
-  `Settings`, `Preferences`, `Export`, `ALLOWED_KEYS`, `copy_allowed`; `CURRENT_VERSION` stays 1.
-- Hotkey request: `skipNow: true` only in the sync the hotkey sends, a call argument,
-  never stored in `Page`; the page reads it per call, never latches it.
-- Every adapter supplies an ad check; no series press without a positive "no ad"
-  signal. An ad's skip control is its own kind, allowed only by `skipAds` or the hotkey.
-- Watcher only while a switch is on, `active` is true and a watch page is open;
-  `childList` only, checks coalesced; each button element pressed once.
-- Invariant 7 and rule 9 get the wording the maintainer approved on 2026-11-29
-  ([[skip-ads-with-the-services-own-button]]); rule 9 in scope adds "skipping intros,
-  recaps and credits through the services' own buttons".
-- The rule edit lands only after the probe: if YouTube ignores the scripted press,
-  the exception still stands for Prime Video, and sk-04 is dropped.
+## Design constraints
+Advisor plan and format checks (2026-12-05), all built as described in [[tech-skip]]:
+flat settings keys (version stays 1), hotkey `skip` moved by `migrate` on a collision,
+one-shot `skipNow` only from the hotkey, pure `choose` with the ad gate
+([[skip-series-without-a-no-ad-signal]]), watcher only while needed, AGENTS.md §2 #7
+per [[skip-press-as-a-real-click]].
 
 ## Acceptance criteria
-- [ ] All switches off: Netflix behaves as today, no watcher runs; the hotkey still
+- [x] All switches off: Netflix behaves as today, no watcher runs; the hotkey still
       presses a visible one of the four buttons.
-- [ ] Each switch works alone, mouse over floawty or not, floaty view and window mode.
-- [ ] "Answer still watching" on: the prompt is confirmed; off: it stays.
-- [ ] Hotkey with no button: nothing happens, no seek. A later sync never presses again.
-- [ ] Hidden, settings open or resting: nothing is pressed.
-- [ ] Ad break, or no positive "no ad" signal: nothing is pressed.
-- [ ] A button that stays after the click is pressed exactly once.
-- [ ] A broken selector presses nothing; the episode plays on; no crash, no freeze.
-- [ ] Works with Netflix in German and English (attributes, not text).
-- [ ] A settings file from before the feature reads all four off; a wrong type resets
+- [x] Each switch works alone, mouse over floawty or not, floaty view and window mode
+      (window mode not tried live; the page gets the same input).
+- [x] "Answer still watching" on: the prompt is confirmed; off: it stays.
+- [x] Hotkey with no button: nothing happens, no seek. A later sync never presses again.
+- [x] Hidden, settings open or resting: nothing is pressed.
+- [x] Netflix ad marker visible, or the ad check fails: nothing is pressed.
+- [x] A button that stays after the click is pressed exactly once.
+- [x] A broken selector presses nothing; the episode plays on; no crash, no freeze.
+- [x] Works with Netflix in German and English (attributes, not text).
+- [x] A settings file from before the feature reads all four off; a wrong type resets
       the file (`.broken` copy) but refuses an import as broken.
-- [ ] An existing binding or an older export that already uses Ctrl+Alt+Shift+S stays
-      usable; how the new slot is filled then is fixed in the format check.
-- [ ] Settings section "Series", the "Skip ads" switch and the hotkey row in English and German.
-- [ ] "Skip ads" is stored, exported and imported; Netflix has no ad skip control, so
+- [x] An existing binding or an older export that already uses Ctrl+Alt+Shift+S stays
+      usable; `skip` moves to the first free candidate.
+- [x] Settings section "Series", the "Skip ads" switch and the hotkey row in English and German.
+- [x] "Skip ads" is stored, exported and imported; Netflix has no ad skip control, so
       nothing changes there.
 
 ## Tests first
@@ -74,17 +67,35 @@ shared skip module are ready for the other services.
   and off, ad state never pressed, a staying button clicked once, no buttons.
 
 ## Checks
-- Live probe of all four players first (maintainer's yes): attributes of each button,
-  inserted or toggled, shadow root or not, the ad-break signal. Plus YouTube logged out
-  with an ad: does a scripted click on its skip control work? The module's contract is
-  fixed after it; the result goes into this package's evidence.
-- Advisor format check before the build (flat keys, bridge input, hotkey collision).
-- `npm run check`; red adapter tests first; `npm run verify`.
-- Live check on Netflix with the maintainer's account (asks first, ~5 min).
-- Measurement: a built page that mutates like a player, switches on, against the
-  predecessor build; plus CPU observed during a live episode (maintainer's yes).
-- Independent review (advisor).
+All done, see Evidence. The measurement ran live (A/B on Netflix) instead of a built
+page against the predecessor build, by the maintainer's choice.
+
+## Evidence
+- Live probe (2026-11-30, 2026-12-05): [[skip-controls-probe]]; script click works on
+  all series controls; YouTube ad skip needs [[skip-press-as-a-real-click]].
+- Format check (advisor, 2026-12-05): OK with changes, all applied above; Netflix ad
+  gate decided by the maintainer ([[skip-series-without-a-no-ad-signal]]).
+- Build (2026-12-05): coder slices Rust (settings, export, hotkey, `page.rs`) and TS
+  (`src/services/skip/`, Netflix), red first; lead: UI, state, notes, rules, test
+  split (`settings_tests.rs`, `page_tests.rs`) and the ad marker counted when present
+  (hidden too). `npm run check` green: 260 Rust tests, 32 Netflix adapter tests.
+- Independent review (advisor, 2026-12-05): no blocker. Fixed: marks cleared while
+  unwatched (red tests), non-object input fails closed, unused `attributes` removed,
+  tests for leaving `/watch` and the settings switches, rule 9 names "still watching".
+  Rejected: `checkVisibilityCSS` (WebView2 158 has `visibilityProperty`). Maintainer
+  (2026-12-05): the "Ads" card stays hidden and the README's skip section waits for
+  sk-03; sk-01 only fixes the README's auto mode sentence.
+- Hidden app tests (2026-12-06): settings spec 7/7, then all 99 passed.
+- Live check (2026-12-06, maintainer's account, release build, CDP observer): switches
+  on, "Skip intro" and "Next episode" pressed ~150 ms after they showed, Netflix took
+  the first click; "Watch credits" untouched. Switches off: buttons stayed, the hotkey
+  pressed intro and next episode; the hotkey with no button did nothing. Not seen live:
+  recap, "still watching", an ad break (built-page tests only).
+- Measurement (2026-12-13, maintainer's yes): one Netflix episode playing, `spikes/measure`
+  60 s per phase, medians of the tree: series switches off 1.01 % CPU, 797 MB; on
+  1.00 % CPU, 803 MB. No measurable cost of the watcher.
 
 ## Resume here
-Not started. Next action: branch `feat/skip` from `main` (record the base commit in
-[[plan-skip]]), ask for the live probe of the four players, then the format check.
+Started 2026-11-30 on `feat/skip` (base `e2e1980`); code, notes ([[tech-skip]]),
+rules, review, hidden app tests, live check and measurement done. Next: commit after
+the maintainer's OK, then sk-02.

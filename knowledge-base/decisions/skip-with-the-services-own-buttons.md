@@ -4,11 +4,14 @@ area: services
 tags: [netflix, prime, disney, crunchyroll, page-script, hotkeys, settings]
 status: active
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-05
 source: visual plan "Intro überspringen", rounds 0–3 (`.claude/plans/auto-skip.md`); advisor plan check
 ---
 
 # floawty presses the services' own skip buttons for intros, recaps and credits
+
+**Partly superseded by [[skip-series-without-a-no-ad-signal]]** (2026-12-05): the
+series buttons need "no ad marker visible" instead of a positive "no ad" signal.
 
 ## Context
 In a small overlay, and in click-through not at all, the services' "Skip intro",

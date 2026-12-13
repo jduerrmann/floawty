@@ -6,7 +6,7 @@ use crate::opacity;
 use crate::per_service::Geometry;
 use crate::settings::{CustomTile, Hotkeys, Language, OpenService, PortraitSize, Shorts, Theme};
 
-const ALLOWED_KEYS: [&str; 17] = [
+const ALLOWED_KEYS: [&str; 22] = [
     "alwaysOnTop",
     "animations",
     "customTiles",
@@ -21,6 +21,11 @@ const ALLOWED_KEYS: [&str; 17] = [
     "rememberSize",
     "serviceOpacity",
     "shorts",
+    "skipAds",
+    "skipCredits",
+    "skipIntro",
+    "skipRecap",
+    "skipStillWatching",
     "theme",
     "videoOnly",
     "zoom",
@@ -40,6 +45,7 @@ fn changed() -> Settings {
         opacity: 0.7,
         hotkeys: Hotkeys {
             zoom: "Ctrl+Alt+Z".into(),
+            skip: "Ctrl+Alt+Shift+K".into(),
             ..Hotkeys::default()
         },
         custom_tiles: vec![
@@ -64,6 +70,11 @@ fn changed() -> Settings {
         remember_size: true,
         remember_place: true,
         remember_opacity: true,
+        skip_intro: true,
+        skip_recap: true,
+        skip_credits: true,
+        skip_still_watching: true,
+        skip_ads: true,
         service_opacity: [("custom-1".to_string(), 0.6), ("netflix".to_string(), 0.4)].into(),
         ..Settings::default()
     }
@@ -230,6 +241,11 @@ fn one_wrong_value_rejects_the_whole_file() {
         r#""rememberSize": "yes""#,
         r#""rememberPlace": 1"#,
         r#""rememberOpacity": null"#,
+        r#""skipIntro": "yes""#,
+        r#""skipRecap": 1"#,
+        r#""skipCredits": null"#,
+        r#""skipStillWatching": []"#,
+        r#""skipAds": "true""#,
         r#""serviceOpacity": [0.5]"#,
         r#""serviceOpacity": { "netflix": "half" }"#,
         r#""serviceOpacity": { "Net Flix": 0.5 }"#,
@@ -484,4 +500,58 @@ fn copying_drops_the_places_of_own_tiles_the_import_removed() {
         .insert("custom-1".into(), local().service_geometry["netflix"]);
     copy_allowed(&mut target, &Settings::default());
     assert_eq!(target.service_geometry, local().service_geometry);
+}
+
+#[test]
+fn the_skip_switches_are_exported_and_imported() {
+    let value = json(&export_text(&changed()));
+    for key in [
+        "skipIntro",
+        "skipRecap",
+        "skipCredits",
+        "skipStillWatching",
+        "skipAds",
+    ] {
+        assert_eq!(value[key], true, "{key}");
+    }
+    assert_eq!(value["hotkeys"]["skip"], "Ctrl+Alt+Shift+K");
+    let imported = import(&with(r#", "skipIntro": true, "skipAds": true"#)).unwrap();
+    assert!(imported.skip_intro && imported.skip_ads);
+    assert!(!imported.skip_recap && !imported.skip_credits && !imported.skip_still_watching);
+}
+
+#[test]
+fn an_export_from_before_skip_keeps_the_current_switches_and_resets_the_hotkey() {
+    let current = Settings {
+        skip_recap: true,
+        hotkeys: Hotkeys {
+            skip: "Ctrl+Alt+Shift+K".into(),
+            ..Hotkeys::default()
+        },
+        ..Settings::default()
+    };
+    let text = with(r#", "hotkeys": { "zoom": "Ctrl+Alt+Z" }"#);
+    let imported = check_import(&text, &current).unwrap();
+    assert!(imported.skip_recap);
+    assert_eq!(imported.hotkeys.skip, "Ctrl+Alt+Shift+S");
+}
+
+#[test]
+fn an_import_that_binds_the_default_skip_hotkey_elsewhere_is_accepted() {
+    for written in ["Ctrl+Alt+Shift+S", "Shift+Ctrl+Alt+S"] {
+        let text = with(&format!(
+            r#", "hotkeys": {{ "toggleVisible": "{written}" }}"#
+        ));
+        let imported = import(&text).unwrap();
+        assert_eq!(imported.hotkeys.toggle_visible, written);
+        assert_eq!(imported.hotkeys.skip, "Ctrl+Alt+Shift+K", "{written}");
+    }
+}
+
+#[test]
+fn a_skip_hotkey_another_action_shares_in_the_file_is_moved_not_refused() {
+    let text = with(r#", "hotkeys": { "skip": "Ctrl+Alt+Shift+O" }"#);
+    let imported = import(&text).unwrap();
+    assert_eq!(imported.hotkeys.toggle_visible, "Ctrl+Alt+Shift+O");
+    assert_eq!(imported.hotkeys.skip, "Ctrl+Alt+Shift+S");
 }

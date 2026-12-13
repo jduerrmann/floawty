@@ -22,6 +22,7 @@ const defaults: Hotkeys = {
   videoOnly: 'Ctrl+Alt+Shift+V',
   zoom: 'Ctrl+Alt+Shift+Z',
   alwaysOnTop: 'Ctrl+Alt+Shift+T',
+  skip: 'Ctrl+Alt+Shift+S',
 };
 
 describe('hotkeyFromKey', () => {

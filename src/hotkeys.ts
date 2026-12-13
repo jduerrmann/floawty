@@ -10,7 +10,8 @@ export type HotkeyAction =
   | 'playPause'
   | 'videoOnly'
   | 'zoom'
-  | 'alwaysOnTop';
+  | 'alwaysOnTop'
+  | 'skip';
 
 export type Hotkeys = Record<HotkeyAction, string>;
 
@@ -24,6 +25,7 @@ export const HOTKEY_ACTIONS: readonly HotkeyAction[] = [
   'videoOnly',
   'zoom',
   'alwaysOnTop',
+  'skip',
 ];
 
 export interface KeyPress {

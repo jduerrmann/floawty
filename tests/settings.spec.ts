@@ -1,4 +1,4 @@
-// The settings panel: language, hotkeys, Shorts, graphics acceleration and "Reset all data".
+// The settings panel: language, hotkeys, Shorts, skip switches, graphics acceleration and "Reset all data".
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
@@ -95,6 +95,32 @@ test('the Shorts hover hold and portrait size are saved', async () => {
     shorts: { holdOnHover: boolean; portraitSize: string };
   };
   expect(saved.shorts).toMatchObject({ holdOnHover: false, portraitSize: 'separate' });
+});
+
+test('the skip switches start off, are saved, and the skip hotkey has its row', async () => {
+  const profile = freshProfile();
+  const app = await launch(profile);
+  const boxes = ['skip-intro', 'skip-recap', 'skip-credits', 'skip-still-watching', 'skip-ads'];
+  try {
+    await openSettings(app);
+    for (const id of boxes) await expect(app.home.locator(`#${id}`)).not.toBeChecked();
+    await app.home.locator('#skip-intro').check();
+    await app.home.locator('#skip-still-watching').check();
+    await expect(app.home.locator('#ads-card')).toBeHidden();
+    await expect(app.home.locator('button[data-action="skip"]')).toHaveAccessibleName(
+      /: (Ctrl|Strg)\+Alt\+(Shift|Umschalt)\+S$/,
+    );
+  } finally {
+    await app.stop();
+  }
+  const saved = JSON.parse(readFileSync(settingsFile(profile), 'utf8')) as Record<string, unknown>;
+  expect(saved).toMatchObject({
+    skipIntro: true,
+    skipRecap: false,
+    skipCredits: false,
+    skipStillWatching: true,
+    skipAds: false,
+  });
 });
 
 test('a new hotkey is recorded, a conflict is shown and it survives a restart', async () => {

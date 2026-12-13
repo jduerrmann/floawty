@@ -4,7 +4,7 @@ area: process
 tags: [principles, license, privacy]
 status: active
 created: 2026-11-16
-updated: 2026-11-27
+updated: 2026-12-05
 source: conversation
 ---
 
@@ -35,7 +35,9 @@ services, which brings legal and ethical constraints.
    and installer, no admin rights. Windows first.
 7. Only the **official web players** are embedded: no DRM circumvention, no
    downloading or recording, no ad blocking, no credential handling. Amended by
-   [[overlay-shape-free-with-zoom]] (a zoom the user switches on also crops ads).
+   [[overlay-shape-free-with-zoom]] (a zoom the user switches on also crops ads),
+   [[skip-ads-with-the-services-own-button]] and [[skip-press-as-a-real-click]] (an
+   ad's own skip control may be pressed, as the user's click where needed).
 8. **Light on resources:** runs next to other work on an ordinary PC.
 
 ## Alternatives

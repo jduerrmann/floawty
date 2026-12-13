@@ -4,7 +4,7 @@ area: services
 tags: [tiles, services, webview, navigation, privacy]
 status: active
 created: 2026-11-17
-updated: 2026-11-28
+updated: 2026-12-05
 source: mvp-04 implementation, mvp-05
 ---
 
@@ -156,7 +156,7 @@ page inside the main window.
 | `src-tauri/src/navigation.rs` | stay or open in the browser | unit |
 | `src-tauri/src/sign_in.rs`, `sign_in_window.rs` | sign-in pop-ups: open, navigation, title and place (pure); the owned window and its close watcher | unit, `tests/sign-in.spec.ts` |
 | `src/services/_zoom/page.ts` | in every service: frozen `__floawtyZoom(on)` (a frozen no-op outside http(s)); scales the largest video to the view's width when on, the view is wider than 16:9 (× 1.01), the picture (letterboxed by `object-fit: contain`) fills ≥ 95 % of the height, the box is centred, the page applies no transform of its own and the scale is ≤ 1.5; window `resize`, captured `loadedmetadata`/`resize` and a ResizeObserver on the main video, no polling | `tests/adapters/zoom.spec.ts` |
-| `src/services/netflix/page.ts` | no page scrollbar on `/watch/` (Navigation API follows page changes) | `tests/adapters/netflix.spec.ts` |
+| `src/services/netflix/page.ts` | on the bridge: no page scrollbar on `/watch/` (Navigation API follows page changes), skip buttons ([[tech-skip]]) | `tests/adapters/netflix.spec.ts`, `netflix-skip.spec.ts` |
 | `src-tauri/src/commands.rs` | `tiles_state`, `accept_notice`, `intro_finished` (async), `set_custom_tiles`, `open_service` / `close_service` (async) | Playwright |
 
 Settings gain `noticeAccepted`, `introSeenVersion`, `customTiles`, `lastService` (id, URL, allowed

@@ -4,7 +4,7 @@ area: process
 tags: [invariants, ads, youtube, prime, hotkeys, settings]
 status: active
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-11-30
 source: visual plan "Intro überspringen", rounds 2–3 (`.claude/plans/auto-skip.md`); advisor second opinion
 ---
 
@@ -12,6 +12,10 @@ source: visual plan "Intro überspringen", rounds 2–3 (`.claude/plans/auto-ski
 
 Amends [[core-principles]] #7. Maintainer's explicit OK to the wording below: 2026-11-29
 (visual plan round 3, "Passt so").
+
+**Partly superseded by [[skip-press-as-a-real-click]]** (2026-11-30): a control the
+service ignores a script click on is pressed as the user's click, and the invariant 7
+wording there replaces the one below. Seeking stays forbidden.
 
 ## Context
 While planning [[skip-with-the-services-own-buttons]] the maintainer asked to use the

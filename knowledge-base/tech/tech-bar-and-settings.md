@@ -4,7 +4,7 @@ area: ui
 tags: [bar, settings, i18n, hotkeys, reset]
 status: active
 created: 2026-11-17
-updated: 2026-11-28
+updated: 2026-12-05
 source: mvp-05 implementation
 ---
 
@@ -58,7 +58,7 @@ page (`src/index.html`) under the bar. Both pages follow one state from the shel
   service (three switches Size / Place / Opacity in a `.switch-group`, sent with the
   preferences, [[geometry-per-service]]), the update row,
   update check, graphics acceleration),
-  Hotkeys, Shorts and TikTok, Data (export, import, reset), then the trademark line for
+  Hotkeys, Shorts and TikTok, Series (four skip switches; [[tech-skip]]), Ads (hidden until a service has an ad skip control), Data (export, import, reset), then the trademark line for
   the logos ([[redrawn-service-logos]]). On/off settings are checkboxes with `role="switch"` (Space
   toggles, `change` events as before). Hotkeys show one `<kbd>` chip per key
   (`hotkeyParts`); the button's accessible name is "action: Strg+Alt+…". "Delete
@@ -105,7 +105,8 @@ page (`src/index.html`) under the bar. Both pages follow one state from the shel
   window) write or read `floawty-settings.json`: `"kind": "floawty-settings"`,
   `version`, and only opacity, hotkeys, customTiles, language, theme, animations,
   shorts, videoOnly, zoom, graphicsAcceleration, alwaysOnTop, fullscreenInWindow,
-  keepAwake, rememberSize, rememberPlace, rememberOpacity, serviceOpacity (keys that
+  keepAwake, rememberSize, rememberPlace, rememberOpacity, skipIntro, skipRecap,
+  skipCredits, skipStillWatching, skipAds, serviceOpacity (keys that
   look like tile ids; an import replaces the map, prunes gone own tiles from both maps,
   and the open service shows its imported opacity at once). The import is strict (`export_format.rs`: marker, version not newer, no
   wrong type, hotkeys with Ctrl/Alt/Win and none shared, the panel's tile rules),

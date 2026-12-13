@@ -38,6 +38,15 @@ const TEXTS: [string, MessageKey][] = [
   ['shorts-pause-label', 'shortsPause'],
   ['shorts-hold-label', 'shortsHoldOnHover'],
   ['portrait-size-label', 'portraitSize'],
+  ['series-title', 'seriesTitle'],
+  ['series-note', 'seriesNote'],
+  ['skip-intro-label', 'skipIntro'],
+  ['skip-recap-label', 'skipRecap'],
+  ['skip-credits-label', 'skipCredits'],
+  ['skip-still-watching-label', 'skipStillWatching'],
+  ['ads-title', 'adsTitle'],
+  ['skip-ads-label', 'skipAds'],
+  ['skip-ads-note', 'skipAdsNote'],
   ['update-check-label', 'updateCheck'],
   ['update-check-note', 'updateCheckNote'],
   ['graphics-acceleration-label', 'graphicsAcceleration'],
@@ -123,7 +132,7 @@ function wirePreferences(current: () => OverlayState): void {
   wireTheme(change);
   wireAnimations(change);
   wireKeepAwake();
-  wireRemember(change);
+  wireSwitches(change);
   wireShorts(change);
   const updateCheck = element<HTMLInputElement>('update-check');
   updateCheck.addEventListener('change', () =>
@@ -158,14 +167,20 @@ function wireKeepAwake(): void {
   }
 }
 
-const REMEMBER = [
+// Plain on/off preferences: each box writes its own key.
+const SWITCHES = [
   ['remember-size', 'rememberSize'],
   ['remember-place', 'rememberPlace'],
   ['remember-opacity', 'rememberOpacity'],
+  ['skip-intro', 'skipIntro'],
+  ['skip-recap', 'skipRecap'],
+  ['skip-credits', 'skipCredits'],
+  ['skip-still-watching', 'skipStillWatching'],
+  ['skip-ads', 'skipAds'],
 ] as const;
 
-function wireRemember(change: Change): void {
-  for (const [id, key] of REMEMBER) {
+function wireSwitches(change: Change): void {
+  for (const [id, key] of SWITCHES) {
     const box = element<HTMLInputElement>(id);
     box.addEventListener('change', () => change((p) => ({ ...p, [key]: box.checked })));
   }
@@ -197,7 +212,7 @@ function showValues(state: OverlayState): void {
   element<HTMLInputElement>('update-check').checked = state.updateCheck;
   element<HTMLInputElement>('fullscreen-in-window').checked = state.fullscreenInWindow;
   for (const radio of keepAwakeRadios()) radio.checked = radio.value === state.keepAwake;
-  for (const [id, key] of REMEMBER) element<HTMLInputElement>(id).checked = state[key];
+  for (const [id, key] of SWITCHES) element<HTMLInputElement>(id).checked = state[key];
   // An open restart question keeps the box as the user just set it.
   if (element('restart-confirm').hidden) {
     element<HTMLInputElement>('graphics-acceleration').checked = state.graphicsAcceleration;

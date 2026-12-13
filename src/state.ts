@@ -24,6 +24,12 @@ export interface Preferences {
   rememberSize: boolean;
   rememberPlace: boolean;
   rememberOpacity: boolean;
+  /** Press the services' own skip buttons as they appear; all off by default. */
+  skipIntro: boolean;
+  skipRecap: boolean;
+  skipCredits: boolean;
+  skipStillWatching: boolean;
+  skipAds: boolean;
 }
 
 export interface OverlayState extends Preferences {
@@ -59,6 +65,7 @@ export type StateView = (state: OverlayState) => void;
 export function preferencesOf(state: OverlayState): Preferences {
   const { language, theme, animations, shorts, updateCheck, fullscreenInWindow } = state;
   const { rememberSize, rememberPlace, rememberOpacity } = state;
+  const { skipIntro, skipRecap, skipCredits, skipStillWatching, skipAds } = state;
   return {
     language,
     theme,
@@ -69,6 +76,11 @@ export function preferencesOf(state: OverlayState): Preferences {
     rememberSize,
     rememberPlace,
     rememberOpacity,
+    skipIntro,
+    skipRecap,
+    skipCredits,
+    skipStillWatching,
+    skipAds,
   };
 }
 

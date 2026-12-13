@@ -63,7 +63,8 @@ and floawty remembers where it was.
 
 When a short ends, floawty moves on to the next one the way you would – through the
 service's own controls. You choose the pause before the next video and whether it
-waits while your mouse is over floawty. It never likes, follows, comments or skips ads.
+waits while your mouse is over floawty. It never likes, follows or comments, and an ad
+in the feed runs once in full.
 
 <p align="center">
   <img src="assets/readme/auto-mode.svg" alt="A portrait overlay next to a thesis plays a short of the floawty jellyfish running an endless lane game; when it ends, the next short starts" width="860">

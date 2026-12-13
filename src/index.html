@@ -231,6 +231,43 @@
           </select>
         </div>
       </section>
+      <section class="card" aria-labelledby="series-title" aria-describedby="series-note">
+        <h2 id="series-title"></h2>
+        <p id="series-note" class="setting-note"></p>
+        <div class="setting">
+          <label id="skip-intro-label" for="skip-intro"></label>
+          <input id="skip-intro" class="switch" type="checkbox" role="switch" />
+        </div>
+        <div class="setting">
+          <label id="skip-recap-label" for="skip-recap"></label>
+          <input id="skip-recap" class="switch" type="checkbox" role="switch" />
+        </div>
+        <div class="setting">
+          <label id="skip-credits-label" for="skip-credits"></label>
+          <input id="skip-credits" class="switch" type="checkbox" role="switch" />
+        </div>
+        <div class="setting">
+          <label id="skip-still-watching-label" for="skip-still-watching"></label>
+          <input id="skip-still-watching" class="switch" type="checkbox" role="switch" />
+        </div>
+      </section>
+      <!-- Shown once a service has an ad skip control (Prime Video). -->
+      <section id="ads-card" class="card" aria-labelledby="ads-title" hidden>
+        <h2 id="ads-title"></h2>
+        <div class="setting">
+          <div class="setting-text">
+            <label id="skip-ads-label" for="skip-ads"></label>
+            <p id="skip-ads-note" class="setting-note"></p>
+          </div>
+          <input
+            id="skip-ads"
+            class="switch"
+            type="checkbox"
+            role="switch"
+            aria-describedby="skip-ads-note"
+          />
+        </div>
+      </section>
       <section class="card" aria-labelledby="data-title">
         <h2 id="data-title"></h2>
         <div class="setting">

@@ -4,7 +4,7 @@ area: window
 tags: [overlay, settings, hotkeys, logging]
 status: active
 created: 2026-11-17
-updated: 2026-11-28
+updated: 2026-12-05
 source: mvp-02 implementation, mvp-05
 ---
 
@@ -89,14 +89,14 @@ wiring talks to Tauri and Win32.
 | File | Role | Tests |
 |---|---|---|
 | `geometry.rs` | first placement (floaty: flush bottom right, 480 × 270; window: centred 1280 × 720 or smaller to fit with 16 px room; scaled), per-axis snapping flush within 32 px ([[overlay-snaps-flush]]), landscape shape free with magnets at 16:9 and 12:5 within 4 % (`fit_landscape`, never below the minimum height), 9:16 while a Short plays (`fit_resized`); a height-only drag keeps its height, anything else the width ([[overlay-shape-free-with-zoom]]), restore on the monitor with the largest overlap | unit |
-| `settings.rs` | `Settings` v1 (opacity, geometry, hotkeys, tiles, language, animations, Shorts, update check, graphics acceleration, video only, zoom, always on top, page fullscreen in the window), tolerant `parse` (unknown language → system), Shorts pause 0–10 s | unit |
+| `settings.rs` | `Settings` v1 (opacity, geometry, hotkeys, tiles, language, animations, Shorts, update check, graphics acceleration, video only, zoom, always on top, page fullscreen in the window, five skip switches ([[tech-skip]])), tolerant `parse` (unknown language → system), Shorts pause 0–10 s | unit |
 | `opacity.rs` | opacity clamp 10–100 %, 10 % steps | unit |
 | `persistence.rs` | `%APPDATA%\floawty\settings.json`, atomic write (temp + rename), keeps broken (`.broken`, also one wrong type) and newer (`.newer`) files; unknown keys survive a save (`Settings.extra`) | unit (temp dir) |
 | `mode.rs` | `Mode` (floaty / window), switch and remember geometry per mode | unit |
 | `per_service.rs`, `overlay/recall.rs` | size, place and opacity per service: capture, recall, prune, the open service's opacity after an import | unit, `per-service.spec.ts` |
 | `overlay.rs` | place and show in the saved mode, mode style (decorations, on top), layered-window opacity, click-through, hide/show, settle 250 ms after the last move/resize, not before the mouse button is up (floaty: aspect, back onto the work area, snap; both: save) | Win32 check scripts |
 | `overlay/state.rs` | `Overlay`, what the main window knows besides its geometry (settings, click-through, open settings, aspect and turn, page problems, the opening service, the found update) and the `OverlayState` both pages get | via the app tests |
-| `hotkeys.rs` | registers the hotkeys from the settings (default Ctrl+Alt+Shift + O / D / ↑ / ↓ / F / Space / V / Z / T), changes one at once, pauses all while recording | unit, check scripts |
+| `hotkeys.rs` | registers the hotkeys from the settings (default Ctrl+Alt+Shift + O / D / ↑ / ↓ / F / Space / V / Z / T / S; `skip` moves to a free key on a clash, `free_skip`), changes one at once, pauses all while recording | unit, check scripts |
 | `logbook.rs` | `%APPDATA%\floawty\logs\floawty.log`, UTC timestamps | unit |
 | `bar.rs`, `hover.rs`, `reset.rs` | the bar over the service, hover, reset all data | [[tech-bar-and-settings]] |
 
@@ -118,7 +118,8 @@ Settings file (v1):
     "playPause": "Ctrl+Alt+Shift+Space",
     "videoOnly": "Ctrl+Alt+Shift+V",
     "zoom": "Ctrl+Alt+Shift+Z",
-    "alwaysOnTop": "Ctrl+Alt+Shift+T"
+    "alwaysOnTop": "Ctrl+Alt+Shift+T",
+    "skip": "Ctrl+Alt+Shift+S"
   },
   "noticeAccepted": true,
   "introSeenVersion": "0.1.0",
@@ -138,6 +139,11 @@ Settings file (v1):
   "rememberSize": false,
   "rememberPlace": false,
   "rememberOpacity": false,
+  "skipIntro": false,
+  "skipRecap": false,
+  "skipCredits": false,
+  "skipStillWatching": false,
+  "skipAds": false,
   "serviceGeometry": { "netflix": { "floaty": { "x": 0, "y": 0, "width": 1280, "height": 720 }, "floatyPortrait": null } },
   "serviceOpacity": { "netflix": 0.9 }
 }

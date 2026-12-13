@@ -1,10 +1,11 @@
-// Netflix page script: no page scrollbar beside the player while a title plays.
-import { hostAllowed } from '../manifest';
-import { WATCH_PATH } from './selectors';
+// Netflix page script: no page scrollbar beside the player, and the skip buttons of its player.
+import { startBridge, type Status } from '../bridge';
+import { createSkip } from '../skip/watch';
+import { WATCH_PATH, netflixSkip } from './selectors';
 
 const CLASS = 'floawty-watching';
 
-function start(): void {
+function hideScrollbar(): void {
   const style = document.createElement('style');
   style.textContent = `html.${CLASS}, html.${CLASS} body { overflow: hidden !important; }`;
   const update = () => {
@@ -18,4 +19,15 @@ function start(): void {
   navigation.addEventListener('currententrychange', update);
 }
 
-if (window.top === window && hostAllowed(location.hostname, ['netflix.com'])) start();
+startBridge(['netflix.com'], () => {
+  hideScrollbar();
+  const skip = createSkip(netflixSkip);
+  return (input: unknown): Status => {
+    try {
+      skip(input);
+    } catch {
+      // The skip part must never break the sync's answer.
+    }
+    return { aspect: 'landscape', problems: [] };
+  };
+});

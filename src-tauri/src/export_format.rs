@@ -15,7 +15,7 @@ const KIND: &str = "floawty-settings";
 const MAX_TILE_NAME: usize = 40;
 const MAX_SERVICE_ID: usize = 40;
 /// Keys the file may carry; everything else in `settings.json` stays on this PC.
-const ALLOWED_KEYS: [&str; 17] = [
+const ALLOWED_KEYS: [&str; 22] = [
     "opacity",
     "hotkeys",
     "customTiles",
@@ -32,6 +32,11 @@ const ALLOWED_KEYS: [&str; 17] = [
     "rememberSize",
     "rememberPlace",
     "rememberOpacity",
+    "skipIntro",
+    "skipRecap",
+    "skipCredits",
+    "skipStillWatching",
+    "skipAds",
     "serviceOpacity",
 ];
 /// Keys whose value is an object; serde would also read an array as one.
@@ -83,6 +88,11 @@ struct Export<'a> {
     remember_size: bool,
     remember_place: bool,
     remember_opacity: bool,
+    skip_intro: bool,
+    skip_recap: bool,
+    skip_credits: bool,
+    skip_still_watching: bool,
+    skip_ads: bool,
     service_opacity: &'a Opacities,
 }
 
@@ -106,6 +116,11 @@ pub fn export_text(settings: &Settings) -> String {
         remember_size: settings.remember_size,
         remember_place: settings.remember_place,
         remember_opacity: settings.remember_opacity,
+        skip_intro: settings.skip_intro,
+        skip_recap: settings.skip_recap,
+        skip_credits: settings.skip_credits,
+        skip_still_watching: settings.skip_still_watching,
+        skip_ads: settings.skip_ads,
         service_opacity: &settings.service_opacity,
     };
     let mut text = serde_json::to_string_pretty(&export).expect("an export always serializes");
@@ -247,6 +262,11 @@ pub fn copy_allowed(to: &mut Settings, from: &Settings) {
     to.remember_size = from.remember_size;
     to.remember_place = from.remember_place;
     to.remember_opacity = from.remember_opacity;
+    to.skip_intro = from.skip_intro;
+    to.skip_recap = from.skip_recap;
+    to.skip_credits = from.skip_credits;
+    to.skip_still_watching = from.skip_still_watching;
+    to.skip_ads = from.skip_ads;
     to.service_opacity = from.service_opacity.clone();
     // Places stay on this PC, but those of own tiles the import removed go.
     per_service::prune(to);

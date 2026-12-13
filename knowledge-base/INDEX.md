@@ -2,7 +2,7 @@
 type: moc
 tags: [index]
 created: 2026-11-16
-updated: 2026-11-28
+updated: 2026-12-05
 source: conversation
 ---
 
@@ -27,6 +27,7 @@ Vault conventions and budgets: `CLAUDE.md` in this folder.
 | WebView2 profile | [[shared-webview2-profile-in-mvp]] |
 | Release pipeline, next package | [[plan-release]], [[active-plans]] |
 | Shorts auto mode, page scripts, TikTok | [[tech-shorts]], [[page-scripts-polled-on-title-change]], [[tiktok-as-short-feed]], [[plan-short-feeds]] |
+| Skipping intros, recaps, credits, ads | [[tech-skip]], [[skip-with-the-services-own-buttons]], [[skip-controls-probe]], [[plan-skip]] |
 | "Video only" | [[tech-video-only]], [[video-only-lays-player-over-page]], [[shorts-video-only-fills-with-the-list]] |
 | Overlay UI, hotkeys, tiles, Shorts behavior | [[mvp-scope-and-controls]], [[redrawn-service-logos]], [[glass-design-follows-windows-theme]], [[floawty-theme-choice]], [[tiles-tilt-with-light]], [[tile-light-follows-onto-the-name]], [[home-stays-awake-under-a-service]], [[overlay-controls]] |
 | Logins, DRM download, network | [[google-login-honest-user-agent-first]], [[widevine-on-demand-with-notice]] |
@@ -52,6 +53,7 @@ Vault conventions and budgets: `CLAUDE.md` in this folder.
 - [[stack-spike-results]] – measured numbers and service checks for Tauri and Electron
 - [[drm-in-desktop-webviews]] – Widevine/PlayReady in castlabs Electron and WebView2 (mostly observed)
 - [[isolated-test-input]] – cursor, foreground and hotkeys for app tests without the real screen: test shim DLL (probed)
+- [[skip-controls-probe]] – skip, next-episode and ad skip controls of the players and which take a script click (live)
 
 ## Tech
 
@@ -60,5 +62,6 @@ Vault conventions and budgets: `CLAUDE.md` in this folder.
 - [[tech-bar-and-settings]] – hover bar over the service, settings panel, hotkey changes, EN/DE, reset all data
 - [[tech-shorts]] – Shorts auto mode, page scripts asked by floawty, turning the overlay
 - [[tech-video-only]] – "video only": player over the page by styles, rules for YouTube and Twitch, warning dot
+- [[tech-skip]] – skip intro, recap, credits and "still watching" by the players' own buttons; ad gate, hotkey
 - [[tech-distribution]] – setup and portable build, shared data folders, uninstall, WebView2 check at start
 - [[tech-app-tests]] – app tests and measurements on a hidden desktop: launcher, shim, scripts, `@real`

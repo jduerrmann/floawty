@@ -1,0 +1,55 @@
+<!doctype html>
+<!-- Hand-made stand-in for Netflix's player: tests insert, hide and remove its buttons. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Netflix</title>
+    <style>
+      body {
+        margin: 0;
+        background: #000;
+        color: #fff;
+      }
+      .player {
+        height: 100vh;
+        background: #111;
+      }
+      .overlay button,
+      .overlay .ad {
+        display: block;
+        width: 120px;
+        height: 32px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="player">player</div>
+    <div class="overlay" id="overlay"></div>
+    <script>
+      // Counts clicks per data-uia, so a test can tell which button the script pressed.
+      window.clicks = {};
+      window.addButton = (uia, wrapperUia) => {
+        const button = document.createElement('button');
+        button.dataset.uia = uia;
+        button.textContent = uia;
+        button.onclick = () => {
+          window.clicks[uia] = (window.clicks[uia] ?? 0) + 1;
+        };
+        let parent = document.getElementById('overlay');
+        if (wrapperUia) {
+          parent = parent.appendChild(document.createElement('div'));
+          parent.dataset.uia = wrapperUia;
+        }
+        parent.append(button);
+      };
+      window.addAdMarker = () => {
+        const marker = document.createElement('div');
+        marker.className = 'ad';
+        marker.dataset.uia = 'ads-info-container';
+        marker.textContent = 'Ad';
+        document.getElementById('overlay').append(marker);
+      };
+      window.drop = (uia) => document.querySelector(`[data-uia="${uia}"]`)?.remove();
+    </script>
+  </body>
+</html>

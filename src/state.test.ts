@@ -45,6 +45,11 @@ const preferences: Preferences = {
   rememberSize: true,
   rememberPlace: false,
   rememberOpacity: true,
+  skipIntro: true,
+  skipRecap: false,
+  skipCredits: true,
+  skipStillWatching: false,
+  skipAds: true,
 };
 
 describe('preferencesOf', () => {
@@ -66,6 +71,11 @@ describe('withShortsAuto', () => {
       rememberSize: true,
       rememberPlace: false,
       rememberOpacity: true,
+      skipIntro: true,
+      skipRecap: false,
+      skipCredits: true,
+      skipStillWatching: false,
+      skipAds: true,
     });
   });
 });

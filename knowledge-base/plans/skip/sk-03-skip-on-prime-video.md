@@ -3,7 +3,7 @@ type: plan
 tags: [package]
 status: planned
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-05
 source: visual plan "Intro überspringen", rounds 0–3
 ---
 
@@ -18,7 +18,10 @@ control is pressed once Prime Video enables it.
 
 ## Scope
 - Owns: `src/services/prime/page.ts`, `selectors.ts` (new, Prime Video's first page
-  script), its adapter tests, `tech/tech-skip.md`, CHANGELOG.
+  script), its adapter tests, `tech/tech-skip.md`, CHANGELOG; shows the "Ads" card
+  (`hidden` in `src/index.html` since sk-01) and adds the README's skip section with
+  "ads play; floawty presses their skip button only if you ask it to" (maintainer,
+  2026-12-05).
 - Non-goals: any seek, mute, hide or speed-up of an ad; surveys or offers; video only
   for Prime Video.
 - Read first: [[skip-with-the-services-own-buttons]], [[skip-ads-with-the-services-own-button]],
@@ -47,5 +50,5 @@ control is pressed once Prime Video enables it.
 - Independent review (advisor), with the ad guard as named risk.
 
 ## Resume here
-Not started; needs sk-01 done. Next action: live probe of the player during an ad
-break and during an intro.
+Not started; needs sk-01 done. Series controls probed ([[skip-controls-probe]]); the
+pre-roll ad needs a plan with ads. Next action: label match per UI language.

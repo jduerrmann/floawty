@@ -47,8 +47,15 @@ Breaking one needs a new decision and the maintainer's explicit OK first.
 6. **Download and run.** From GitHub Releases, without admin rights, runtime install
    or build step. Portable build + installer.
 7. **Play fair with the services.** Embed the official web players only. Never
-   circumvent or inspect DRM; never download, record or cache content; never block,
-   modify or skip ads; never read, store or transmit credentials.
+   circumvent or inspect DRM; never download, record or cache content; never block
+   or modify ads and never treat an ad differently from the content around it – no
+   hiding, muting, shortening, speeding up or seeking past it; never read, store or
+   transmit credentials. **The one exception:** floawty may press the skip control
+   the service itself shows for the running ad, once the service has enabled it,
+   through a setting the user turned on (off by default) or the user's own hotkey.
+   The press is a single click on that control, delivered inside the page as the
+   user's own click would arrive – never OS input, never delays or movements to look
+   human. If the service ignores it, nothing else is tried.
 8. **Light on resources.** Runs next to other work on an ordinary PC
    (engineering standards §7).
 
@@ -127,20 +134,24 @@ its own geometry; hover bar over the video; click-through with a corner dot and 
 hotkey to leave it; configurable global hotkeys (default Ctrl+Alt+Shift); app tiles
 with the services' redrawn logos ([redrawn-service-logos](knowledge-base/decisions/redrawn-service-logos.md))
 and custom URL tiles; first-start notice about WebView2; best-effort "video only"
-view; auto mode for YouTube Shorts and TikTok; a small sign-in window for a service's
+view; auto mode for YouTube Shorts and TikTok; skipping intros, recaps and credits
+and answering "Are you still watching?" through the services' own buttons, and an
+ad's own skip button as invariant 7 allows; a small sign-in window for a service's
 sign-in pop-ups (Google, Apple, Facebook); export and import of settings, own tiles
-and hotkeys (never logins); UI in English and German. Service tiles: YouTube,
-Twitch, Netflix, Prime Video, Disney+, RTL+; further services once they pass a
-maintainer test. Windows 10/11 only.
+and hotkeys (never logins); UI in English and German. Service tiles: YouTube, Twitch,
+Netflix, Prime Video, Disney+, RTL+; further services once they pass a maintainer
+test. Windows 10/11 only.
 
 **Out of scope** (decision first): downloading, recording or screenshots of protected
-content; ad blocking or sponsor skipping; own library, recommendations, social
-features or sync; mobile apps.
+content; ad blocking, sponsor skipping, and skipping ads by any means other than the
+service's own skip button; own library, recommendations, social features or sync;
+mobile apps.
 
 **Auto mode** (YouTube Shorts, TikTok) lives in `src/services/short-feed/` and is used by
 the adapters; it detects the end of a video (a loop jump, not only `ended`), moves on
 through the service's own next control the way a user would, and is configurable
-(on/off, delay, pause on hover). It never likes, follows, subscribes, comments or skips ads.
+(on/off, delay, pause on hover). It never likes, follows, subscribes or comments, and
+never moves past an ad: an ad in the feed runs once in full.
 
 ## 10. Verify before reporting completion
 

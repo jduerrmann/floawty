@@ -39,6 +39,9 @@ struct SyncInput {
     hover: bool,
     active: bool,
     video_only: bool,
+    skip: SyncSkip,
+    /// True only for the skip hotkey's own ask; the page presses what the switches leave alone.
+    skip_now: bool,
 }
 
 #[derive(Serialize)]
@@ -47,6 +50,16 @@ struct SyncShorts {
     auto: bool,
     pause_seconds: f64,
     hold_on_hover: bool,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+struct SyncSkip {
+    intro: bool,
+    recap: bool,
+    credits: bool,
+    still_watching: bool,
+    ad: bool,
 }
 
 #[derive(Debug, PartialEq, Deserialize)]
@@ -164,6 +177,15 @@ pub fn set_hover(app: &AppHandle, inside: bool) {
 
 /// Hands the page floawty's settings, the hover and whether floawty is seen, and applies the answer.
 pub fn sync(app: &AppHandle) {
+    ask(app, false);
+}
+
+/// The skip hotkey: like `sync`, and the page also presses the skip buttons the switches leave alone.
+pub fn sync_skip(app: &AppHandle) {
+    ask(app, true);
+}
+
+fn ask(app: &AppHandle, skip_now: bool) {
     let state = page(app);
     if !state.scripted.load(Ordering::SeqCst) {
         return;
@@ -172,7 +194,8 @@ pub fn sync(app: &AppHandle) {
         return;
     };
     let generation = state.generation.load(Ordering::SeqCst);
-    let script = sync_script(&input(app, state.hover.load(Ordering::SeqCst)));
+    let hover = state.hover.load(Ordering::SeqCst);
+    let script = sync_script(&input(app, hover, skip_now));
     let handle = app.clone();
     let asked = webview.eval_with_callback(script, move |answer| {
         // On the main thread, like settling and mode changes, so they never interleave.
@@ -186,19 +209,19 @@ pub fn sync(app: &AppHandle) {
 
 /// A service goes out of sight awake: its page script rests as if floawty were hidden.
 pub fn rest(app: &AppHandle, webview: &tauri::Webview) {
-    let input = sync_input(&app.state::<Overlay>().settings(), false, false);
+    let input = sync_input(&app.state::<Overlay>().settings(), false, false, false);
     let _ = webview.eval(sync_script(&input));
 }
 
-fn input(app: &AppHandle, hover: bool) -> String {
+fn input(app: &AppHandle, hover: bool, skip_now: bool) -> String {
     let overlay = app.state::<Overlay>();
     let shown = overlay::main_window(app).is_visible().unwrap_or(false);
     let active = shown && !overlay.state().settings_open;
-    sync_input(&overlay.settings(), hover, active)
+    sync_input(&overlay.settings(), hover, active, skip_now)
 }
 
 /// Video only works in the floaty view only; window mode shows the whole page.
-fn sync_input(settings: &Settings, hover: bool, active: bool) -> String {
+fn sync_input(settings: &Settings, hover: bool, active: bool, skip_now: bool) -> String {
     let shorts = &settings.shorts;
     let input = SyncInput {
         shorts: SyncShorts {
@@ -209,6 +232,14 @@ fn sync_input(settings: &Settings, hover: bool, active: bool) -> String {
         hover,
         active,
         video_only: settings.video_only && settings.mode == Mode::Floaty,
+        skip: SyncSkip {
+            intro: settings.skip_intro,
+            recap: settings.skip_recap,
+            credits: settings.skip_credits,
+            still_watching: settings.skip_still_watching,
+            ad: settings.skip_ads,
+        },
+        skip_now: skip_now && active,
     };
     serde_json::to_string(&input).expect("the sync input always serializes")
 }
@@ -269,143 +300,5 @@ fn apply(app: &AppHandle, generation: u64, answer: &str) {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn reads_a_portrait_status() {
-        assert_eq!(
-            parse(r#"{"aspect":"portrait","problems":[]}"#),
-            Some(Status {
-                aspect: StatusAspect::Portrait,
-                problems: vec![]
-            })
-        );
-    }
-
-    #[test]
-    fn reads_each_problem_and_both() {
-        let problems = |answer: &str| parse(answer).unwrap().problems;
-        assert_eq!(
-            problems(r#"{"aspect":"landscape","problems":["controls-missing"]}"#),
-            vec![Problem::ControlsMissing]
-        );
-        assert_eq!(
-            problems(r#"{"aspect":"landscape","problems":["player-missing"]}"#),
-            vec![Problem::PlayerMissing]
-        );
-        assert_eq!(
-            problems(r#"{"aspect":"landscape","problems":["controls-missing","player-missing"]}"#),
-            vec![Problem::ControlsMissing, Problem::PlayerMissing]
-        );
-    }
-
-    #[test]
-    fn a_page_without_script_answers_nothing() {
-        assert_eq!(parse("null"), None);
-        assert_eq!(parse(""), None);
-    }
-
-    #[test]
-    fn unknown_values_and_fields_are_ignored() {
-        assert_eq!(parse(r#"{"aspect":"square","problems":[]}"#), None);
-        assert_eq!(
-            parse(r#"{"aspect":"portrait","problems":[],"url":"x"}"#),
-            None
-        );
-        assert_eq!(parse(r#"{"aspect":"portrait","problems":["other"]}"#), None);
-    }
-
-    #[test]
-    fn the_old_single_problem_shape_is_ignored() {
-        assert_eq!(parse(r#"{"aspect":"portrait","problem":null}"#), None);
-    }
-
-    #[test]
-    fn problems_come_sorted_and_once_each() {
-        let answer = r#"{"aspect":"portrait","problems":["player-missing","controls-missing","player-missing"]}"#;
-        assert_eq!(
-            parse(answer).unwrap().problems,
-            vec![Problem::ControlsMissing, Problem::PlayerMissing]
-        );
-    }
-
-    #[test]
-    fn an_overlong_answer_is_ignored() {
-        let long = format!(
-            r#"{{"aspect":"portrait","problems":[]{}}}"#,
-            " ".repeat(200)
-        );
-        assert_eq!(parse(&long), None);
-    }
-
-    #[test]
-    fn only_plain_service_ids_name_a_script() {
-        assert!(valid_id("youtube"));
-        assert!(valid_id("custom-1"));
-        assert!(!valid_id("../index"));
-        assert!(!valid_id("YouTube"));
-        assert!(!valid_id(""));
-    }
-
-    #[test]
-    fn the_sync_script_embeds_the_input_as_json() {
-        let script = sync_script(r#"{"hover":true}"#);
-        assert!(script.contains(r#"page.sync({"hover":true})"#));
-    }
-
-    #[test]
-    fn video_only_reaches_the_page_only_in_the_floaty_view() {
-        let input = |video_only: bool, mode: Mode| {
-            let settings = Settings {
-                video_only,
-                mode,
-                ..Settings::default()
-            };
-            sync_input(&settings, false, true)
-        };
-        let on = r#""videoOnly":true"#;
-        assert!(input(true, Mode::Floaty).contains(on));
-        assert!(input(true, Mode::Window).contains(r#""videoOnly":false"#));
-        assert!(input(false, Mode::Floaty).contains(r#""videoOnly":false"#));
-        assert!(input(false, Mode::Window).contains(r#""videoOnly":false"#));
-    }
-
-    #[test]
-    fn the_zoom_script_name_can_never_be_a_tile_id() {
-        assert!(!valid_id("_zoom"));
-    }
-
-    #[test]
-    fn zoom_reaches_the_page_only_in_the_floaty_view() {
-        let wanted = |zoom: bool, mode: Mode| {
-            zoom_wanted(&Settings {
-                zoom,
-                mode,
-                ..Settings::default()
-            })
-        };
-        assert!(wanted(true, Mode::Floaty));
-        assert!(!wanted(true, Mode::Window));
-        assert!(!wanted(false, Mode::Floaty));
-        assert!(!wanted(false, Mode::Window));
-    }
-
-    #[test]
-    fn the_zoom_script_calls_the_page_function_when_it_exists() {
-        assert_eq!(
-            zoom_script_call(true),
-            "window.__floawtyZoom && window.__floawtyZoom(true)"
-        );
-        assert!(zoom_script_call(false).ends_with("(false)"));
-    }
-
-    #[test]
-    fn the_input_has_the_fields_the_page_script_expects() {
-        let input = sync_input(&Settings::default(), true, false);
-        assert_eq!(
-            input,
-            r#"{"shorts":{"auto":false,"pauseSeconds":1.0,"holdOnHover":true},"hover":true,"active":false,"videoOnly":false}"#
-        );
-    }
-}
+#[path = "page_tests.rs"]
+mod tests;
