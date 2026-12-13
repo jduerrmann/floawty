@@ -4,7 +4,7 @@ area: shorts
 tags: [shorts, youtube, tiktok, page-script]
 status: active
 created: 2026-11-17
-updated: 2026-12-05
+updated: 2026-12-13
 source: mvp-06 implementation
 ---
 
@@ -108,5 +108,5 @@ hosts the top frame gets a frozen no-op bridge, so a page cannot catch the input
 - The play/pause hotkey and hiding pause a slideshow's music too, but the hotkey plays only
   videos again: on a photo series the second press does nothing (an `<audio>` has no box
   to tell the item in view from its neighbours).
-- Selectors are checked live on 2026-11-17, the Shorts list on 2026-11-20; ads were seen
-  without sign-in.
+- Selectors are checked live on 2026-11-17, the Shorts list on 2026-11-20, the Shorts
+  carousel layout on 2026-12-13; ads were seen without sign-in.

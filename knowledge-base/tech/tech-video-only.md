@@ -4,7 +4,7 @@ area: services
 tags: [video-only, page-script, youtube, twitch, tiktok]
 status: active
 created: 2026-11-18
-updated: 2026-11-21
+updated: 2026-12-13
 source: mvp-07 implementation
 ---
 
@@ -36,9 +36,11 @@ and wake-ups: [[tech-shorts]].
   ([[video-only-lays-player-over-page]]); on Shorts `#ads-overlay` stays drawn – YouTube's ad card with advertiser, text, call to action and, in its ad
   layout, like/comment/share ([[shorts-video-only-fills-with-the-list]]).
 - Under video only, Shorts keep click to pause, `m` to mute and ↓ to move on (live 2026-11-20),
-  and the wheel or a swipe pages with YouTube's own animation and thumbnail (live 2026-11-20).
-- The playing Short keeps YouTube's own control row (`#player-container > .player-controls`:
-  play, speaker with its volume slider, ⋮) and seek bar (`.player-wrapper > #scrubber`):
+  and the wheel or a swipe pages with YouTube's own animation and thumbnail (live 2026-11-20;
+  carousel layout: wheel and auto mode, one Short per window height, live 2026-12-13).
+- The playing Short keeps YouTube's own control row (`#player-container > .player-controls`,
+  carousel: `.ytdReelVideoRendererPlayerControls`; play, speaker with its volume slider, ⋮)
+  and seek bar (`#scrubber` in `.player-wrapper`, carousel: `.ytdReelVideoRendererPlayerWrapper`):
   both are exempt from the hiding (only in the box holding `#shorts-player`) and fixed at
   the bottom across the window – the bar's line 8 px above the edge, the row right above
   its 24 px hit area – clear of floawty's bar at the top. YouTube shows the bar always and
@@ -57,7 +59,7 @@ and wake-ups: [[tech-shorts]].
 | Adapter | Player pages | Player | Extra overrides |
 |---|---|---|---|
 | YouTube | `www.youtube.com/watch` | `ytd-watch-flexy:not([hidden]) #movie_player` | the hidden watch page stays in the DOM elsewhere; the wider layout names `#player-container` for view transitions (a stacking context), so every ancestor of the player gets `view-transition-name: none` |
-| YouTube | `www.youtube.com/shorts/…` | the Short boxes `[class*=reel-video-in-sequence]` of the list `ytd-shorts #shorts-container` | the list is fixed at 2200; its Short boxes and the nested renderer, player containers, `ytd-player` and `#shorts-player` are window-sized; on each level everything beside the way to the player gets `content-visibility: hidden` and `pointer-events: none` – YouTube's overlay parts set their own visibility, so `visibility: hidden` did not hold (live 2026-11-20) |
+| YouTube | `www.youtube.com/shorts/…` | the Short boxes `[class*=reel-video-in-sequence]` of the list `ytd-shorts #shorts-container`, or in the carousel layout (live 2026-12-13) the one box in `.ytdShortsCarouselPlayerSlot` | the list is fixed at 2200; carousel layout: `ytd-shorts-carousel` scrolls instead of the list, its `--ytd-shorts-carousel-slide-height` becomes 100vh and its thumbnail slides and player slot window-sized; both layouts: YouTube's minimum Short size (315 × 576 px) is lifted, the Short boxes and the nested renderer, player containers, `ytd-player` and `#shorts-player` are window-sized; on each level everything beside the way to the player gets `content-visibility: hidden` and `pointer-events: none` – YouTube's overlay parts set their own visibility, so `visibility: hidden` did not hold (live 2026-11-20) |
 | Twitch | `www.twitch.tv`: one path part not in a list of Twitch's own pages, `/videos/<id>` | `.persistent-player .video-player` | box: no transform, overflow or max-height; `main` lifted over the nav |
 | TikTok | `www.tiktok.com`: `/`, `/foryou`, `/following`, `/@user/video/<id>`, `/@user/photo/<id>` | the media cards `section[data-e2e=feed-video]` of the items in `#column-list-container` | the list is fixed at 1000, its scrollbar hidden; items, their children and the media cards are window-sized (TikTok sets `min-width`, `min-height` and `aspect-ratio`; its card stays 348 px wide in a 270 px window otherwise); video and poster `object-fit: contain`, since TikTok crops near-portrait videos (3:4, 1:1) to a card of their shape; `display: none` for the card's sibling sections (the action bar) and, on it, creator, description, music and ⋯ – a deny list, so TikTok's labels (an ad's among them) stay; the volume container moves to the bottom left |
 | Crunchyroll | `www.crunchyroll.com/[lang/]watch/…` | `.video-player-wrapper` (Bitmovin player in the page, no iframe) | layer 200: above header (100) and layout overlay (99); `#player-container` fills, no padding |
@@ -68,7 +70,7 @@ and wake-ups: [[tech-shorts]].
 |---|---|---|
 | `src/services/video-only.ts` | class, style, settle time, missing check | Playwright adapter |
 | `src/services/bridge.ts` | frozen `__floawty.sync` in the top frame on the adapter's hosts | Playwright adapter |
-| `src/services/youtube/page.ts` | wires the rules into its `sync` | `tests/adapters/video-only.spec.ts`, Shorts in `video-only-shorts.spec.ts` |
+| `src/services/youtube/page.ts` | wires the rules into its `sync` | `tests/adapters/video-only.spec.ts`, Shorts in `video-only-shorts.spec.ts` and `video-only-shorts-carousel.spec.ts` |
 | `src/services/tiktok/page.ts` | wires the rules into its feed | `tests/adapters/video-only-tiktok.spec.ts` |
 | `src/services/twitch/page.ts`, `crunchyroll/page.ts` | `startVideoOnlyPage(hosts, rules)`: video only is their whole script | `tests/adapters/video-only.spec.ts` |
 | `src-tauri/src/page.rs` | input `videoOnly`, status `problems` | unit |

@@ -10,6 +10,8 @@ User-facing changes, in plain language. Format based on
   "Next episode" buttons and answer "Are you still watching?" for you, each with its
   own switch, all off by default. Ctrl+Alt+Shift+S presses the button that is showing,
   with the switches off too. Nothing is pressed while Netflix shows its ad badge.
+- "Video only" works again on YouTube Shorts after YouTube changed the layout of its
+  Shorts page.
 
 ## [0.1.0] - 2026-11-29
 

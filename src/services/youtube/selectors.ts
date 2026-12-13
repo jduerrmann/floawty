@@ -8,19 +8,25 @@ export const NEXT_CONTROL = 'ytd-shorts #navigation-button-down button';
 const HOST = 'www.youtube.com';
 // The last watch page stays in the DOM, hidden, while the user browses elsewhere.
 const WATCH_PLAYER = 'ytd-watch-flexy:not([hidden]) #movie_player';
-// YouTube swipes from Short to Short by scrolling this list; each Short sits in its own box.
+// Shorts come in two layouts: a scrolling list of Short boxes, or (since 2026-12) a scrolling
+// carousel of thumbnail slides with one player slot over the active one.
 const SHORTS_LIST = 'ytd-shorts #shorts-container';
-const SHORT_BOX = `${SHORTS_LIST} #shorts-inner-container > [class*='reel-video-in-sequence']`;
+const CAROUSEL = `${SHORTS_LIST} ytd-shorts-carousel`;
+const SHORT_BOX = `${SHORTS_LIST} :is(#shorts-inner-container, .ytdShortsCarouselPlayerSlot) >
+  [class*='reel-video-in-sequence']`;
+const RENDERER = ':is(ytd-reel-video-renderer, ytd-reel-video-renderer-cow)';
+const WRAPPER = ':is(.player-wrapper, .ytdReelVideoRendererPlayerWrapper)';
 // The boxes nested in a Short, from its renderer down to the player, all as big as the window.
-const SHORT_PARTS = `${SHORT_BOX} :is(ytd-reel-video-renderer, #reel-overlay-container,
-  #short-video-container, .player-wrapper, #player-container, ytd-player, #shorts-player)`;
+const SHORT_PARTS = `${SHORT_BOX} :is(${RENDERER}, #reel-overlay-container,
+  #short-video-container, ${WRAPPER}, #player-container, ytd-player, #shorts-player)`;
 // YouTube's own row (play, volume, more actions) and seek bar of the Short that plays.
-const CONTROL_ROW = `${SHORT_BOX}:has(#shorts-player) #player-container > .player-controls`;
-const SEEK_BAR = `${SHORT_BOX}:has(#shorts-player) .player-wrapper > #scrubber`;
+const CONTROL_ROW = `${SHORT_BOX}:has(#shorts-player) #player-container >
+  :is(.player-controls, .ytdReelVideoRendererPlayerControls)`;
+const SEEK_BAR = `${SHORT_BOX}:has(#shorts-player) ${WRAPPER} > #scrubber`;
 // Beside the way to the player (never the player, its controls, nor an ad Short's card) content is skipped: YouTube's parts undo a hidden visibility.
-const BESIDE_THE_PLAYER = `${SHORT_BOX} :is(#reel-overlay-container > :not(ytd-reel-video-renderer, #ads-overlay),
-  ytd-reel-video-renderer > :not(#short-video-container),
-  #short-video-container > :not(.player-wrapper), .player-wrapper > :not(#player-container),
+const BESIDE_THE_PLAYER = `${SHORT_BOX} :is(#reel-overlay-container > :not(${RENDERER}, #ads-overlay),
+  ${RENDERER} > :not(#short-video-container),
+  #short-video-container > :not(${WRAPPER}), ${WRAPPER} > :not(#player-container),
   #player-container > :not(ytd-player)):not(#shorts-player, :has(#shorts-player), ${CONTROL_ROW}, ${SEEK_BAR})`;
 // The ad card shares the bottom with the row and seek bar and must stay on top of them.
 const AD_CARD = `${SHORT_BOX} #reel-overlay-container > #ads-overlay`;
@@ -32,8 +38,10 @@ const LAYER = 2200;
 const FILL = `position: fixed !important; inset: 0 !important; width: 100vw !important;
   height: 100vh !important; z-index: ${LAYER} !important; background: #000 !important;
   border-radius: 0 !important;`;
-const WINDOW_SIZED = `width: 100vw !important; height: 100vh !important; max-width: none !important;
-  max-height: none !important; margin: 0 !important; padding: 0 !important;
+// YouTube keeps a Short at least 315 x 576 px, more than a small floawty window.
+const WINDOW_SIZED = `width: 100vw !important; height: 100vh !important; min-width: 0 !important;
+  min-height: 0 !important; max-width: none !important; max-height: none !important;
+  margin: 0 !important; padding: 0 !important;
   border-radius: 0 !important;`;
 
 export const VIDEO_ONLY: VideoOnlyRules = {
@@ -55,6 +63,14 @@ export const VIDEO_ONLY: VideoOnlyRules = {
     html.floawty-video-only ${SHORTS_LIST} #shorts-inner-container {
       width: 100vw !important; margin: 0 !important; padding: 0 !important;
     }
+    html.floawty-video-only ${CAROUSEL} {
+      --ytd-shorts-carousel-slide-height: 100vh !important; height: 100vh !important;
+      margin: 0 !important;
+    }
+    html.floawty-video-only ${CAROUSEL} :is(.ytdShortsCarouselSlide, .ytdShortsCarouselPlayerSlot) {
+      ${WINDOW_SIZED} left: 0 !important;
+    }
+    html.floawty-video-only ${CAROUSEL} .ytdShortsCarouselThumbnail { border-radius: 0 !important; }
     html.floawty-video-only ${SHORT_BOX} { ${WINDOW_SIZED} }
     html.floawty-video-only ${SHORT_PARTS} { ${WINDOW_SIZED} }
     html.floawty-video-only ${BESIDE_THE_PLAYER} {

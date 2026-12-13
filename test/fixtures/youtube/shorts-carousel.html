@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Short fixture, carousel layout</title>
+    <style>
+      #masthead-container {
+        position: fixed;
+        inset: 0 0 auto 0;
+        height: 56px;
+        z-index: 2020;
+      }
+      /* As on YouTube (2026-12-13): the list clips, its carousel scrolls and snaps one slide at a time. */
+      #shorts-container {
+        margin-top: 56px;
+        height: 600px;
+        overflow-y: clip;
+        display: flex;
+      }
+      #shorts-inner-container {
+        width: 440px;
+      }
+      .ytdShortsCarouselHost {
+        --ytd-shorts-carousel-slide-height: calc(var(--ytd-shorts-player-height) + 16px);
+        --ytd-shorts-player-height: 584px;
+        display: block;
+        position: relative;
+        height: 100%;
+        margin-top: 8px;
+        overflow: hidden scroll;
+        scroll-snap-type: y mandatory;
+      }
+      .ytdShortsCarouselCarousel {
+        position: relative;
+        width: 100%;
+      }
+      .ytdShortsCarouselPlayerSlot,
+      .ytdShortsCarouselSlide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+      }
+      .ytdShortsCarouselSlide {
+        right: 0;
+        width: 330px;
+        height: var(--ytd-shorts-player-height);
+        min-height: 576px;
+        min-width: 315px;
+        margin: 0 auto;
+        contain: size layout;
+        scroll-snap-align: start;
+      }
+      .ytdShortsCarouselThumbnail {
+        height: 100%;
+        border-radius: 12px;
+        background: #333;
+      }
+      /* As live: YouTube keeps a Short at least 315 x 576 px. */
+      #carousel-player-slide,
+      ytd-reel-video-renderer-cow,
+      ytd-player {
+        min-width: 315px;
+        min-height: 576px;
+      }
+      #carousel-player-slide {
+        width: 330px;
+        height: 584px;
+        margin: 0 auto;
+      }
+      #reel-overlay-container,
+      ytd-reel-video-renderer-cow,
+      #short-video-container,
+      .ytdReelVideoRendererPlayerWrapper,
+      #player-container,
+      ytd-player {
+        display: block;
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+      /* Overlays lie over the whole Short, as YouTube's buttons and titles do. */
+      .cover {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+      }
+      #shorts-player {
+        position: relative;
+        z-index: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="masthead-container">YouTube</div>
+    <ytd-shorts>
+      <div id="shorts-container">
+        <div id="shorts-inner-container">
+          <div id="initial-player-container"></div>
+          <dom-repeat></dom-repeat>
+          <ytd-shorts-carousel class="ytdShortsCarouselHost">
+            <div
+              class="ytdShortsCarouselCarousel"
+              style="height: calc(4 * var(--ytd-shorts-carousel-slide-height))"
+            >
+              <!-- Thumbnails of the Shorts around; one player slot moves over the active one. -->
+              <div
+                class="ytdShortsCarouselSlide"
+                style="top: calc(0 * var(--ytd-shorts-carousel-slide-height))"
+              >
+                <div class="ytdShortsCarouselThumbnail"></div>
+              </div>
+              <div
+                class="ytdShortsCarouselSlide"
+                style="top: calc(1 * var(--ytd-shorts-carousel-slide-height))"
+              >
+                <div class="ytdShortsCarouselThumbnail"></div>
+              </div>
+              <div
+                class="ytdShortsCarouselSlide"
+                style="top: calc(2 * var(--ytd-shorts-carousel-slide-height))"
+              >
+                <div class="ytdShortsCarouselThumbnail"></div>
+              </div>
+              <div
+                class="ytdShortsCarouselSlide"
+                style="top: calc(3 * var(--ytd-shorts-carousel-slide-height))"
+              >
+                <div class="ytdShortsCarouselThumbnail"></div>
+              </div>
+              <div
+                class="ytdShortsCarouselPlayerSlot"
+                style="top: calc(0 * var(--ytd-shorts-carousel-slide-height))"
+              >
+                <div id="carousel-player-slide" class="reel-video-in-sequence-new reel">
+                  <div id="reel-overlay-container">
+                    <ytd-reel-video-renderer-cow class="ytdReelVideoRendererHost">
+                      <div id="short-video-container">
+                        <div id="sticker-layer" class="cover"></div>
+                        <div class="ytdReelVideoRendererPlayerWrapper">
+                          <div id="player-container">
+                            <ytd-player
+                              ><div id="shorts-player"><video loop></video></div
+                            ></ytd-player>
+                            <!-- As live: YouTube's row over the video's top, its seek bar below the Short. -->
+                            <div
+                              class="ytdReelVideoRendererPlayerControls"
+                              style="
+                                position: absolute;
+                                top: 0;
+                                left: 0;
+                                width: 100%;
+                                height: 72px;
+                                z-index: 1;
+                              "
+                            >
+                              <button id="yt-play" style="height: 48px">Pause</button
+                              ><button id="yt-mute" style="height: 48px">Mute</button
+                              ><button id="yt-more" style="height: 48px">More</button>
+                            </div>
+                            <div id="beside-player" class="cover">
+                              <span id="beside-player-text">Beside</span>
+                            </div>
+                          </div>
+                          <div
+                            id="scrubber"
+                            class="ytdReelVideoRendererScrubber"
+                            style="position: absolute; top: 100%; left: 0; width: 100%; height: 3px"
+                          >
+                            <yt-progress-bar
+                              style="display: block; position: relative; top: -14px; height: 24px"
+                            ></yt-progress-bar>
+                          </div>
+                          <div id="beside-wrapper" class="cover">
+                            <span id="beside-wrapper-text">Beside</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div id="experiment-overlay" class="cover">
+                        <!-- YouTube's overlay parts set their own visibility, undoing a hidden parent. -->
+                        <div
+                          id="self-visible"
+                          class="cover"
+                          style="visibility: visible; pointer-events: auto"
+                        >
+                          Comments
+                        </div>
+                      </div>
+                    </ytd-reel-video-renderer-cow>
+                    <!-- On ad Shorts YouTube shows its ad card here, beside the player. -->
+                    <div
+                      id="ads-overlay"
+                      hidden
+                      style="
+                        position: absolute;
+                        left: 8px;
+                        bottom: 8px;
+                        width: 200px;
+                        height: 120px;
+                      "
+                    >
+                      <span id="ad-card">Sponsored</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ytd-shorts-carousel>
+          <div id="overlay-initial-container" style="height: 40px"></div>
+        </div>
+      </div>
+      <ytd-popup-container>
+        <div id="dialog" hidden style="position: fixed; inset: 20%; z-index: 2202">Dialog</div>
+      </ytd-popup-container>
+      <div id="navigation-button-down"><button aria-label="Next"></button></div>
+    </ytd-shorts>
+    <script>
+      const video = document.querySelector('video');
+      let shortNumber = 0;
+      window.__calls = [];
+      document.querySelector('#navigation-button-down button').addEventListener('click', () => {
+        window.__calls.push({ name: 'advance', at: Date.now() });
+        shortNumber += 1;
+        history.pushState({}, '', '/shorts/short' + shortNumber);
+        video.dispatchEvent(new Event('loadstart'));
+      });
+    </script>
+  </body>
+</html>
