@@ -23,8 +23,10 @@ export interface Found<E extends Pressable = HTMLElement> {
 export interface SkipRules<E extends Pressable = HTMLElement> {
   /** Whether a player page is open. */
   watching(location: Location): boolean;
-  /** The nodes to observe for inserted controls. */
+  /** The nodes to observe for inserted controls; asked again on every check, in a catch. */
   roots(): readonly Node[];
+  /** Attributes whose change can show a control (one that hides in place); none by default. */
+  attributes?: readonly string[];
   /** The visible controls right now. */
   find(): Found<E>[];
   /** Whether an ad marker of the service is in the page; a throw means unknown. */

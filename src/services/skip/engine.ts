@@ -1,11 +1,12 @@
 // The choice and the press, free of any DOM: a control is pressed once while it stays found.
 import { choose } from './choose';
-import type { AdState, Found, Pressable, SkipRules, Switches } from './types';
+import type { AdState, Found, Kind, Pressable, SkipRules, Switches } from './types';
 
 type EngineRules<E extends Pressable> = Pick<SkipRules<E>, 'find' | 'adCheck'>;
 
 export function createEngine<E extends Pressable>(rules: EngineRules<E>) {
-  const pressed = new Set<E>();
+  // One mark per element: a relabelled control (recap to intro) is a new control.
+  const pressed = new Map<E, Kind>();
 
   function adState(): AdState {
     try {
@@ -20,8 +21,10 @@ export function createEngine<E extends Pressable>(rules: EngineRules<E>) {
     try {
       const found = rules.find();
       // A control that is gone or hidden is no longer found; shown again it counts as new.
-      for (const element of pressed) {
-        if (!found.some((item) => item.element === element)) pressed.delete(element);
+      for (const [element, kind] of pressed) {
+        if (!found.some((item) => item.element === element && item.kind === kind)) {
+          pressed.delete(element);
+        }
       }
       const open = found.filter((item) => !pressed.has(item.element));
       return open.length === 0 ? null : choose(open, switches, now, adState());
@@ -32,7 +35,7 @@ export function createEngine<E extends Pressable>(rules: EngineRules<E>) {
 
   function press(choice: Found<E>): void {
     // Marked first: a control that throws on click is not retried while it stays.
-    pressed.add(choice.element);
+    pressed.set(choice.element, choice.kind);
     try {
       choice.element.click();
     } catch {

@@ -33,11 +33,15 @@ function world() {
     },
   });
   const show = (button: Button, kind: Kind = 'intro') => shown.push({ kind, element: button });
+  const relabel = (button: Button, kind: Kind) => {
+    const item = shown.find((f) => f.element === button);
+    if (item) item.kind = kind;
+  };
   const hide = (button: Button) => {
     const at = shown.findIndex((f) => f.element === button);
     if (at >= 0) shown.splice(at, 1);
   };
-  return { engine, state, show, hide };
+  return { engine, state, show, hide, relabel };
 }
 
 describe('engine', () => {
@@ -156,5 +160,25 @@ describe('engine', () => {
     show(second, 'intro');
     engine.run({ ...intro, recap: true }, false);
     expect([first.clicks, second.clicks]).toEqual([1, 1]);
+  });
+
+  it('presses one element again when it is found as another kind without going away', () => {
+    const { engine, show, relabel } = world();
+    const button = new Button();
+    const all = { ...intro, recap: true };
+    show(button, 'recap');
+    engine.run(all, false);
+    relabel(button, 'intro');
+    engine.run(all, false);
+    engine.run(all, false);
+    expect(button.clicks).toBe(2);
+  });
+
+  it('presses one element once per kind while it stays', () => {
+    const { engine, show } = world();
+    const button = new Button();
+    show(button, 'recap');
+    for (let i = 0; i < 3; i += 1) engine.run({ ...intro, recap: true }, false);
+    expect(button.clicks).toBe(1);
   });
 });

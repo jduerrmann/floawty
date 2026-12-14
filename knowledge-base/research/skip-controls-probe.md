@@ -3,7 +3,7 @@ type: research
 tags: [netflix, crunchyroll, disney, prime, youtube, page-script, ads]
 status: active
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-14
 source: live probe in floawty and the built-in browser (sk-01)
 ---
 
@@ -48,6 +48,14 @@ Each "script click" is `element.click()` from the page.
   (opening 104.5 s → 195.8 s, credits 1362 s → 1418.7 s of 1420 s).
 - `[data-testid="next-episode-button"]` sits in the bottom controls.
 - Open: telling opening from credits in other languages.
+- Kind without the language (2026-12-13): the button's React fiber (`__reactFiber$…`)
+  has, four levels up, a hook state `{ id, type: "SKIP_EVENT", subtype: "credits",
+  localizedLabel, alwaysVisible }`. The player takes the label from the stream's
+  `localizedLabel` (German from Crunchyroll's server) or its own English
+  `skip.<subtype>` text: "Skip Intro", "Skip Recap", "Skip Credits", "Skip Preview",
+  "Skip Promo", "Skip Bumper". Shown: `aria-hidden="false"`, `tabindex="0"`.
+- No ad element in the page: the player only fires events (`adbreakstart`, `adplay`)
+  and stitches ads into the stream; no ad plan to see more.
 
 ## YouTube (logged out, built-in browser)
 - `button.ytp-skip-ad-button` in the light DOM, shown after about 5 s; ad state
@@ -79,6 +87,20 @@ Each "script click" is `element.click()` from the page.
   `[data-qa="inactivity-overlay.button-container"]` (inferred, check in sk-02).
 - `data-qa` names follow `<component>.<part>`; the attribute `data-qa-contract="1"`
   hints that Disney keeps them stable for its own tests.
+- Probed again 2026-12-13: the overlays are custom elements in the light DOM under
+  `disney-web-player-ui` (`skip-overlay`, `end-card-overlay`, `inactivity-overlay`,
+  `ad-badge-overlay`, `up-next-lite`), each drawing into its own shadow root and
+  carrying a `streamController.value`:
+  - `skip-overlay`: `skipType` `"intro"` (seen; the player script also has RECAP and
+    CREDITS), `visible`; it renders `skip-button` only while shown, its `.label` the
+    translated "SKIP INTRO" / "SKIP RECAP" / "SKIP CREDITS" ("INTRO ÜBERSPRINGEN" seen).
+  - `ad-badge-overlay`: `isAdType`, `isSlateAd`, `currentSession`; it renders
+    `.ad-badge-overlay--container` (badge "Ad", time left) only during an ad (player
+    script; no ad seen, ad-free plan).
+  - `end-card-overlay`: `variant` (`"EPISODIC"` seen), content tile
+    `button.end-card-overlay__content-tile`.
+  - `inactivity-overlay`: `inactivityPromptVisible`; its "Yes" is a button with the
+    class `inactivity-overlay__cta` (player script).
 
 ## Prime Video
 - The skip control is a `button` with hashed classes and no `id` or `data-*`, nor on

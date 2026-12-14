@@ -1,0 +1,129 @@
+<!doctype html>
+<!-- Hand-made stand-in for Crunchyroll's episode player with its skip button. React is
+     simulated with plain objects: the fiber, the props and a hook list up the return chain. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Crunchyroll episode</title>
+    <style>
+      body {
+        margin: 0;
+      }
+      .video-player-wrapper {
+        position: relative;
+      }
+      #player-container {
+        position: relative;
+        padding-top: 56.25%;
+      }
+      .bitmovinplayer-container {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: #000;
+      }
+      [data-testid='player-controls-root'] {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+      }
+      [data-testid='player-controls-root'] button,
+      .elsewhere button {
+        display: block;
+        width: 120px;
+        height: 32px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="video-player-wrapper">
+      <div id="player-container" class="player-container">
+        <div class="bitmovinplayer-container aspect-16x9">
+          <video></video>
+          <div data-testid="player-controls-root" id="controls"></div>
+        </div>
+      </div>
+    </div>
+    <div class="elsewhere" id="elsewhere"></div>
+    <script>
+      // Counts clicks per button name, so a test can tell which button the script pressed.
+      window.clicks = {};
+      const states = {};
+
+      // A React function component fiber keeps its hooks as a linked list in memoizedState.
+      function hookList(values) {
+        let head = null;
+        for (const value of [...values].reverse()) head = { memoizedState: value, next: head };
+        return head;
+      }
+
+      // The parents of the host fiber; the hook state sits `levels` up (none when null).
+      function parents(state, levels) {
+        let up = null;
+        for (let level = levels; level >= 1; level -= 1) {
+          const hooks =
+            level === levels && state ? [{ current: null }, 7, state] : [{ current: null }];
+          up = { memoizedState: hookList(hooks), return: up, alternate: null };
+        }
+        return up;
+      }
+
+      // opts: name, label, state (hook state or null), stateLevel, hidden, plain (no React),
+      // staleState (a stale fiber with this state; the current one has `state`), storedCurrent
+      // (the element keeps the current fiber, the stale one is its alternate), inside.
+      window.addSkip = (opts) => {
+        const { name, label, state = null, stateLevel = 4, hidden = false } = opts;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.variant = 'primary';
+        button.dataset.name = name;
+        button.setAttribute('aria-label', label);
+        button.setAttribute('aria-hidden', String(hidden));
+        button.tabIndex = hidden ? -1 : 0;
+        button.innerHTML = '<svg data-testid="skip-intro-icon" width="16" height="16"></svg>';
+        button.onclick = () => {
+          window.clicks[name] = (window.clicks[name] ?? 0) + 1;
+        };
+        states[name] = state;
+        if (!opts.plain) {
+          const props = {};
+          const current = {
+            memoizedProps: props,
+            memoizedState: null,
+            return: parents(state, stateLevel),
+            alternate: null,
+          };
+          let fiber = current;
+          if (opts.staleState !== undefined) {
+            const stale = {
+              memoizedProps: {},
+              memoizedState: null,
+              return: parents(opts.staleState, stateLevel),
+              alternate: current,
+            };
+            current.alternate = stale;
+            fiber = opts.storedCurrent ? current : stale;
+          }
+          button['__reactFiber$test'] = fiber;
+          button['__reactProps$test'] = props;
+        }
+        document.getElementById(opts.inside ?? 'controls').append(button);
+      };
+
+      const skipButton = (name) => document.querySelector(`[data-name="${name}"]`);
+
+      // Hides as Crunchyroll does: attributes only, the button stays in the DOM.
+      window.setHidden = (name, hidden) => {
+        const button = skipButton(name);
+        button.setAttribute('aria-hidden', String(hidden));
+        button.tabIndex = hidden ? -1 : 0;
+      };
+      window.setLabel = (name, label) => skipButton(name).setAttribute('aria-label', label);
+      // The player's own state changes in place; React gives no DOM event for it.
+      window.setSubtype = (name, subtype) => {
+        states[name].subtype = subtype;
+      };
+      window.removeSkip = (name) => skipButton(name).remove();
+    </script>
+  </body>
+</html>

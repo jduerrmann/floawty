@@ -3,7 +3,7 @@ type: plan
 tags: [plan-map, services, page-script, hotkeys, settings]
 status: active
 created: 2026-11-29
-updated: 2026-12-13
+updated: 2026-12-14
 source: visual plan "Intro überspringen", rounds 0–3 (`.claude/plans/auto-skip.md`)
 ---
 
@@ -35,7 +35,7 @@ Base commit: `e2e1980` (`feat/skip` from `main`, 2026-11-30).
 | Package | Outcome | Status |
 |---|---|---|
 | [[sk-01-skip-on-netflix]] | live probe of all players, settings, hotkey, export, rules, shared module, Netflix | done |
-| [[sk-02-skip-on-crunchyroll-and-disney]] | Crunchyroll and Disney+ (its first page script) | planned |
+| [[sk-02-skip-on-crunchyroll-and-disney]] | Crunchyroll and Disney+ (its first page script) | done |
 | [[sk-03-skip-on-prime-video]] | Prime Video: series buttons with the ad guard, and the pre-roll skip control | planned |
 | [[sk-04-skip-ads-on-youtube]] | YouTube: the ad's own skip control, pressed as the user's click after a WebView2 spike | planned |
 

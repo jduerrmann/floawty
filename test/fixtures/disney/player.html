@@ -1,0 +1,116 @@
+<!doctype html>
+<!-- Hand-made stand-in for Disney+'s player: custom elements in the light DOM under
+     disney-web-player-ui, each drawing into its own open shadow root and carrying
+     streamController.value. Tests add the hosts and draw into their shadow roots. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Disney+</title>
+    <style>
+      body {
+        margin: 0;
+        background: #000;
+        color: #fff;
+      }
+      disney-web-player-ui {
+        display: block;
+        height: 100vh;
+      }
+      [data-qa='play-next.button-container'] {
+        display: block;
+        width: 120px;
+        height: 32px;
+      }
+    </style>
+  </head>
+  <body>
+    <disney-web-player-ui id="ui"></disney-web-player-ui>
+    <script>
+      // Counts clicks per name, so a test can tell which control the script pressed.
+      window.clicks = {};
+      const ui = document.getElementById('ui');
+      const BOX = 'display:block;width:120px;height:32px';
+
+      function counting(element, name) {
+        element.dataset.name = name;
+        element.addEventListener('click', () => {
+          window.clicks[name] = (window.clicks[name] ?? 0) + 1;
+        });
+      }
+
+      const host = (tag) => ui.querySelector(tag);
+
+      // A host element with an open shadow root and the stream controller the player gives it.
+      window.addHost = (tag, value, props = {}) => {
+        const element = document.createElement(tag);
+        element.streamController = { value };
+        Object.assign(element, props);
+        element.attachShadow({ mode: 'open' });
+        ui.append(element);
+      };
+
+      window.setValue = (tag, patch) => Object.assign(host(tag).streamController.value, patch);
+
+      // skip-overlay > div.skip-overlay > skip-button (own shadow root); the inner button
+      // is drawn by fillSkip, so a test can draw it late.
+      window.drawSkip = () => {
+        const container = document.createElement('div');
+        container.className = 'skip-overlay';
+        container.dataset.qa = 'skip-overlay.container';
+        const skipButton = document.createElement('skip-button');
+        skipButton.dataset.qa = 'skip-overlay.skipButton';
+        skipButton.attachShadow({ mode: 'open' });
+        container.append(skipButton);
+        host('skip-overlay').shadowRoot.append(container);
+      };
+
+      window.fillSkip = (label, name) => {
+        const skipButton = host('skip-overlay').shadowRoot.querySelector('skip-button');
+        skipButton.label = label;
+        const wrap = document.createElement('div');
+        wrap.className = 'button-container';
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.style.cssText = BOX;
+        const span = document.createElement('span');
+        span.className = 'label';
+        span.textContent = label;
+        button.append(span);
+        counting(button, name);
+        wrap.append(button);
+        skipButton.shadowRoot.append(wrap);
+      };
+
+      // A button with a class inside a host's shadow root (end card tile, "Yes" of inactivity).
+      window.drawIn = (tag, className, name) => {
+        const button = document.createElement('button');
+        button.className = className;
+        button.style.cssText = BOX;
+        counting(button, name);
+        host(tag).shadowRoot.append(button);
+      };
+
+      window.drawBadge = () => {
+        const badge = document.createElement('div');
+        badge.className = 'ad-badge-overlay--container';
+        badge.textContent = 'Ad';
+        host('ad-badge-overlay').shadowRoot.append(badge);
+      };
+      window.dropBadge = () =>
+        host('ad-badge-overlay').shadowRoot.querySelector('.ad-badge-overlay--container').remove();
+
+      // As live: the player always holds an idle ad badge.
+      window.addHost('ad-badge-overlay', { isAdType: false, isSlateAd: false });
+
+      // The permanent "next episode" control in the bar: a div with role button in the light DOM.
+      window.addPlayNext = () => {
+        const element = document.createElement('div');
+        element.setAttribute('role', 'button');
+        element.dataset.qa = 'play-next.button-container';
+        element.textContent = 'NEXT EPISODE';
+        counting(element, 'play-next');
+        ui.append(element);
+      };
+    </script>
+  </body>
+</html>

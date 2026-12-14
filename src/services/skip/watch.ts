@@ -11,6 +11,32 @@ function turnedOn(before: Switches, after: Switches): boolean {
   return (Object.keys(after) as (keyof Switches)[]).some((kind) => after[kind] && !before[kind]);
 }
 
+/** Observes the rules' roots now (observing twice is harmless); false when roots() failed. */
+function observeRoots(
+  observer: MutationObserver,
+  rules: Pick<SkipRules<Pressable>, 'roots' | 'attributes'>,
+): boolean {
+  const options: MutationObserverInit = { childList: true, subtree: true };
+  if (rules.attributes) {
+    options.attributes = true;
+    options.attributeFilter = [...rules.attributes];
+  }
+  try {
+    for (const root of rules.roots()) observer.observe(root, options);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function isWatching(rules: Pick<SkipRules<Pressable>, 'watching'>): boolean {
+  try {
+    return rules.watching(location);
+  } catch {
+    return false;
+  }
+}
+
 /** Returns `sync`, which takes floawty's input; it runs the immediate checks and keeps the watcher. */
 export function createSkip<E extends Pressable>(rules: SkipRules<E>): (input: unknown) => void {
   const engine = createEngine(rules);
@@ -19,14 +45,7 @@ export function createSkip<E extends Pressable>(rules: SkipRules<E>): (input: un
   let observer: MutationObserver | null = null;
   let timer: ReturnType<typeof setTimeout> | undefined;
 
-  function watching(): boolean {
-    try {
-      return rules.watching(location);
-    } catch {
-      return false;
-    }
-  }
-
+  const watching = (): boolean => isWatching(rules);
   const shouldWatch = (): boolean => active && anySwitch(switches) && watching();
 
   function disconnect(): void {
@@ -40,8 +59,9 @@ export function createSkip<E extends Pressable>(rules: SkipRules<E>): (input: un
   function onMutation(): void {
     timer ??= setTimeout(() => {
       timer = undefined;
-      if (shouldWatch()) engine.run(switches, false);
-      else disconnect();
+      // Shadow roots may have been drawn since the last check; a failing roots() skips this check.
+      if (!shouldWatch() || !observer) disconnect();
+      else if (observeRoots(observer, rules)) engine.run(switches, false);
     }, COALESCE_MS);
   }
 
@@ -51,9 +71,16 @@ export function createSkip<E extends Pressable>(rules: SkipRules<E>): (input: un
       disconnect();
       return false;
     }
-    if (observer) return false;
+    if (observer) {
+      // A shadow root drawn after the last check may have brought no mutation since.
+      observeRoots(observer, rules);
+      return false;
+    }
     const next = new MutationObserver(onMutation);
-    for (const root of rules.roots()) next.observe(root, { childList: true, subtree: true });
+    if (!observeRoots(next, rules)) {
+      next.disconnect();
+      return false;
+    }
     observer = next;
     return true;
   }

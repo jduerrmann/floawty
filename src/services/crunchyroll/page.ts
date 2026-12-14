@@ -1,5 +1,24 @@
-// Crunchyroll page script: "video only" over episode pages, asked by floawty's `__floawty.sync`.
-import { startVideoOnlyPage } from '../video-only';
-import { VIDEO_ONLY } from './selectors';
+// Crunchyroll page script: "video only" and the player's skip button, asked by floawty's `__floawty.sync`.
+import { startBridge, type Status } from '../bridge';
+import { createSkip } from '../skip/watch';
+import { createVideoOnly, readVideoOnly } from '../video-only';
+import { VIDEO_ONLY, crunchyrollSkip } from './selectors';
 
-startVideoOnlyPage(['crunchyroll.com'], VIDEO_ONLY);
+startBridge(['crunchyroll.com'], () => {
+  const applyVideoOnly = createVideoOnly(VIDEO_ONLY);
+  const skip = createSkip(crunchyrollSkip);
+  let videoOnly = false;
+  return (input: unknown): Status => {
+    try {
+      skip(input);
+    } catch {
+      // The skip part must never change the status.
+    }
+    try {
+      videoOnly = readVideoOnly(input) ?? videoOnly;
+      return { aspect: 'landscape', problems: applyVideoOnly(videoOnly) ? ['player-missing'] : [] };
+    } catch {
+      return { aspect: 'landscape', problems: [] };
+    }
+  };
+});
