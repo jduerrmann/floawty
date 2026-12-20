@@ -3,7 +3,7 @@ type: research
 tags: [netflix, crunchyroll, disney, prime, youtube, page-script, ads]
 status: active
 created: 2026-11-30
-updated: 2026-12-14
+updated: 2026-12-20
 source: live probe in floawty and the built-in browser (sk-01)
 ---
 
@@ -119,3 +119,21 @@ Each "script click" is `element.click()` from the page.
   class ends in `are-you-still-watching` (`debugClassName` joins prefix and name with
   `-`), footer with two buttons without ids: "yes" first, "no" second.
 - No ad plan, so no pre-roll skip control seen.
+- Probed again 2026-12-20 (German UI, ad-free plan): the player opens over the
+  `/detail/<id>` page (no own path) in `.atvwebplayersdk-player-container`; React 16
+  (`__reactInternalInstance$…` on elements).
+  - Skip: `button[aria-label="Zusammenfassung überspringen"]`, hashed classes; three
+    fibers up a component with `element = { elementType: "RECAP", startTimecodeMs,
+    endTimecodeMs, buttonShowtimeMs: 7000, show }`. The player script maps `SKIP_INTRO`
+    to `"INTRO"` and `SKIP_RECAP` to `"RECAP"`.
+  - Class components carry the player's stores in `stateNode.context.stores`:
+    `adPlayback` (`getAdBreakInfo()`, `currentAdBreakInfo` null outside an ad),
+    `nextTitle` (`nextTitleInfo`: `type: "EPISODE"`, `autoplaySettings.inSameSeries`,
+    `areYouStillWatchingShowing`), `nextUpController` (`getState()`: `display`,
+    labels "Nächste Folge in 1", "Abspann ansehen").
+  - The next-up card shows about 5 s before the next episode starts by itself; it was
+    not caught in the log this time (selector from 2026-11-30).
+  - Ad skip (player script, not seen): a `div` with class
+    `atvwebplayersdk-skip-ad-button`; its click handler acts only while its state
+    `isSkippable` holds (`adPlayback.skipClicked()`); before that it shows a countdown.
+  - The ad timer (`atvwebplayersdk-ad-timer`) is drawn only during an ad.

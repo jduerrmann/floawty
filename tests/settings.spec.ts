@@ -97,7 +97,7 @@ test('the Shorts hover hold and portrait size are saved', async () => {
   expect(saved.shorts).toMatchObject({ holdOnHover: false, portraitSize: 'separate' });
 });
 
-test('the skip switches start off, are saved, and the skip hotkey has its row', async () => {
+test('the skip switches start off, are saved, the Ads card is shown and the skip hotkey has its row', async () => {
   const profile = freshProfile();
   const app = await launch(profile);
   const boxes = ['skip-intro', 'skip-recap', 'skip-credits', 'skip-still-watching', 'skip-ads'];
@@ -106,7 +106,8 @@ test('the skip switches start off, are saved, and the skip hotkey has its row', 
     for (const id of boxes) await expect(app.home.locator(`#${id}`)).not.toBeChecked();
     await app.home.locator('#skip-intro').check();
     await app.home.locator('#skip-still-watching').check();
-    await expect(app.home.locator('#ads-card')).toBeHidden();
+    await expect(app.home.locator('#ads-card')).toBeVisible();
+    await app.home.locator('#skip-ads').check();
     await expect(app.home.locator('button[data-action="skip"]')).toHaveAccessibleName(
       /: (Ctrl|Strg)\+Alt\+(Shift|Umschalt)\+S$/,
     );
@@ -119,7 +120,7 @@ test('the skip switches start off, are saved, and the skip hotkey has its row', 
     skipRecap: false,
     skipCredits: false,
     skipStillWatching: true,
-    skipAds: false,
+    skipAds: true,
   });
 });
 

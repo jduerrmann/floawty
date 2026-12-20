@@ -1,0 +1,238 @@
+<!doctype html>
+<!-- Hand-made stand-in for Prime Video's web player: React 16 is simulated with plain objects
+     (fibers under __reactInternalInstance$test, the player's stores on a class component's
+     stateNode.context). The container stays in the page, 0 x 0 while closed; the video lies outside. -->
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <title>Prime Video detail</title>
+    <style>
+      body {
+        margin: 0;
+        background: #000;
+      }
+      video {
+        display: block;
+        width: 320px;
+        height: 180px;
+      }
+      .atvwebplayersdk-player-container {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 0;
+        height: 0;
+        overflow: hidden;
+      }
+      .atvwebplayersdk-player-container.open {
+        width: 100vw;
+        height: 100vh;
+      }
+      .box {
+        display: block;
+        width: 120px;
+        height: 32px;
+      }
+    </style>
+  </head>
+  <body>
+    <video id="video"></video>
+    <div id="outside"></div>
+    <div id="player" class="atvwebplayersdk-player-container open"></div>
+    <script>
+      // Counts clicks per name, so a test can tell which control the script pressed.
+      window.clicks = {};
+      window.touched = [];
+      const KEY = '__reactInternalInstance$test';
+
+      // Any write to the video would show up here; the script must never make one.
+      const video = document.getElementById('video');
+      for (const property of ['currentTime', 'playbackRate', 'defaultPlaybackRate', 'muted']) {
+        Object.defineProperty(video, property, {
+          get: () => (property === 'muted' ? false : property === 'currentTime' ? 12 : 1),
+          set: () => window.touched.push(property),
+        });
+      }
+      video.fastSeek = () => window.touched.push('fastSeek');
+      video.pause = () => window.touched.push('pause');
+
+      function counting(element, name) {
+        element.dataset.name = name;
+        element.addEventListener('click', () => {
+          window.clicks[name] = (window.clicks[name] ?? 0) + 1;
+        });
+      }
+
+      // The player's stores, as live: both ad infos null outside an ad.
+      const freshStores = () => ({
+        adPlayback: { currentAdBreakInfo: null, currentAdClipInfo: null },
+        nextTitle: {
+          nextTitleInfo: { type: 'EPISODE', autoplaySettings: { inSameSeries: true } },
+          areYouStillWatchingShowing: false,
+        },
+      });
+      const context = { stores: freshStores() };
+
+      // The parents of a host fiber; `levels` maps a level (1 = parent) to its own fiber fields.
+      function parents(depth, levels = {}) {
+        let up = null;
+        for (let level = depth; level >= 1; level -= 1) {
+          up = {
+            memoizedProps: {},
+            stateNode: null,
+            return: up,
+            alternate: null,
+            ...(levels[level] ?? {}),
+          };
+        }
+        return up;
+      }
+
+      function react(element, depth, levels, key = KEY) {
+        element[key] = {
+          memoizedProps: {},
+          stateNode: element,
+          return: parents(depth, levels),
+          alternate: null,
+        };
+      }
+
+      // The first element in a container: a class component above it carries the stores.
+      function makeContainer(id, stores, open = true) {
+        const container = document.createElement('div');
+        container.id = id;
+        container.className = 'atvwebplayersdk-player-container' + (open ? ' open' : '');
+        const ui = document.createElement('div');
+        ui.id = id + '-ui';
+        container.append(ui);
+        if (stores) react(ui, 3, { 2: { stateNode: { props: {}, context: stores } } });
+        document.body.append(container);
+        return ui;
+      }
+
+      const first = document.getElementById('player');
+      const firstUi = document.createElement('div');
+      firstUi.id = 'player-ui';
+      first.append(firstUi);
+      react(firstUi, 3, { 2: { stateNode: { props: {}, context } } });
+
+      const where = (inside) => document.getElementById(inside ?? 'player-ui');
+
+      // opts: name, label, id, element ({ elementType } or null), level, instance (the element
+      // is in stateNode.props, `memoized` stands in memoizedProps), alternate (a stale fiber's
+      // element), key (fiber key), plain (no fiber), text, size (false = zero box), inside.
+      window.addSkip = (opts) => {
+        const { name, label, element = null, level = 3, key = KEY } = opts;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = '_1x2y3 _4z5w6';
+        if (opts.id) button.id = opts.id;
+        if (label) button.setAttribute('aria-label', label);
+        if (opts.text) button.textContent = opts.text;
+        if (opts.size !== false) button.classList.add('box');
+        else button.style.cssText = 'width:0;height:0;padding:0;border:0';
+        counting(button, name);
+        if (!opts.plain) {
+          const props = element && { element };
+          const own = opts.instance
+            ? { stateNode: { props: props ?? {} }, memoizedProps: opts.memoized ?? {} }
+            : { memoizedProps: props ?? {} };
+          if (opts.alternate) own.alternate = { memoizedProps: { element: opts.alternate } };
+          react(button, Math.max(5, level), { [level]: own }, key);
+        }
+        where(opts.inside).append(button);
+      };
+
+      // A plain div or button with an id and/or class: the cards and the bar's buttons.
+      window.addPlain = ({ name, tag = 'div', id, className, label, inside, wrapper }) => {
+        const element = document.createElement(tag);
+        if (id) element.id = id;
+        element.className = (className ?? '') + ' box';
+        if (label) element.setAttribute('aria-label', label);
+        counting(element, name);
+        const parent = where(inside);
+        if (wrapper) {
+          const box = document.createElement('div');
+          box.className = wrapper;
+          box.append(element);
+          parent.append(box);
+        } else parent.append(element);
+      };
+
+      // The modal: its class ends in are-you-still-watching; the footer holds "yes" and "no".
+      window.addStillWatching = ({ inside } = {}) => {
+        const modal = document.createElement('div');
+        modal.className = '_9a8b7-are-you-still-watching';
+        modal.innerHTML =
+          '<div class="_9a8b7-title">Schaust du noch?</div>' +
+          '<div class="_9a8b7-footer"><button class="box" data-name="yes"></button>' +
+          '<button class="box" data-name="no"></button></div>';
+        for (const button of modal.querySelectorAll('button'))
+          counting(button, button.dataset.name);
+        (inside ? document.getElementById(inside) : where()).append(modal);
+      };
+
+      const adStates = {};
+      const adDivs = {};
+
+      // The ad skip control: a div with a click handler; its class component's state says when.
+      window.addAdSkip = ({ name, isSkippable, level = 2, inside }) => {
+        const div = document.createElement('div');
+        div.className = 'atvwebplayersdk-skip-ad-button box';
+        div.innerHTML = '<span>Werbung</span>';
+        counting(div, name);
+        const state = { isSkippable };
+        adStates[name] = state;
+        adDivs[name] = div;
+        react(div, 4, { [level]: { stateNode: { props: {}, state } } });
+        where(inside).append(div);
+      };
+
+      // As in the player script: once skippable, the button draws an arrow element.
+      window.setSkippable = (name, value) => {
+        adStates[name].isSkippable = value;
+        const arrow = document.createElement('div');
+        arrow.className = 'arrow';
+        adDivs[name].append(arrow);
+      };
+
+      window.addAdTimer = () => {
+        const timer = document.createElement('div');
+        timer.className = 'atvwebplayersdk-ad-timer box';
+        where().append(timer);
+      };
+
+      window.removeNamed = (name) => document.querySelector(`[data-name="${name}"]`)?.remove();
+      window.hideNamed = (name) => {
+        document.querySelector(`[data-name="${name}"]`).style.display = 'none';
+      };
+      window.relabel = (name, label) =>
+        document.querySelector(`[data-name="${name}"]`).setAttribute('aria-label', label);
+
+      // Store changes: a path under the context, e.g. ['stores', 'adPlayback', 'currentAdBreakInfo'].
+      function parentOf(path) {
+        return path.slice(0, -1).reduce((value, key) => value[key], context);
+      }
+      window.setPath = (path, value) => {
+        parentOf(path)[path.at(-1)] = value;
+      };
+      window.setUndefined = (path) => {
+        parentOf(path)[path.at(-1)] = undefined;
+      };
+      window.unsetPath = (path) => {
+        delete parentOf(path)[path.at(-1)];
+      };
+      window.dropFibers = () => delete firstUi[KEY];
+
+      // A second player container (a stand-in for a second one in the page), its own stores.
+      window.addContainer = ({ adBreak = false, open = true, readable = true } = {}) => {
+        const stores = { stores: freshStores() };
+        if (adBreak) stores.stores.adPlayback.currentAdBreakInfo = { id: 'break' };
+        makeContainer('second', readable ? stores : null, open);
+      };
+      window.removePlayer = () => first.remove();
+      window.openPlayer = (open) => first.classList.toggle('open', open);
+      window.restorePlayer = () => document.body.append(first);
+    </script>
+  </body>
+</html>

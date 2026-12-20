@@ -13,6 +13,10 @@ User-facing changes, in plain language. Format based on
 - The same switches and the hotkey now work on Crunchyroll (skip opening, recap and
   credits) and Disney+ (skip intro and recap, next episode, "Are you still watching?"),
   in any language the service shows. On Disney+ nothing is pressed during an ad.
+- Prime Video joins them: skip intro and recap, next episode and "Are you still
+  watching?", never during an ad. New in Settings → Ads: "Skip ads as soon as the
+  service allows it" presses the skip button Prime Video shows on an ad, once it
+  becomes available; off by default, ads without one play in full.
 - "Video only" works again on YouTube Shorts after YouTube changed the layout of its
   Shorts page.
 

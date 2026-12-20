@@ -36,6 +36,8 @@ else, and can even let your mouse click right through it.
 - Services: YouTube, TikTok, Netflix, Prime Video, Disney+, Twitch, RTL+, Crunchyroll,
   Apple TV, or any custom URL
 - **Auto mode for YouTube Shorts and TikTok** – automatically moves on to the next video
+- **Skips intros, recaps and credits** on Netflix, Prime Video, Disney+ and Crunchyroll
+  with the services' own buttons
 - English and German interface
 
 ### See-through and click-through
@@ -69,6 +71,14 @@ in the feed runs once in full.
 <p align="center">
   <img src="assets/readme/auto-mode.svg" alt="A portrait overlay next to a thesis plays a short of the floawty jellyfish running an endless lane game; when it ends, the next short starts" width="860">
 </p>
+
+### Skip intros, recaps and credits
+
+Each switch – skip intro, skip recap, next episode, "Are you still watching?" – presses
+the button the service itself shows, in any language; a hotkey presses the one on
+screen. These buttons are not pressed while the service marks an ad. Ads play;
+floawty presses their skip button only if you ask it to, once the service offers it
+(Prime Video).
 
 ### Your services, one click away
 
