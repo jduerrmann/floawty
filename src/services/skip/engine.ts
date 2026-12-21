@@ -33,9 +33,14 @@ export function createEngine<E extends Pressable>(rules: EngineRules<E>) {
     }
   }
 
+  /** Marks a control as pressed without touching it: for a press someone else delivers. */
+  function mark(choice: Found<E>): void {
+    pressed.set(choice.element, choice.kind);
+  }
+
   function press(choice: Found<E>): void {
     // Marked first: a control that throws on click is not retried while it stays.
-    pressed.set(choice.element, choice.kind);
+    mark(choice);
     try {
       choice.element.click();
     } catch {
@@ -53,5 +58,5 @@ export function createEngine<E extends Pressable>(rules: EngineRules<E>) {
     pressed.clear();
   }
 
-  return { check, press, run, forget };
+  return { check, mark, press, run, forget };
 }

@@ -22,6 +22,7 @@ mod page;
 mod paths;
 mod per_service;
 mod persistence;
+mod press;
 mod reset;
 mod service;
 mod settings;

@@ -110,7 +110,8 @@ Prototype code stays on the `spike/*` branches; `spikes/measure` is the measurin
   logos (trademarks, `NOTICE.md`), `src/assets/symbols/` floawty's own tile symbols.
 - **Service adapters** are isolated modules `src/services/<id>/` with a manifest (id,
   name, start URL, allowed domains, brand colour, symbol) and an optional page script. Core code
-  never contains service-specific `if`s. DOM selectors live in one `selectors.ts` per
+  never contains service-specific `if`s; the one exception is Rust's table of clicks
+  pressed as the user's ([real-click-checked-in-rust](knowledge-base/decisions/real-click-checked-in-rust.md)). DOM selectors live in one `selectors.ts` per
   adapter.
 - **Adapters fail soft:** a broken selector leaves a normal page, never a crash or
   freeze; the error is logged locally and shown as a small hint.

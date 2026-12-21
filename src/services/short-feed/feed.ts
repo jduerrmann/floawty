@@ -22,6 +22,8 @@ export interface FeedPage {
   /** The picture shown of the item's slideshow and how many it has; none without one. */
   slide?: () => { index: number; count: number } | null;
   videoOnly: VideoOnlyRules;
+  /** A second part of the page script, run after video only; adds its fields to the answer. */
+  extend?: (raw: unknown, videoOnlyToggled: boolean) => Partial<Status>;
 }
 
 const PROBLEM_AFTER_MS = 2000;
@@ -53,6 +55,7 @@ class ShortFeed {
   private hover = false;
   private active = true;
   private videoOnly = false;
+  private videoOnlyToggled = false;
   private problemVerdict = false;
   private seenKey: string;
   private keyChangedAt = Date.now();
@@ -70,7 +73,8 @@ class ShortFeed {
       this.noticeNewItem();
       const input = readInput(raw);
       if (input) this.applyInput(input);
-      return this.status();
+      const status = this.status();
+      return { ...status, ...this.extension(raw) };
     } catch {
       return { aspect: 'landscape', problems: [] };
     }
@@ -195,6 +199,14 @@ class ShortFeed {
     this.videoOnly = input.videoOnly;
   }
 
+  private extension(raw: unknown): Partial<Status> {
+    try {
+      return this.page.extend?.(raw, this.videoOnlyToggled) ?? {};
+    } catch {
+      return {};
+    }
+  }
+
   private status(): Status {
     const portrait = this.page.onFeed();
     const settled = Date.now() - this.keyChangedAt >= PROBLEM_AFTER_MS;
@@ -207,7 +219,10 @@ class ShortFeed {
     if (portrait && (this.advanceFoundNoControl || this.problemVerdict)) {
       problems.push('controls-missing');
     }
+    // Video only toggles a class on <html>; the page lays out anew only after this sync.
+    const rootClass = document.documentElement.className;
     if (this.applyVideoOnly(this.videoOnly)) problems.push('player-missing');
+    this.videoOnlyToggled = document.documentElement.className !== rootClass;
     return { aspect: portrait ? 'portrait' : 'landscape', problems };
   }
 }

@@ -2,7 +2,7 @@
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::Mutex;
 use std::thread;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use serde::{Deserialize, Serialize};
 use tauri::{AppHandle, Manager};
@@ -11,13 +11,16 @@ use crate::geometry::Aspect;
 use crate::logbook;
 use crate::mode::Mode;
 use crate::overlay::{self, Overlay};
+use crate::press::{self, Press};
 use crate::service;
 use crate::settings::Settings;
 
 /// After a title change the page needs a moment before its controls can be judged.
 const PROBLEM_CHECK_DELAY: Duration = Duration::from_secs(3);
 /// A status is a short aspect and a few problems; anything longer did not come from floawty's script.
-const MAX_ANSWER_LEN: usize = 128;
+const MAX_ANSWER_LEN: usize = 256;
+/// An ask whose answer never came stops holding the ticker back after this long.
+const ASK_STALE: Duration = Duration::from_secs(5);
 const MAX_ID_LEN: usize = 32;
 
 #[derive(Default)]
@@ -30,6 +33,9 @@ pub struct Page {
     /// Each problem is logged once per opened service, however often the page reports it.
     logged: Mutex<Vec<Problem>>,
     hover: AtomicBool,
+    /// When the ask still waiting for its answer went out.
+    asked_at: Mutex<Option<Instant>>,
+    pub(crate) press: press::State,
 }
 
 #[derive(Serialize)]
@@ -67,6 +73,12 @@ struct SyncSkip {
 struct Status {
     aspect: StatusAspect,
     problems: Vec<Problem>,
+    /// A skip control the page asks floawty to press as the user's click.
+    #[serde(default)]
+    press: Option<Press>,
+    /// The page shows a watch page: the ticker may ask once a second.
+    #[serde(default)]
+    watching: bool,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Deserialize)]
@@ -93,7 +105,7 @@ impl Problem {
     }
 }
 
-fn page(app: &AppHandle) -> tauri::State<'_, Page> {
+pub(crate) fn page(app: &AppHandle) -> tauri::State<'_, Page> {
     app.state::<Page>()
 }
 
@@ -151,6 +163,8 @@ pub fn reset(app: &AppHandle, scripted: bool) {
     page(app).generation.fetch_add(1, Ordering::SeqCst);
     page(app).scripted.store(scripted, Ordering::SeqCst);
     page(app).logged.lock().unwrap().clear();
+    page(app).press.reset();
+    *page(app).asked_at.lock().unwrap() = None;
     app.state::<Overlay>().set_page_problems(Vec::new());
     overlay::set_aspect(app, Aspect::Landscape);
 }
@@ -197,12 +211,15 @@ fn ask(app: &AppHandle, skip_now: bool) {
     let hover = state.hover.load(Ordering::SeqCst);
     let script = sync_script(&input(app, hover, skip_now));
     let handle = app.clone();
+    *state.asked_at.lock().unwrap() = Some(Instant::now());
     let asked = webview.eval_with_callback(script, move |answer| {
+        *page(&handle).asked_at.lock().unwrap() = None;
         // On the main thread, like settling and mode changes, so they never interleave.
         let app = handle.clone();
-        let _ = handle.run_on_main_thread(move || apply(&app, generation, &answer));
+        let _ = handle.run_on_main_thread(move || apply(&app, generation, skip_now, &answer));
     });
     if let Err(error) = asked {
+        *state.asked_at.lock().unwrap() = None;
         logbook::write(app, &format!("could not ask the page script: {error}"));
     }
 }
@@ -214,10 +231,24 @@ pub fn rest(app: &AppHandle, webview: &tauri::Webview) {
 }
 
 fn input(app: &AppHandle, hover: bool, skip_now: bool) -> String {
-    let overlay = app.state::<Overlay>();
+    let settings = app.state::<Overlay>().settings();
+    sync_input(&settings, hover, is_active(app), skip_now)
+}
+
+/// floawty is shown and the settings do not cover the service.
+pub(crate) fn is_active(app: &AppHandle) -> bool {
     let shown = overlay::main_window(app).is_visible().unwrap_or(false);
-    let active = shown && !overlay.state().settings_open;
-    sync_input(&overlay.settings(), hover, active, skip_now)
+    shown && !app.state::<Overlay>().state().settings_open
+}
+
+pub(crate) fn generation(app: &AppHandle) -> u64 {
+    page(app).generation.load(Ordering::SeqCst)
+}
+
+/// An ask is out and its answer has not come, for a short while at most.
+pub(crate) fn ask_pending(app: &AppHandle) -> bool {
+    let asked_at = *page(app).asked_at.lock().unwrap();
+    asked_at.is_some_and(|at| at.elapsed() < ASK_STALE)
 }
 
 /// Video only works in the floaty view only; window mode shows the whole page.
@@ -264,14 +295,22 @@ fn parse(answer: &str) -> Option<Status> {
     Some(status)
 }
 
-fn apply(app: &AppHandle, generation: u64, answer: &str) {
+fn apply(app: &AppHandle, generation: u64, skip_now: bool, answer: &str) {
     let state = page(app);
     if state.generation.load(Ordering::SeqCst) != generation {
         return;
     }
     let Some(status) = parse(answer) else {
+        // A page without floawty's script (a sign-in page in the view) keeps no ticker alive.
+        state.press.set_watching(false);
         return;
     };
+    // Before the early return below: a press does not depend on the problems changing.
+    state.press.set_watching(status.watching);
+    if let Some(wanted) = status.press {
+        press::request(app, generation, skip_now, wanted);
+    }
+    press::start_ticker(app, generation);
     let aspect = match status.aspect {
         StatusAspect::Portrait => Aspect::Portrait,
         StatusAspect::Landscape => Aspect::Landscape,

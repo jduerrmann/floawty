@@ -6,6 +6,10 @@ export type Problem = 'controls-missing' | 'player-missing';
 export interface Status {
   aspect: 'portrait' | 'landscape';
   problems: Problem[];
+  /** Only YouTube: a press of the ad's skip control for floawty to click, at its centre. */
+  press?: { kind: 'ad'; x: number; y: number };
+  /** Only YouTube: on a watch page while the ad switch is on; floawty then syncs once a second. */
+  watching?: boolean;
 }
 
 /** Starts the adapter on its own hosts; other hosts get a no-op so a page cannot catch the input. */

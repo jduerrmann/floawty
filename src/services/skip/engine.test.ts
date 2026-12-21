@@ -182,3 +182,35 @@ describe('engine', () => {
     expect(button.clicks).toBe(1);
   });
 });
+
+describe('engine.mark', () => {
+  it('marks a choice without clicking it, so it is not chosen again while it stays', () => {
+    const { engine, show } = world();
+    const button = new Button();
+    show(button);
+    const choice = engine.check(intro, false);
+    expect(choice?.element).toBe(button);
+    if (choice) engine.mark(choice);
+    expect(button.clicks).toBe(0);
+    expect(engine.check(intro, false)).toBeNull();
+  });
+
+  it('chooses a marked control again once it was gone', () => {
+    const { engine, show, hide } = world();
+    const button = new Button();
+    show(button);
+    const choice = engine.check(intro, false);
+    if (choice) engine.mark(choice);
+    hide(button);
+    engine.check(intro, false);
+    show(button);
+    expect(engine.check(intro, false)?.element).toBe(button);
+  });
+
+  it('chooses nothing and marks nothing when check is not followed by mark', () => {
+    const { engine, show } = world();
+    show(new Button());
+    expect(engine.check(intro, false)).not.toBeNull();
+    expect(engine.check(intro, false)).not.toBeNull();
+  });
+});

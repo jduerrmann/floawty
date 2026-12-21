@@ -6,7 +6,9 @@ fn reads_a_portrait_status() {
         parse(r#"{"aspect":"portrait","problems":[]}"#),
         Some(Status {
             aspect: StatusAspect::Portrait,
-            problems: vec![]
+            problems: vec![],
+            press: None,
+            watching: false,
         })
     );
 }
@@ -58,13 +60,72 @@ fn problems_come_sorted_and_once_each() {
     );
 }
 
+/// An otherwise valid answer padded with spaces to `len` bytes.
+fn padded(len: usize) -> String {
+    let answer = r#"{"aspect":"portrait","problems":[]}"#;
+    format!("{answer}{}", " ".repeat(len - answer.len()))
+}
+
 #[test]
 fn an_overlong_answer_is_ignored() {
-    let long = format!(
-        r#"{{"aspect":"portrait","problems":[]{}}}"#,
-        " ".repeat(200)
+    assert_eq!(padded(257).len(), 257);
+    assert_eq!(parse(&padded(257)), None);
+    assert_eq!(parse(&padded(300)), None);
+}
+
+#[test]
+fn an_answer_of_the_largest_length_is_read() {
+    assert_eq!(padded(256).len(), 256);
+    assert!(parse(&padded(256)).is_some());
+}
+
+#[test]
+fn an_answer_with_a_press_and_watching_is_read() {
+    let answer = r#"{"aspect":"landscape","problems":[],"press":{"kind":"ad","x":640.5,"y":380},"watching":true}"#;
+    assert_eq!(
+        parse(answer),
+        Some(Status {
+            aspect: StatusAspect::Landscape,
+            problems: vec![],
+            press: Some(Press {
+                kind: crate::press::Kind::Ad,
+                x: 640.5,
+                y: 380.0
+            }),
+            watching: true,
+        })
     );
-    assert_eq!(parse(&long), None);
+}
+
+#[test]
+fn the_press_and_watching_are_optional_each() {
+    let only_watching = parse(r#"{"aspect":"landscape","problems":[],"watching":true}"#).unwrap();
+    assert!(only_watching.watching && only_watching.press.is_none());
+    let only_press =
+        parse(r#"{"aspect":"landscape","problems":[],"press":{"kind":"ad","x":1,"y":2}}"#).unwrap();
+    assert!(!only_press.watching && only_press.press.is_some());
+}
+
+#[test]
+fn a_press_with_unknown_fields_or_another_kind_is_ignored() {
+    let with = |press: &str| {
+        parse(&format!(
+            r#"{{"aspect":"landscape","problems":[],"press":{press}}}"#
+        ))
+    };
+    assert!(with(r#"{"kind":"ad","x":1,"y":2}"#).is_some());
+    assert_eq!(with(r#"{"kind":"ad","x":1,"y":2,"w":3}"#), None);
+    assert_eq!(with(r#"{"kind":"intro","x":1,"y":2}"#), None);
+    assert_eq!(with(r#"{"kind":"skip","x":1,"y":2}"#), None);
+    assert_eq!(with(r#"{"kind":"ad","x":1}"#), None);
+    assert_eq!(with(r#"{"kind":"ad","x":"1","y":2}"#), None);
+}
+
+#[test]
+fn an_unknown_top_level_field_next_to_a_press_is_ignored() {
+    let answer =
+        r#"{"aspect":"landscape","problems":[],"press":{"kind":"ad","x":1,"y":2},"url":"x"}"#;
+    assert_eq!(parse(answer), None);
 }
 
 #[test]

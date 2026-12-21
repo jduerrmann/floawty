@@ -17,6 +17,9 @@ User-facing changes, in plain language. Format based on
   watching?", never during an ad. New in Settings → Ads: "Skip ads as soon as the
   service allows it" presses the skip button Prime Video shows on an ad, once it
   becomes available; off by default, ads without one play in full.
+- YouTube too: with "Skip ads" on, or by Ctrl+Alt+Shift+S, floawty presses the
+  "Skip" button of a YouTube ad once YouTube shows it, like your own click inside the
+  page; your mouse does not move. Ads without the button play in full.
 - "Video only" works again on YouTube Shorts after YouTube changed the layout of its
   Shorts page.
 

@@ -78,7 +78,7 @@ Each switch – skip intro, skip recap, next episode, "Are you still watching?" 
 the button the service itself shows, in any language; a hotkey presses the one on
 screen. These buttons are not pressed while the service marks an ad. Ads play;
 floawty presses their skip button only if you ask it to, once the service offers it
-(Prime Video).
+(Prime Video, YouTube).
 
 ### Your services, one click away
 

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Watch ad fixture</title>
+    <style>
+      body {
+        margin: 0;
+      }
+      ytd-app {
+        position: absolute;
+        inset: 0 0 auto 0;
+      }
+      #masthead-container {
+        position: fixed;
+        inset: 0 0 auto 0;
+        height: 56px;
+        z-index: 2020;
+        background: #222;
+      }
+      #columns {
+        display: flex;
+        padding-top: 56px;
+      }
+      #player {
+        position: relative;
+        width: 640px;
+        height: 360px;
+      }
+      #player-container {
+        position: absolute;
+        inset: 0;
+        view-transition-name: player-resize;
+      }
+      #movie_player {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+      #secondary {
+        width: 300px;
+        height: 2000px;
+      }
+      #below {
+        position: relative;
+        height: 2000px;
+      }
+      /* The ad's skip control sits at the player's bottom right. */
+      #movie_player .ytp-skip-ad {
+        position: absolute;
+        right: 20px;
+        bottom: 60px;
+        width: 120px;
+        height: 40px;
+      }
+      #movie_player .ytp-skip-ad-button {
+        width: 100%;
+        height: 100%;
+      }
+      #cover {
+        position: absolute;
+        right: 0;
+        bottom: 40px;
+        width: 200px;
+        height: 100px;
+        background: #444;
+        z-index: 10;
+      }
+      #movie_player .ytp-ad-survey {
+        position: absolute;
+        left: 20px;
+        bottom: 60px;
+      }
+    </style>
+  </head>
+  <body>
+    <ytd-app>
+      <div id="masthead-container">YouTube</div>
+      <ytd-watch-flexy>
+        <div id="columns">
+          <div id="primary">
+            <div id="player">
+              <div id="player-container">
+                <div id="movie_player"><video></video></div>
+              </div>
+            </div>
+            <div id="below">Title and comments</div>
+          </div>
+          <div id="secondary">Suggestions</div>
+        </div>
+      </ytd-watch-flexy>
+      <!-- The last watch page stays in the DOM, hidden, while the user browses elsewhere. -->
+      <ytd-watch-flexy id="old-page" hidden>
+        <div id="movie_player" class="ad-showing">
+          <div class="ytp-skip-ad"><button class="ytp-skip-ad-button">Skip</button></div>
+        </div>
+      </ytd-watch-flexy>
+    </ytd-app>
+    <script>
+      window.clicks = 0;
+      const player = () => document.querySelector('ytd-watch-flexy:not([hidden]) #movie_player');
+      const slot = () => player().querySelector('.ytp-skip-ad');
+      window.setAd = (on) => player().classList.toggle('ad-showing', on);
+      window.showSkip = () => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'ytp-skip-ad';
+        wrapper.innerHTML = '<button class="ytp-skip-ad-button">Skip</button>';
+        wrapper.firstChild.addEventListener('click', () => (window.clicks += 1));
+        player().append(wrapper);
+      };
+      window.removeSkip = () => slot()?.remove();
+      window.hideSkip = (how) => {
+        const button = slot().firstChild;
+        if (how === 'collapse') button.style.cssText = 'width:0;height:0;padding:0;border:0';
+        else slot().style.display = 'none';
+      };
+      window.unhideSkip = () => {
+        slot().style.display = '';
+        slot().firstChild.style.cssText = '';
+      };
+      window.cover = () => {
+        const div = document.createElement('div');
+        div.id = 'cover';
+        player().append(div);
+      };
+      window.uncover = () => document.getElementById('cover')?.remove();
+      window.addSurvey = () => {
+        const survey = document.createElement('div');
+        survey.className = 'ytp-ad-survey';
+        survey.innerHTML = '<button class="ytp-ad-survey-answer">Überspringen</button>';
+        player().append(survey);
+      };
+      // The hidden page shows its (stale) skip control by a style, not by its `hidden` attribute.
+      window.showOldPage = () => {
+        const old = document.getElementById('old-page');
+        old.style.display = 'block';
+        old.style.position = 'fixed';
+        old.style.inset = '100px 0 0 0';
+        old.style.zIndex = '1';
+      };
+    </script>
+  </body>
+</html>

@@ -1,6 +1,8 @@
-// YouTube page script: the Shorts feed with its auto mode, and video only on watch and Shorts pages.
+// YouTube page script: the Shorts feed with its auto mode, video only on watch and Shorts pages,
+// and the request to press the ad's skip control on watch pages.
 import { startShortFeed } from '../short-feed/feed';
-import { NEXT_CONTROL, SHORT_VIDEO, VIDEO_ONLY } from './selectors';
+import { createUserPress } from '../skip/user-press';
+import { NEXT_CONTROL, SHORT_VIDEO, VIDEO_ONLY, youtubeAdSkip } from './selectors';
 
 startShortFeed({
   hosts: ['youtube.com'],
@@ -12,4 +14,5 @@ startShortFeed({
   itemKey: () => location.pathname,
   startEvents: ['loadstart'],
   videoOnly: VIDEO_ONLY,
+  extend: createUserPress(youtubeAdSkip),
 });

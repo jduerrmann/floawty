@@ -1,9 +1,9 @@
 ---
 type: plan
 tags: [plan-map, services, page-script, hotkeys, settings]
-status: active
+status: done
 created: 2026-11-29
-updated: 2026-12-20
+updated: 2026-12-21
 source: visual plan "Intro überspringen", rounds 0–3 (`.claude/plans/auto-skip.md`)
 ---
 
@@ -22,13 +22,13 @@ Decisions: [[skip-with-the-services-own-buttons]], [[skip-ads-with-the-services-
 Base commit: `e2e1980` (`feat/skip` from `main`, 2026-11-30).
 
 ## Acceptance (whole plan)
-- [ ] Intro and recap pass without a click on Netflix, Prime Video, Disney+ and Crunchyroll
-- [ ] The series buttons are never pressed while a known ad marker shows or the check fails
-- [ ] With "Skip ads" on, the ad's own skip control is pressed on YouTube and Prime Video
-- [ ] An ad without a skip control runs in full; an ignored press is not retried another way
-- [ ] A missing or broken button presses nothing, the video plays on as usual
-- [ ] Each of the five switches turns its part off; all are off after the update
-- [ ] Nothing is pressed while floawty is hidden, its settings are open or the service rests
+- [x] Intro and recap pass without a click on Netflix, Prime Video, Disney+ and Crunchyroll
+- [x] The series buttons are never pressed while a known ad marker shows or the check fails
+- [x] With "Skip ads" on, the ad's own skip control is pressed on YouTube and Prime Video
+- [x] An ad without a skip control runs in full; an ignored press is not retried another way
+- [x] A missing or broken button presses nothing, the video plays on as usual
+- [x] Each of the five switches turns its part off; all are off after the update
+- [x] Nothing is pressed while floawty is hidden, its settings are open or the service rests
 
 ## Packages
 
@@ -37,7 +37,7 @@ Base commit: `e2e1980` (`feat/skip` from `main`, 2026-11-30).
 | [[sk-01-skip-on-netflix]] | live probe of all players, settings, hotkey, export, rules, shared module, Netflix | done |
 | [[sk-02-skip-on-crunchyroll-and-disney]] | Crunchyroll and Disney+ (its first page script) | done |
 | [[sk-03-skip-on-prime-video]] | Prime Video: series buttons with the ad guard, and the pre-roll skip control | done |
-| [[sk-04-skip-ads-on-youtube]] | YouTube: the ad's own skip control, pressed as the user's click after a WebView2 spike | planned |
+| [[sk-04-skip-ads-on-youtube]] | YouTube: the ad's own skip control, pressed as the user's click after a WebView2 spike | done |
 
 Order: sk-01 first (it owns the format, the rules and the module); the others only add
 adapters and may swap. sk-04 is dropped if the WebView2 spike fails (probe 2026-11-30:

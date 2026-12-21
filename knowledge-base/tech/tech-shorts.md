@@ -4,7 +4,7 @@ area: shorts
 tags: [shorts, youtube, tiktok, page-script]
 status: active
 created: 2026-11-17
-updated: 2026-12-13
+updated: 2026-12-21
 source: mvp-06 implementation
 ---
 
@@ -18,10 +18,11 @@ for its status and turns the overlay. Decisions: [[page-scripts-polled-on-title-
 
 - **Service pages never call floawty.** The page script defines
   `window.__floawty.sync(input)` (not writable, frozen); Rust calls it with
-  `eval_with_callback` and parses the answer as untrusted data (≤ 128 chars, closed
+  `eval_with_callback` and parses the answer as untrusted data (≤ 256 chars, closed
   enums, unknown fields rejected, fixed log text).
 - Rust asks only when woken: title change (title discarded), page load finished,
-  `set_preferences`, hover edge, and once 3 s after each wake for the problem check.
+  `set_preferences`, hover edge, and once 3 s after each wake for the problem check;
+  once a second only for YouTube's ad skip while "Skip ads" is on ([[tech-skip]]).
   Answers from an earlier page are dropped (generation); answers are applied on the
   main thread, like settling and mode changes, so turning never interleaves with them.
   TikTok changes neither title nor path per item, so its problems surface at the next
@@ -87,7 +88,7 @@ activated from the start and the scripted click paged, so the blocked phase is a
 | `src-tauri/src/service.rs` | init script, title and page-load wake-ups | Playwright (`tests/shorts.spec.ts`, fixtures on routed youtube.com) |
 | `src-tauri/src/overlay.rs`, `geometry.rs`, `mode.rs` | turning the floaty view ([[tech-window]]) | unit |
 
-Status: `{ aspect: "portrait" | "landscape", problems: ("controls-missing" | "player-missing")[] }`.
+Status: `{ aspect: "portrait" | "landscape", problems: ("controls-missing" | "player-missing")[], press?, watching? }` (the last two YouTube only, [[tech-skip]]).
 Input: `{ shorts: { auto, pauseSeconds, holdOnHover }, hover, active, videoOnly, skip: { intro, recap, credits,
 stillWatching, ad }, skipNow }` ([[tech-video-only]], [[tech-skip]]); `skipNow` is true only in the `skip`
 hotkey's sync (`sync_skip`). On other

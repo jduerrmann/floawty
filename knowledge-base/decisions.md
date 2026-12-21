@@ -2,7 +2,7 @@
 type: moc
 tags: [decisions]
 created: 2026-11-16
-updated: 2026-12-05
+updated: 2026-12-21
 source: conversation
 ---
 
@@ -15,6 +15,7 @@ One line per decision record in `decisions/`. Template: `templates/t-decision.md
 - [[core-principles]] – GPL-3.0, no ads, no server, no tracking, no accounts, fair to services, light on resources
 - [[skip-ads-with-the-services-own-button]] – amends #7: an ad's own skip button may be pressed by setting or hotkey
 - [[skip-press-as-a-real-click]] – amends #7: a control that ignores a script click is pressed as the user's click
+- [[real-click-checked-in-rust]] – Rust checks the node under a real click from its own table; 4 presses a minute
 - [[stack-by-spike]] – Tauri 2 on WebView2, Windows only; resource budgets; Electron rejected
 - [[webview2-diagnostics-disclosed]] – WebView2's Microsoft connection is disclosed at first start, in PRIVACY and README
 - [[webview2-component-updates-disclosed]] – WebView2's component updater (DRM module) stays on and is disclosed too

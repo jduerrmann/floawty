@@ -1,4 +1,6 @@
 // All YouTube DOM selectors of the adapter. The next control's label is localized, never match text.
+import type { Found, SkipRules } from '../skip/types';
+import { isVisible } from '../skip/visible';
 import type { VideoOnlyRules } from '../video-only';
 
 export const SHORT_VIDEO = 'ytd-shorts #shorts-player video';
@@ -8,6 +10,8 @@ export const NEXT_CONTROL = 'ytd-shorts #navigation-button-down button';
 const HOST = 'www.youtube.com';
 // The last watch page stays in the DOM, hidden, while the user browses elsewhere.
 const WATCH_PLAYER = 'ytd-watch-flexy:not([hidden]) #movie_player';
+// Never the survey or Premium buttons of an ad, which are labelled alike but carry other classes.
+const AD_SKIP_BUTTON = `${WATCH_PLAYER} .ytp-skip-ad-button`;
 // Shorts come in two layouts: a scrolling list of Short boxes, or (since 2026-12) a scrolling
 // carousel of thumbnail slides with one player slot over the active one.
 const SHORTS_LIST = 'ytd-shorts #shorts-container';
@@ -80,4 +84,18 @@ export const VIDEO_ONLY: VideoOnlyRules = {
     html.floawty-video-only ${CONTROL_ROW} { ${AT_THE_BOTTOM} bottom: 24px !important; }
     html.floawty-video-only ${AD_CARD} { z-index: 2 !important; }
   `,
+};
+
+/** The ad's skip control, pressed as the user's click; selector and visibility only. */
+export const youtubeAdSkip: Pick<SkipRules<HTMLElement>, 'watching' | 'find' | 'adCheck'> = {
+  watching: (where) => where.hostname === HOST && where.pathname === '/watch',
+  find: (): Found<HTMLElement>[] =>
+    [...document.querySelectorAll<HTMLElement>(AD_SKIP_BUTTON)]
+      .filter(isVisible)
+      .map((element) => ({ kind: 'ad', element })),
+  adCheck: () => {
+    const player = document.querySelector(WATCH_PLAYER);
+    if (!player) throw new Error('no player');
+    return player.classList.contains('ad-showing') ? 'ad' : 'none';
+  },
 };
