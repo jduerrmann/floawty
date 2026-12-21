@@ -4,7 +4,7 @@ area: dist
 tags: [release, installer, portable, webview2]
 status: active
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-21
 source: rel-02 and rel-06 implementation
 ---
 
@@ -46,7 +46,7 @@ portable and setup on every push to `main`. Steps for the maintainer: CONTRIBUTI
   (`webviewInstallMode: downloadBootstrapper`); README and PRIVACY say so.
 - The installer picks English or German from the Windows language.
 - The README names the lowest WebView2 runtime on which the release's checks passed
-  (`npm run verify`, the live checks): 158.0.4370.45 since 0.1.0-rc.2. floawty does
+  (`npm run verify`, the live checks): 159.0.4402.72 since 0.2.0. floawty does
   not refuse an older runtime; the start log line names the one in use.
 
 ## Structure

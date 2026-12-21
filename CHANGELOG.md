@@ -6,6 +6,8 @@ User-facing changes, in plain language. Format based on
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-21
+
 - Settings → Series: floawty can press Netflix's own "Skip intro", "Skip recap" and
   "Next episode" buttons and answer "Are you still watching?" for you, each with its
   own switch, all off by default. Ctrl+Alt+Shift+S presses the button that is showing,
